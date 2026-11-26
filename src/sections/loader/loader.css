@@ -1,0 +1,109 @@
+/* ---------- Loader: "namaste" over the mountains (Figma 237:10957) ---------- */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  cursor: pointer;
+}
+.loader[hidden],
+.no-loader .loader {
+  display: none;
+}
+.loading,
+.loading body {
+  overflow: hidden;
+}
+
+/* The art is laid out in Figma's 1440×840 frame and scaled with the stage. */
+.ld-art {
+  position: relative;
+  width: 1044px;
+  height: 310px;
+  scale: min(1, calc(var(--stage-scale, 1) * 1));
+}
+@media (max-width: 760px) {
+  .ld-art {
+    scale: calc(100vw / 1120px);
+  }
+}
+.ld-art img {
+  position: absolute;
+  max-width: none;
+}
+.ld-mountains {
+  left: 0;
+  top: 0;
+  width: 1044px;
+  height: 174px;
+}
+.ld-word {
+  left: 383px;
+  top: 118px;
+  width: 278px;
+  height: 171px;
+}
+.ld-swoosh {
+  left: 412px;
+  top: 218px;
+  width: 265px;
+  height: 71px;
+}
+
+/* Drawn in from left to right, like a pen moving across the paper. */
+.loader.play .ld-mountains,
+.loader.play .ld-word,
+.loader.play .ld-swoosh {
+  animation: ld-draw var(--d) cubic-bezier(0.45, 0.05, 0.25, 1) var(--w) both;
+}
+.ld-mountains { --d: 1300ms; --w: 0ms; }
+.ld-word { --d: 1000ms; --w: 800ms; }
+.ld-swoosh { --d: 520ms; --w: 1650ms; }
+@keyframes ld-draw {
+  from { clip-path: inset(-10% 100% -10% 0); }
+  to { clip-path: inset(-10% 0 -10% 0); }
+}
+
+.ld-skip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  font: 500 14px/1 var(--font-ui);
+  color: rgba(10, 32, 58, 0.45);
+  opacity: 0;
+  animation: ld-hint 400ms ease 1600ms forwards;
+}
+@keyframes ld-hint {
+  to { opacity: 1; }
+}
+
+/* Leaving: the drawing lifts away and the white paper fades to reveal the postcard. */
+.loader.out {
+  pointer-events: none;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+  opacity: 0;
+}
+.loader.out .ld-art {
+  transition: translate 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+  translate: 0 -36px;
+  opacity: 0;
+}
+.loader.out .ld-skip {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader.play .ld-mountains,
+  .loader.play .ld-word,
+  .loader.play .ld-swoosh {
+    animation: none;
+  }
+  .loader.out .ld-art {
+    translate: none;
+  }
+}

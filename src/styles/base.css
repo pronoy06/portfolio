@@ -15,6 +15,56 @@
   font-display: swap;
 }
 
+/* Final Design fonts: Grift (UI and headings), Superbusy Activity (handwritten), Manrope (case-study copy). */
+@font-face {
+  font-family: 'Grift';
+  src: url('/assets/fonts/grift-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('/assets/fonts/grift-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('/assets/fonts/grift-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('/assets/fonts/grift-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Superbusy Text';
+  src: url('/assets/fonts/superbusy-text.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Superbusy';
+  src: url('/assets/fonts/superbusy-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Superbusy Outline';
+  src: url('/assets/fonts/superbusy-outline.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/assets/fonts/manrope-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
 :root {
   --paper: #f3e7d9;
   --ink-brown: #6f2c06;
@@ -31,7 +81,18 @@
   --spring-bouncy-dur: 600ms;
 
   --font-display: 'Newspaper', 'Georgia', serif;
-  --font-hand: 'Hunted', 'Bradley Hand', cursive;
+  --font-hand: 'Superbusy Text', 'Hunted', 'Bradley Hand', cursive;
+  --font-ui: 'Grift', 'Urbanist', system-ui, sans-serif;
+  --font-busy: 'Superbusy', 'Superbusy Text', cursive;
+  --font-busy-outline: 'Superbusy Outline', 'Superbusy', cursive;
+  --font-copy: 'Manrope', 'Grift', system-ui, sans-serif;
+
+  /* Final Design palette */
+  --ink-heading: #591f03;
+  --ink-letter: #f56f3c;
+  --ink-red: #980d19;
+  --letter-bg: #f9ede1;
+  --cream-text: #f6eddf;
 
   /* Stage = the Figma frame. Elements are placed by their centre point. */
   --stage-w: 1440;
@@ -84,6 +145,8 @@ button {
 }
 
 h1,
+h2,
+h3,
 p,
 ul,
 figure {
@@ -97,3 +160,10 @@ figure {
   border-radius: 8px;
 }
 
+
+/* Rough paper edge: the same displacement Figma's "texture" effect uses on the
+   cards, letter and paper scraps. Apply with filter: url(#rough). The <svg> with
+   the filter definitions lives at the top of index.html. */
+.rough {
+  filter: url(#rough);
+}

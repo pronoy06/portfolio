@@ -1,4 +1,5 @@
 import { Spring, tick, springEasing, supportsLinear, project, rubberband } from '../../core/spring.js';
+import { loaderDone } from '../loader/loader.js';
 import { play as sfx, onSoundChange, setSound, soundOn } from '../../core/sound.js';
 
 const root = document.documentElement;
@@ -690,7 +691,8 @@ const ready = Promise.all([
   document.fonts?.ready ?? Promise.resolve(),
   $('.front .card-bg').decode?.().catch(() => {}) ?? Promise.resolve(),
 ]);
-Promise.race([ready, new Promise((r) => setTimeout(r, 900))]).then(() => requestAnimationFrame(intro));
+// The postcard makes its entrance once the loader has cleared (immediately on repeat visits).
+Promise.all([Promise.race([ready, new Promise((r) => setTimeout(r, 900))]), loaderDone]).then(() => requestAnimationFrame(intro));
 
 /* ---------- Sound toggle in the dock ---------- */
 {

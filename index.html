@@ -8,8 +8,11 @@
     <meta name="theme-color" content="#f3e7d9" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%23d56837' transform='rotate(-6 16 16)'/%3E%3C/svg%3E" />
 
-    <link rel="preload" href="/assets/fonts/newspaper.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/hunted.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/superbusy-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/superbusy-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/superbusy-outline.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/grift-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fd/loader-mountains.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="/assets/pattern.svg" as="fetch" crossorigin />
     <link rel="preload" href="/assets/card-bg.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="/assets/bg-stamp.webp" as="image" />
@@ -17,6 +20,8 @@
     <!-- Size the stage before first paint so nothing jumps. -->
     <script>
       (function () {
+        // Repeat visit in this tab: skip the loader before it paints.
+        try { if (sessionStorage.getItem('seen-namaste') === '1') document.documentElement.classList.add('no-loader'); } catch (e) {}
         var m = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
         var w = m ? 430 : 1440, h = m ? 900 : 840;
         var d = document.documentElement;
@@ -27,6 +32,27 @@
     <link rel="stylesheet" href="/src/styles/index.css" />
   </head>
   <body>
+    <!-- Shared SVG filters. "rough" tears the edge of a box like hand-cut paper (Figma's texture effect). -->
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+      <filter id="rough" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.24" numOctaves="3" seed="8718" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="rough-lg" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="3274" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <!-- Loader: "namaste" over the mountains (Figma 237:10957). Plays once per visit; Esc, click or tap skips it. -->
+    <div class="loader" id="loader" role="status" aria-label="Loading">
+      <div class="ld-art">
+        <img class="ld-mountains" src="/assets/fd/loader-mountains.webp" alt="" width="1044" height="174" />
+        <img class="ld-word" src="/assets/fd/loader-namaste.svg" alt="namaste" width="278" height="171" />
+        <img class="ld-swoosh" src="/assets/fd/loader-swoosh.svg" alt="" width="265" height="71" />
+      </div>
+      <p class="ld-skip">press esc or tap to skip</p>
+    </div>
     <div class="viewport" id="top">
     <main class="stage" id="stage" aria-label="Pronoy Sharma — postcard">
       <!-- Mountains -->
