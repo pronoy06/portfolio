@@ -49,8 +49,12 @@ function card(p, i) {
         <ul class="wcard-tags" aria-label="Areas">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
       <figure class="wcard-shot">${media(p)}</figure>
-      <a class="wcard-open" href="${esc(p.href)}"><span class="wcard-pill">View case study <span aria-hidden="true">→</span></span></a>
-      <span class="wcard-cta" aria-hidden="true">View case study <span>→</span></span>
+      ${
+        p.link
+          ? `<a class="wcard-open" href="${esc(p.link)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><span class="wcard-pill">View case study <span aria-hidden="true">→</span></span></a>
+      <span class="wcard-cta" aria-hidden="true">View case study <span>→</span></span>`
+          : ''
+      }
       <span class="wcard-shade" aria-hidden="true"></span>
     </article>`;
 }
@@ -203,6 +207,7 @@ setMode();
 /* ---------- "View case study" pill that follows the cursor ---------- */
 
 for (const { el, cta } of cards) {
+  if (!cta) continue; // a card with no link has nothing to follow the cursor
   const x = new Spring(0, { damping: 1, response: 0.32 });
   const y = new Spring(0, { damping: 1, response: 0.32 });
   const move = (dt) => {

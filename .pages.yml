@@ -1,10 +1,9 @@
 # Pages CMS (https://pagescms.org): the editing screens for this site.
-# Each case study is one file in case-studies/. Its card on the home page and its page at
-# /work/<file-name>/ are both built from it (scripts/vite-work.mjs).
+# Each card in the Work stack is one small file in case-studies/ (read by scripts/vite-work.mjs).
 
 media:
   - name: work
-    label: Case study images and videos
+    label: Card images and videos
     input: public/uploads/work
     output: /uploads/work
     rename: safe
@@ -12,12 +11,12 @@ media:
 
 content:
   - name: work
-    label: Case studies
+    label: Work cards
     type: collection
     path: case-studies
-    format: yaml-frontmatter
+    format: yaml
     filename:
-      template: '{primary}.md'
+      template: '{primary}.yml'
       field: create
     view:
       primary: title
@@ -31,7 +30,7 @@ content:
         label: Heading
         type: string
         required: true
-        description: The big line on the card and at the top of the page.
+        description: The big line on the card.
 
       - name: client
         label: Client name
@@ -86,6 +85,11 @@ content:
         type: string
         description: A short description for people who can't see it, e.g. "Wallet screen showing the refund timeline".
 
+      - name: link
+        label: Link
+        type: string
+        description: Where the card goes when clicked, e.g. your case study on Notion, Behance or a PDF (https://…). Leave empty and the card isn't clickable. Links to other sites open in a new tab.
+
       - name: order
         label: Position in the stack
         type: number
@@ -97,12 +101,3 @@ content:
         label: Draft (hide from the site)
         type: boolean
         default: false
-
-      - name: body
-        label: Case study page
-        type: rich-text
-        description: The full case study. Use headings for each part (Overview, The problem, What I did, Outcome). Images can go anywhere in the text.
-        options:
-          format: markdown
-          media: work
-          path: public/uploads/work

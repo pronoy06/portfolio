@@ -273,7 +273,7 @@
   .wcard-open:focus-visible .wcard-pill {
     opacity: 1;
   }
-  .wcard {
+  .wcard:has(.wcard-open) {
     cursor: none;
   }
 }
