@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" class="preload">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pronoy Sharma · Product Designer</title>
+    <meta name="description" content="Pronoy Sharma is a product designer. Open to work." />
+    <meta name="theme-color" content="#f3e7d9" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%23d56837' transform='rotate(-6 16 16)'/%3E%3C/svg%3E" />
+
+    <link rel="preload" href="/assets/fonts/newspaper.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/hunted.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/pattern.svg" as="fetch" crossorigin />
+    <link rel="preload" href="/assets/card-bg.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="/assets/bg-stamp.webp" as="image" />
+
+    <!-- Size the stage before first paint so nothing jumps. -->
+    <script>
+      (function () {
+        var m = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+        var w = m ? 430 : 1440, h = m ? 900 : 840;
+        var d = document.documentElement;
+        var s = Math.min(d.clientWidth / w, d.clientHeight / h, m ? 1.4 : 1.3);
+        document.documentElement.style.setProperty('--stage-scale', s);
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/index.css" />
+  </head>
+  <body>
+    <div class="viewport" id="top">
+    <main class="stage" id="stage" aria-label="Pronoy Sharma — postcard">
+      <!-- Mountains -->
+      <div class="obj" id="mountains" data-depth="0.25">
+        <div class="in"><img class="rot" src="/assets/mountains.webp" alt="" width="798" height="231" decoding="async" /></div>
+      </div>
+
+      <!-- Polaroids (draggable) -->
+      <div class="obj photo" id="photo1" data-depth="0.85">
+        <div class="drag">
+          <div class="in">
+            <figure class="polaroid rot">
+              <img src="/assets/photo-1.webp" alt="A road winding through tall pine trees" width="150" height="200" decoding="async" draggable="false" />
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="obj photo" id="photo2" data-depth="0.95">
+        <div class="drag">
+          <div class="in">
+            <figure class="polaroid rot">
+              <img src="/assets/photo-2.webp" alt="Pronoy beside a tree on a green hillside" width="152" height="200" decoding="async" draggable="false" />
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Postcard -->
+      <div class="obj" id="card" data-depth="0.55">
+        <div class="in">
+          <div class="rot card">
+            <div class="card-3d" id="card3d">
+              <button class="face front" id="cardFront" type="button" aria-label="Open the envelope" aria-expanded="false">
+                <img class="card-bg" src="/assets/card-bg.webp" alt="" width="615" height="346" fetchpriority="high" />
+                <span class="dashed" aria-hidden="true"></span>
+                <img class="pattern" src="/assets/pattern.svg" alt="" width="222" height="262.758" decoding="async" />
+                <img class="stamp stamp-open" src="/assets/stamp-open.webp" alt="Open to work" width="123" height="38" />
+                <span class="stamp stamp-designer" aria-hidden="true"><img src="/assets/stamp-designer.webp" alt="" /></span>
+                <span class="stamp stamp-exp"><img src="/assets/stamp-exp.webp" alt="1+ years of experience" /></span>
+                <span class="hello">
+                  <span class="hi line">Hi I’m</span>
+                  <h1 class="name line">PRONOY SHARMA</h1>
+                  <span class="role line">Product Designer</span>
+                </span>
+                <span class="glare" aria-hidden="true"></span>
+              </button>
+
+              <div class="face back" id="cardBack" aria-hidden="true">
+                <!-- Envelope, cut into layers so the flap can fold and the letter can slide out -->
+                <span class="env env-flap-back" aria-hidden="true"><img data-src="/assets/env-open.webp" alt="" /></span>
+                <span class="env env-base" aria-hidden="true"><img data-src="/assets/env-open.webp" alt="" /></span>
+                <div class="letter-clip" id="letterClip">
+                  <article class="letter" id="letter" aria-label="Letter from Pronoy">
+                    <img class="letter-paper" data-src="/assets/letter-paper.webp" alt="" />
+                    <div class="letter-body">
+                      <p class="letter-hi">Dear you,</p>
+                      <p>I design calm, useful products and sweat the small details.</p>
+                      <p>I’m open to new roles — let’s make something good together.</p>
+                      <p class="letter-sign">— Pronoy</p>
+                    </div>
+                    <a class="letter-btn btn-work" href="#work" tabindex="-1">View Work</a>
+                    <a class="letter-btn btn-hello" href="#note" tabindex="-1" data-open-note>Say Hello</a>
+                    <img class="letter-art" data-src="/assets/letter-art.webp" alt="" />
+                    <button class="letter-close" type="button" id="letterClose" tabindex="-1" aria-label="Put the letter away">
+                      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+                    </button>
+                  </article>
+                </div>
+                <span class="env env-pocket" aria-hidden="true"><img data-src="/assets/env-open.webp" alt="" /></span>
+                <span class="env env-flap-front" aria-hidden="true"><img src="/assets/env-closed.webp" alt="" /><span class="flap-shade"></span></span>
+                <span class="env env-closed" aria-hidden="true"><img src="/assets/env-closed.webp" alt="" /></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hint -->
+      <div class="obj" id="tap" data-depth="0.5" aria-hidden="true">
+        <div class="in"><p class="rot tap-text"><span class="tap-open">tap to open</span><span class="tap-close">tap to close</span></p></div>
+      </div>
+
+      <!-- Tools folder -->
+      <div class="obj" id="folder" data-depth="0.75">
+        <div class="in">
+          <button class="rot folder" type="button" aria-label="Tools I use: Claude, Codex, Figma, GitHub and Terminal" aria-expanded="false">
+            <span class="folder-art">
+              <span class="folder-back"></span>
+              <span class="folder-back open"></span>
+              <img class="tool t-claude-code" src="/assets/claude-code.webp" alt="" />
+              <span class="tool-wrap t-claude"><img src="/assets/claude.webp" alt="" /></span>
+              <span class="tool-wrap t-figma"><img src="/assets/figma.webp" alt="" /></span>
+              <span class="tag tag-github" style="--i: 0"><img src="/assets/tag-github.webp" alt="" /></span>
+              <span class="tag tag-terminal" style="--i: 1"><img src="/assets/tag-terminal.webp" alt="" /></span>
+              <span class="tag tag-figma" style="--i: 2"><img src="/assets/tag-figma.webp" alt="" /></span>
+              <span class="tag tag-claude" style="--i: 3"><img src="/assets/tag-claude.webp" alt="" /></span>
+              <span class="tag tag-codex" style="--i: 4"><img src="/assets/tag-codex.webp" alt="" /></span>
+              <span class="folder-front"></span>
+              <span class="folder-front open"></span>
+              <img class="folder-pen" src="/assets/pen-tool.svg" alt="" width="29.844" height="31.018" />
+            </span>
+            <span class="folder-label">tools</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Worked with -->
+      <div class="obj" id="strip" data-depth="0.65">
+        <div class="in">
+          <div class="strip">
+            <img class="strip-bg" src="/assets/strip.svg" alt="" width="539.8" height="60.8" />
+            <div class="strip-row">
+              <p class="strip-title">worked with:</p>
+              <ul class="logos" aria-label="Companies">
+                <li class="logo brandcontext">
+                  <span class="bc-mark"><img src="/assets/logo-brandcontext.svg" alt="" width="14.4" height="14.459" /></span>
+                  <span class="bc-text">BrandContext</span>
+                </li>
+                <li class="divider" aria-hidden="true"><img src="/assets/divider.svg" alt="" width="1" height="18" /></li>
+                <li class="logo"><img src="/assets/logo-vive.svg" alt="HTC VIVE" width="64" height="16" /></li>
+                <li class="logo"><img src="/assets/logo-google.svg" alt="Google" width="49" height="16" /></li>
+                <li class="logo"><img src="/assets/logo-sony.svg" alt="Sony" width="54" height="10" /></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chai -->
+      <div class="obj" id="chai" data-depth="1">
+        <div class="in">
+          <div class="chai">
+            <img src="/assets/chai.webp" alt="" />
+            <svg class="steam" viewBox="0 0 120 110" aria-hidden="true">
+              <path d="M40 104c-10-14 10-22 0-38s8-26 2-44" />
+              <path d="M62 106c-9-16 12-24 2-42s6-28 0-46" />
+              <path d="M84 104c-8-12 9-20 1-34s5-22 0-36" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post box: send Pronoy a note -->
+      <div class="obj" id="postbox" data-depth="0.8">
+        <div class="in">
+          <button class="postbox" id="postboxBtn" type="button" aria-label="Send Pronoy a note" aria-haspopup="dialog" aria-controls="noteSheet">
+            <span class="pb-art">
+              <img class="pb-img" src="/assets/postbox.webp" alt="" width="266" height="296" decoding="async" />
+              <span class="pb-slot" aria-hidden="true"><span class="pb-letter"></span></span>
+            </span>
+            <span class="pb-thanks" aria-hidden="true">thank you!</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Prayer flags -->
+      <div class="obj" id="flags" data-depth="0.45">
+        <div class="in"><div class="rot flags"><img src="/assets/flags.webp" alt="" width="342" height="114" /></div></div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="obj" id="arrow" data-depth="0.5" aria-hidden="true">
+        <div class="in"><div class="rot arrow"><img src="/assets/arrow.svg" alt="" /></div></div>
+      </div>
+      <div class="scrim" id="scrim" aria-hidden="true"></div>
+    </main>
+    </div>
+
+    <!-- Selected work: a stack of case-study cards (src/sections/work) -->
+    <section class="work" id="work" aria-labelledby="workTitle"></section>
+
+    <!-- Footer: an illustrated hill-town street (src/sections/footer) -->
+    <footer class="site-footer" id="footer">
+      <div class="ft-scroll">
+        <div class="ft-frame">
+          <div class="ft-scene" id="ftScene">
+            <img
+              class="ft-base"
+              src="/assets/footer/street.webp"
+              width="2172"
+              height="724"
+              loading="lazy"
+              decoding="async"
+              alt="A quiet Himalayan hill-town street: a monastery on the rocks, a traveller with a camera, a deodar tree, a dog asleep under a bench, a chai seller at his stall, a two-storey house, the Hill Store with a scooter outside, and a temple bell in a stone arch. Sparrows and two monkeys sit on the telephone wires above, under a string of prayer flags, and pigeons peck at grain on the pavement."
+            />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="dock-layer">
+    <!-- Dock -->
+    <div class="obj" id="dock" data-depth="0">
+      <div class="in">
+        <nav class="dock" aria-label="Main">
+          <img class="dock-bg" src="/assets/dock.svg" alt="" />
+          <a class="dock-item" href="#top" aria-label="Home"><img src="/assets/icon-home.svg" alt="" /><span class="tip">Home</span></a>
+          <a class="dock-item" href="#work" aria-label="Work"><img src="/assets/icon-files.svg" alt="" /><span class="tip">Work</span></a>
+          <a class="dock-item" href="#contact" aria-label="Email"><img src="/assets/icon-mail.svg" alt="" /><span class="tip">Email</span></a>
+          <a class="dock-item" href="#chat" aria-label="Chat"><img src="/assets/icon-chat.svg" alt="" /><span class="tip">Chat</span></a>
+          <span class="dock-sep" aria-hidden="true"></span>
+          <button class="dock-item dock-sound" id="soundToggle" type="button" aria-pressed="true" aria-label="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="spk" d="M3.5 9.2c0-.7.5-1.2 1.2-1.2h2.6l4.1-3.4c.8-.6 1.9-.1 1.9.9v13c0 1-1.1 1.5-1.9.9l-4.1-3.4H4.7c-.7 0-1.2-.5-1.2-1.2z"/>
+              <g class="waves"><path d="M16.2 9.1a4.2 4.2 0 0 1 0 5.8"/><path d="M18.6 6.6a7.7 7.7 0 0 1 0 10.8"/></g>
+              <g class="mute"><path d="m16.5 9.5 5 5"/><path d="m21.5 9.5-5 5"/></g>
+            </svg>
+            <span class="tip">Sound on</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+    </div>
+
+    <!-- Note sheet: write Pronoy a postcard -->
+    <dialog class="note-sheet" id="noteSheet" aria-labelledby="noteTitle">
+      <form class="ns" id="noteForm" novalidate>
+        <span class="ns-grab" aria-hidden="true"></span>
+        <header class="ns-head">
+          <div>
+            <h2 id="noteTitle">Send me a postcard</h2>
+            <p class="ns-sub">A photo, a hello, an idea, whatever you like.</p>
+          </div>
+          <button type="button" class="ns-close" data-close aria-label="Close">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+          </button>
+        </header>
+
+        <div class="pc" id="pc">
+          <div class="pc-card">
+            <div class="pc-photo" id="pcPhoto">
+              <label class="pc-pick" for="pcFile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8A1.5 1.5 0 0 1 10.5 3.5h3a1.5 1.5 0 0 1 1.2.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" /><circle cx="12" cy="12.5" r="3.4" /></svg>
+                <span class="pc-pick-t">Add a photo</span>
+                <span class="pc-pick-s">take one or choose from your library</span>
+              </label>
+              <input type="file" id="pcFile" accept="image/*" class="sr-only" />
+              <button type="button" class="pc-remove" id="pcRemove" hidden>Remove photo</button>
+            </div>
+            <div class="pc-write">
+              <svg class="pc-mark" viewBox="0 0 100 100" aria-hidden="true">
+                <defs><path id="pmArc" d="M18 50a32 32 0 1 1 64 0a32 32 0 1 1 -64 0" /></defs>
+                <circle cx="50" cy="50" r="44" /><circle cx="50" cy="50" r="26" />
+                <text><textPath href="#pmArc">PRONOY’S POSTBOX · SAY HELLO ·</textPath></text>
+                <text class="pm-date" x="50" y="54" text-anchor="middle" id="pmDate"></text>
+              </svg>
+              <label class="sr-only" for="pcMsg">Your note</label>
+              <textarea id="pcMsg" name="message" maxlength="400" rows="5" placeholder="Dear Pronoy,"></textarea>
+              <div class="pc-field">
+                <label for="pcName">from</label>
+                <input id="pcName" name="name" autocomplete="name" placeholder="your name" maxlength="60" />
+              </div>
+              <div class="pc-field">
+                <label for="pcEmail">reply to</label>
+                <input id="pcEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="email (optional)" maxlength="120" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="ns-error" id="noteError" role="alert" hidden></p>
+        <footer class="ns-foot">
+          <span class="ns-count" id="noteCount" aria-live="polite">0 / 400</span>
+          <button type="button" class="ns-btn ns-ghost" id="noteSave">Save a copy</button>
+          <button type="submit" class="ns-btn" id="noteSend">Post it</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

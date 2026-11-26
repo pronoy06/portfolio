@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+.impeccable/hook.cache.json
+
+# Private notes: never uploaded to GitHub, never part of the site
+docs/
+content/
+.claude/
+.impeccable/
+
+# Raw Figma exports and original font files: kept on this Mac only.
+# The site uses the optimised copies in public/assets/.
+assets-src/

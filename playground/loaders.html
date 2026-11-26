@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Loader Prototypes</title>
+<meta name="theme-color" content="#f3e7d9" />
+<!--
+  PROTOTYPE ONLY — five loader concepts that hand off into the real site (loaded in an iframe).
+  Not part of the production build (Vite only builds index.html).
+-->
+<style>
+@font-face { font-family: 'Newspaper'; src: url('/assets/fonts/newspaper.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Hunted'; src: url('/assets/fonts/hunted.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Urbanist'; src: url('/assets/fonts/urbanist.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+:root {
+  --paper: #f3e7d9;
+  --ink-brown: #6f2c06;
+  --ink-orange: #d56837;
+  --ink-muted: #867979;
+  --cream: #f6e5d5;
+  --font-hand: 'Hunted', 'Bradley Hand', cursive;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  overflow: hidden;
+  background: var(--paper);
+  -webkit-tap-highlight-color: transparent;
+  height: 100dvh;
+}
+
+iframe.site {
+  position: fixed; inset: 0; width: 100%; height: 100%; border: 0;
+}
+
+/* ---------- Loader shell (same paper as the site, so the handoff is seamless) ---------- */
+.loader {
+  position: fixed; inset: 0; z-index: 10;
+  background: var(--paper) url('/assets/bg-stamp.webp') center top / cover no-repeat;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 28px;
+  touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+  cursor: pointer;
+}
+.stage-l { display: grid; place-items: center; }
+.caption {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: #6b5f5f;
+  letter-spacing: -0.2px;
+  min-height: 1em;
+  transition: opacity 300ms ease;
+}
+.caption::after { content: ''; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.4s steps(4, end) infinite; }
+@keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+.skip-hint {
+  position: absolute; bottom: calc(22px + env(safe-area-inset-bottom)); left: 0; right: 0;
+  text-align: center; font: 600 12px/1 'Urbanist', system-ui, sans-serif; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #6b5f5f;
+}
+
+.fly { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+.o { position: relative; will-change: transform; }
+.o img { display: block; max-width: none; }
+
+/* ---------- 1. Postmark ---------- */
+.pm { width: min(210px, 50vw); aspect-ratio: 93.166 / 89.563; rotate: -8deg; left: -24px; }
+.pm .ink, .pm .real { position: absolute; left: 0; top: -2.87%; width: 100%; height: 102.87%; overflow: visible; }
+.pm .ink { color: #c4572a; opacity: 0.88; mix-blend-mode: multiply; }
+.pm .real { opacity: 0; }
+.pm .d { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.pm text { font: 600 18px 'Urbanist', system-ui, sans-serif; letter-spacing: 2.6px; fill: currentColor; stroke: none; }
+.pm .star { fill: currentColor; stroke: none; opacity: 0; }
+.pm .ring {
+  position: absolute; inset: -6%; border-radius: 50%; border: 3px solid #c4572a; opacity: 0;
+}
+
+/* ---------- 2. Polaroid ---------- */
+.pl { width: min(200px, 48vw); aspect-ratio: 160 / 248; rotate: -6deg; }
+.pl .pinner {
+  position: absolute; inset: 0; background: #fff;
+  box-shadow: 0 6px 22px rgba(60, 30, 10, 0.22), 0 1px 3px rgba(0, 0, 0, 0.12);
+  animation: sway 2.6s ease-in-out infinite alternate; transform-origin: 50% 0%;
+}
+@keyframes sway { from { rotate: -1.4deg; } to { rotate: 1.4deg; } }
+.pl .win { position: absolute; left: 2.1875%; top: 1.411%; width: 95%; height: 80.645%; overflow: hidden; }
+.pl .win img { width: 100%; height: 100%; }
+.pl .dark { position: absolute; inset: 0; background: linear-gradient(160deg, #23271f, #3f362c); }
+.pl .milk { position: absolute; inset: 0; background: linear-gradient(170deg, #d9d6c3, #e8d9c2); opacity: 0; mix-blend-mode: screen; }
+.pl .note {
+  position: absolute; left: 0; right: 0; bottom: 4%; text-align: center;
+  font-family: var(--font-hand); font-size: min(19px, 4.6vw); color: #5b5048;
+}
+
+/* ---------- 3. Prayer flags ---------- */
+.fl { width: min(560px, 82vw); aspect-ratio: 342.454 / 114.151; rotate: -4deg; }
+.fl .fw { position: absolute; inset: 0; transform-origin: 6% 20%; }
+.fl .guide { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fl .guide path { fill: none; stroke: #b9a58c; stroke-width: 1.4; stroke-dasharray: 1 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.fl .slice { position: absolute; inset: 0; opacity: 0; transform-origin: 50% 25%; }
+.fl .slice img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 4. Envelope → postcard ---------- */
+.ev { width: min(430px, 84vw); aspect-ratio: 615 / 346; perspective: 1400px; rotate: -3deg; container-type: inline-size; }
+.ev .flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+.ev .face {
+  position: absolute; inset: 0; border-radius: 2.6cqw; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: -4px 4px 6px rgba(0, 0, 0, 0.22);
+}
+.ev .face img { width: 100%; height: 100%; object-fit: cover; }
+.ev .back { transform: rotateY(180deg); }
+.ev .back .dash { position: absolute; left: 3.25%; top: 5.78%; right: 3.25%; bottom: 5.78%; border: 1.4px dashed var(--cream); border-radius: 1.8cqw; opacity: 0.63; }
+.ev .seal { position: absolute; left: 49.9%; top: 56.2%; width: 15cqw; height: 15cqw; translate: -50% -50%; overflow: visible; }
+.ev .seal circle { fill: none; stroke: var(--cream); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.ev .seal .track { stroke-dashoffset: 0; opacity: 0.22; }
+
+/* ---------- 5. Chai ---------- */
+.ch { width: min(210px, 48vw); aspect-ratio: 248 / 276; }
+.ch .clip { position: absolute; inset: 0; overflow: hidden; }
+.ch .clip img { position: absolute; left: -18.15%; top: -0.16%; width: 118.15%; height: 100.32%; }
+.ch .ghost img { filter: grayscale(1) contrast(0.8); opacity: 0.2; }
+.ch .steam { position: absolute; left: 9.7%; top: -2%; width: 48%; height: 40%; overflow: visible; filter: blur(3px); opacity: 0; }
+.ch .steam path { fill: none; stroke: rgba(255, 255, 255, 0.9); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 30 140; animation: steam 5.2s linear infinite; }
+.ch .steam path:nth-child(2) { animation-delay: -1.8s; animation-duration: 6s; }
+.ch .steam path:nth-child(3) { animation-delay: -3.4s; animation-duration: 5.6s; }
+@keyframes steam { 0% { stroke-dashoffset: 0; opacity: 0; } 20% { opacity: 0.55; } 70% { opacity: 0.25; } 100% { stroke-dashoffset: 170; opacity: 0; } }
+
+/* ---------- 6. Clouds ---------- */
+.caption:empty { display: none; }
+.skip-hint { z-index: 2; }
+.clouds { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.clouds .sky { position: absolute; inset: 0; background: #ead8c4 url('/assets/bg-stamp.webp') center top / cover no-repeat; }
+.clouds .half { position: absolute; will-change: transform; }
+.clouds .drift { position: absolute; inset: 0; }
+.clouds canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clouds .drift.h { animation: driftH var(--dd, 9s) ease-in-out infinite alternate; }
+.clouds .drift.v { animation: driftV var(--dd, 9s) ease-in-out infinite alternate; }
+@keyframes driftH { from { transform: translateX(calc(var(--da, 10px) * -1)); } to { transform: translateX(var(--da, 10px)); } }
+@keyframes driftV { from { transform: translateY(calc(var(--da, 8px) * -1)); } to { transform: translateY(var(--da, 8px)); } }
+.cw { z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cw .word {
+  font-family: var(--font-hand); color: var(--ink-brown); white-space: nowrap;
+  font-size: clamp(54px, 14vw, 104px); line-height: 1; letter-spacing: -1px; padding: 0.12em 0.2em;
+  -webkit-mask-image: linear-gradient(90deg, #000 0 45%, transparent 55% 100%); mask-image: linear-gradient(90deg, #000 0 45%, transparent 55% 100%);
+  -webkit-mask-size: 220% 100%; mask-size: 220% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+}
+.cw .swash { width: min(260px, 56vw); height: 22px; margin-top: -0.35em; overflow: visible; }
+.cw .swash path, .sk path, .sk circle { fill: none; stroke: var(--ink-brown); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.cw .swash path { stroke-width: 2.4; opacity: 0.75; }
+.sk { width: min(440px, 80vw); aspect-ratio: 798 / 231; margin-bottom: 4px; }
+.sk svg, .sk img { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sk path, .sk circle { stroke-width: 0.42; opacity: 0.85; }
+.sk .extra { opacity: 0.6; }
+.sk img { opacity: 0; }
+
+/* ---------- 7. Namaste (blue clouds from every side) ---------- */
+.clouds.blue .sky { background: linear-gradient(180deg, #9db4cd 0%, #bccde0 50%, #d9e3ee 100%); }
+.clump { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.clump .cd { position: absolute; inset: 0; animation: cdrift var(--t, 8s) ease-in-out infinite alternate; }
+.clump img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@keyframes cdrift { from { transform: translate(calc(var(--dx) * -1), calc(var(--dy) * -1)); } to { transform: translate(var(--dx), var(--dy)); } }
+.nm .sk { width: min(470px, 86vw); }
+.nm .word { color: #4a2410; }
+.sk .back { opacity: 0.45; }
+.sk .hatch { opacity: 0.5; }
+.sk .snowcap { opacity: 0.7; }
+.sk .tree, .sk .hill { opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) { .clump .cd { animation: none; } }
+
+/* ---------- Control panel ---------- */
+.panel {
+  position: fixed; z-index: 40; top: calc(10px + env(safe-area-inset-top)); left: 50%; translate: -50% 0;
+  width: max-content; max-width: calc(100vw - 20px);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px;
+  background: rgba(255, 250, 244, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(111, 44, 6, 0.1); border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(60, 30, 10, 0.14);
+  font: 600 13px/1 'Urbanist', system-ui, sans-serif; color: #3d2a1e;
+  transition: opacity 250ms ease;
+}
+.panel .grp { display: flex; gap: 2px; padding: 2px; background: rgba(111, 44, 6, 0.06); border-radius: 11px; }
+.panel button {
+  appearance: none; border: 0; background: transparent; color: inherit; font: inherit;
+  padding: 8px 10px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+  transition: background 160ms ease, color 160ms ease, transform 120ms ease;
+}
+.panel button:active { transform: scale(0.96); }
+.panel button.on { background: #fff; color: var(--ink-orange); box-shadow: 0 1px 3px rgba(60, 30, 10, 0.14); }
+.panel .act { background: var(--ink-brown); color: #fff; }
+.panel .n { opacity: 0.45; margin-right: 4px; }
+.panel [hidden] { display: none !important; }
+.panel.min { gap: 0; }
+.panel.min > :not(.toggle) { display: none; }
+@media (max-width: 560px) {
+  .panel { font-size: 12px; }
+  .panel button { padding: 8px 8px; }
+  .panel .lbl { display: none; }
+  .panel .n { opacity: 1; margin: 0; }
+  .panel { gap: 4px; padding: 4px; }
+  .panel .toggle { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl .pinner, .ch .steam path, .caption::after { animation: none; }
+}
+</style>
+</head>
+<body>
+  <iframe class="site" id="site" title="Portfolio" src="about:blank"></iframe>
+
+  <div class="loader" id="loader" aria-live="polite" aria-label="Loading">
+    <div class="stage-l" id="host"></div>
+    <p class="caption" id="caption"></p>
+    <p class="skip-hint">tap to skip</p>
+  </div>
+  <div class="fly" id="fly"></div>
+
+  <div class="panel" id="panel">
+    <div class="grp" id="picks">
+      <button data-i="0"><span class="n">1</span><span class="lbl">Postmark</span></button>
+      <button data-i="1"><span class="n">2</span><span class="lbl">Polaroid</span></button>
+      <button data-i="2"><span class="n">3</span><span class="lbl">Flags</span></button>
+      <button data-i="3"><span class="n">4</span><span class="lbl">Envelope</span></button>
+      <button data-i="4"><span class="n">5</span><span class="lbl">Chai</span></button>
+      <button data-i="5"><span class="n">6</span><span class="lbl">Clouds</span></button>
+      <button data-i="6"><span class="n">7</span><span class="lbl">Namaste</span></button>
+    </div>
+    <div class="grp" id="variants" hidden>
+      <button data-v="curtain">Curtain</button>
+      <button data-v="fly">Fly-through</button>
+      <button data-v="sketch">Sketch</button>
+    </div>
+    <div class="grp" id="speeds">
+      <button data-d="700">Fast</button>
+      <button data-d="2600">4G</button>
+      <button data-d="6000">Slow</button>
+    </div>
+    <button class="act" id="replay">↻ Replay</button>
+    <button class="toggle" id="toggle" aria-label="Hide controls">–</button>
+  </div>
+
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+const site = $('#site');
+const loader = $('#loader'), host = $('#host'), caption = $('#caption'), flyLayer = $('#fly');
+
+/* ---------- Measuring the real site (final, settled layout) ---------- */
+function targetOf(d, sel) {
+  const el = d.querySelector(sel);
+  // Jump the site's own intro animations on this element's chain to their end, measure, then restore.
+  const chain = [];
+  for (let n = el; n && n !== d.body; n = n.parentElement) chain.push(...n.getAnimations());
+  const saved = chain.map((a) => [a, a.currentTime]);
+  chain.forEach((a) => { const end = a.effect.getComputedTiming().endTime; if (isFinite(end)) a.currentTime = end; });
+  const r = el.getBoundingClientRect();
+  saved.forEach(([a, t]) => (a.currentTime = t));
+  let rot = 0;
+  for (let n = el; n && n !== d.body; n = n.parentElement) rot += parseFloat(getComputedStyle(n).rotate) || 0;
+  const w0 = el.offsetWidth, h0 = el.offsetHeight, t = (rot * Math.PI) / 180;
+  const s = r.width / (w0 * Math.abs(Math.cos(t)) + h0 * Math.abs(Math.sin(t)));
+  return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: w0 * s, rot };
+}
+
+/* ---------- Starting the real site behind the loader ---------- */
+function startSite(hideSel) {
+  const id = 'r' + Date.now();
+  site.src = '/?' + id;
+  return new Promise((res) => {
+    let injected = false;
+    const poll = () => {
+      const d = site.contentDocument;
+      if (d && d.location.search.includes(id) && d.head) {
+        if (!injected) {
+          const st = d.createElement('style');
+          st.id = 'ldr-hide';
+          st.textContent = `${hideSel}{visibility:hidden!important}`;
+          d.head.append(st);
+          injected = true;
+        }
+        // The site removes .preload the moment its intro choreography starts.
+        if (d.documentElement && !d.documentElement.classList.contains('preload')) return res(d);
+      }
+      requestAnimationFrame(poll);
+    };
+    poll();
+  });
+}
+function land(d, sel) {
+  const el = d.querySelector(sel);
+  for (let n = el; n && n !== d.body; n = n.parentElement) {
+    n.getAnimations().forEach((a) => a.cancel());
+    if (n.classList.contains('obj')) break;
+  }
+  d.getElementById('ldr-hide')?.remove();
+}
+
+/* ---------- Flight: loader object → its real spot in the hero ---------- */
+const FLY_MS = 900;
+const FLY_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+function lift(obj) {
+  const r = obj.getBoundingClientRect();
+  const w = obj.offsetWidth, h = obj.offsetHeight;
+  const r0 = parseFloat(getComputedStyle(obj).rotate) || 0;
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  Object.assign(obj.style, {
+    position: 'fixed', left: cx - w / 2 + 'px', top: cy - h / 2 + 'px',
+    width: w + 'px', height: h + 'px', margin: 0, rotate: 'none', translate: 'none',
+    transform: `rotate(${r0}deg)`,
+  });
+  flyLayer.append(obj);
+  return { cx, cy, w, r0 };
+}
+function fly(obj, from, t) {
+  return obj.animate(
+    [
+      { transform: `translate(0px, 0px) rotate(${from.r0}deg) scale(1)` },
+      { transform: `translate(${t.cx - from.cx}px, ${t.cy - from.cy}px) rotate(${t.rot}deg) scale(${t.w / from.w})` },
+    ],
+    { duration: reduce.matches ? 1 : FLY_MS, easing: FLY_EASE, fill: 'forwards' }
+  ).finished;
+}
+const fade = (el, from, to, opts) => el?.animate({ opacity: [from, to] }, { fill: 'forwards', ...opts });
+
+/* =====================================================================
+   The five loaders. Each: build() → { obj, update(p), finish(), during(ms) }
+   ===================================================================== */
+const spans = (s) => [...s].map((c) => `<tspan>${c}</tspan>`).join('');
+
+const LOADERS = [
+  {
+    name: 'Postmark',
+    caption: 'stamping your postcard',
+    target: '.stamp-designer',
+    build() {
+      host.innerHTML = `
+        <div class="o pm">
+          <span class="ring"></span>
+          <svg class="ink" viewBox="0 0 200 198" aria-hidden="true">
+            <defs>
+              <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" />
+                <feDisplacementMap in="SourceGraphic" scale="2.4" />
+              </filter>
+              <path id="arcT" d="M 33 99 A 67 67 0 0 1 167 99" />
+              <path id="arcB" d="M 18 99 A 82 82 0 0 0 182 99" />
+            </defs>
+            <g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle class="d c1" cx="100" cy="99" r="91" stroke-width="4.5" pathLength="1" transform="rotate(-90 100 99)" />
+              <circle class="d c2" cx="100" cy="99" r="59" stroke-width="2.6" pathLength="1" transform="rotate(90 100 99)" />
+              <text class="tt"><textPath href="#arcT" startOffset="50%" text-anchor="middle">${spans('DESIGNER')}</textPath></text>
+              <text class="tb"><textPath href="#arcB" startOffset="50%" text-anchor="middle">${spans('POSTCARD')}</textPath></text>
+              <path class="star" d="M24.5 92l2.1 4.4 4.8.6-3.5 3.3.9 4.7-4.3-2.3-4.3 2.3.9-4.7-3.5-3.3 4.8-.6z" />
+              <path class="star" d="M175.5 92l2.1 4.4 4.8.6-3.5 3.3.9 4.7-4.3-2.3-4.3 2.3.9-4.7-3.5-3.3 4.8-.6z" />
+              <g transform="translate(100 99) rotate(-45)" stroke-width="3.2">
+                <path class="d pc" pathLength="1" d="M-30 -8 H16 V8 H-30 Z" />
+                <path class="d pc" pathLength="1" d="M16 -8 L32 0 L16 8" />
+                <path class="d pc" pathLength="1" d="M-22 -8 V8" />
+              </g>
+              <g stroke-width="3">
+                <path class="d wv" pathLength="1" d="M198 80 q10 -7 20 0 t20 0 t20 0 t20 0" />
+                <path class="d wv" pathLength="1" d="M199 99 q10 -7 20 0 t20 0 t20 0 t20 0" />
+                <path class="d wv" pathLength="1" d="M198 118 q10 -7 20 0 t20 0 t20 0 t20 0" />
+              </g>
+            </g>
+          </svg>
+          <img class="real" src="/assets/stamp-designer.webp" alt="" />
+        </div>`;
+      const obj = $('.pm', host);
+      const c1 = $('.c1', obj), c2 = $('.c2', obj);
+      const tt = [...obj.querySelectorAll('.tt tspan')], tb = [...obj.querySelectorAll('.tb tspan')];
+      const stars = [...obj.querySelectorAll('.star')], pc = [...obj.querySelectorAll('.pc')], wv = [...obj.querySelectorAll('.wv')];
+      const letters = (arr, lp) => arr.forEach((s, k) => (s.style.opacity = clamp(lp * arr.length - k)));
+      return {
+        obj,
+        update(p) {
+          c1.style.strokeDashoffset = 1 - seg(p, 0, 0.42);
+          c2.style.strokeDashoffset = 1 - seg(p, 0.18, 0.5);
+          letters(tt, seg(p, 0.35, 0.66));
+          letters(tb, seg(p, 0.5, 0.8));
+          stars.forEach((s) => (s.style.opacity = seg(p, 0.72, 0.82)));
+          pc.forEach((s, i) => (s.style.strokeDashoffset = 1 - seg(p, 0.66 + i * 0.06, 0.86 + i * 0.04)));
+          wv.forEach((s, i) => (s.style.strokeDashoffset = 1 - seg(p, 0.84 + i * 0.03, 0.97 + i * 0.01)));
+        },
+        async finish() {
+          fade($('.ring', obj), 0.35, 0, { duration: 520, delay: 200, easing: 'ease-out' });
+          $('.ring', obj).animate({ transform: ['scale(0.92)', 'scale(1.22)'] }, { duration: 520, delay: 200, easing: 'cubic-bezier(.2,.8,.2,1)' });
+          fade($('.ink', obj), 0.88, 1, { duration: 200, delay: 200 });
+          await obj.animate(
+            [{ transform: 'scale(1)' }, { transform: 'scale(1.1)', offset: 0.38 }, { transform: 'scale(0.94)', offset: 0.62 }, { transform: 'scale(1)' }],
+            { duration: 560, easing: 'ease-out' }
+          ).finished;
+        },
+        during(ms) {
+          $('.ink', obj).animate({ opacity: [1, 1, 0] , offset: [0, 0.3, 0.85] }, { duration: ms, fill: 'forwards' });
+          $('.real', obj).animate({ opacity: [0, 0, 1], offset: [0, 0.3, 0.85] }, { duration: ms, fill: 'forwards' });
+        },
+      };
+    },
+  },
+
+  {
+    name: 'Polaroid',
+    caption: 'developing',
+    target: '#photo2 .polaroid',
+    build() {
+      host.innerHTML = `
+        <div class="o pl">
+          <div class="pinner">
+            <div class="win">
+              <img src="/assets/photo-2.webp" alt="" />
+              <div class="milk"></div>
+              <div class="dark"></div>
+            </div>
+            <div class="note">hi, it’s me</div>
+          </div>
+        </div>`;
+      const obj = $('.pl', host), dark = $('.dark', obj), milk = $('.milk', obj), note = $('.note', obj);
+      return {
+        obj,
+        update(p) {
+          dark.style.opacity = 1 - seg(p, 0.02, 0.62) ** 0.9;
+          milk.style.opacity = Math.sin(Math.PI * seg(p, 0.25, 1)) * 0.55;
+          note.style.opacity = seg(p, 0.6, 0.9);
+        },
+        async finish() {
+          const pin = $('.pinner', obj);
+          pin.style.animation = 'none';
+          await pin.animate(
+            { rotate: ['0deg', '-5deg', '4deg', '-3deg', '1.5deg', '0deg'] },
+            { duration: 520, easing: 'ease-in-out' }
+          ).finished;
+        },
+        during(ms) {
+          fade(note, 1, 0, { duration: ms * 0.35 });
+        },
+      };
+    },
+  },
+
+  {
+    name: 'Prayer flags',
+    caption: 'stringing up the flags',
+    target: '#flags .flags',
+    build() {
+      const N = 10;
+      const slices = Array.from({ length: N }, (_, i) => {
+        const L = Math.max(0, i * 10 - 0.4), R = Math.max(0, 100 - (i + 1) * 10 - 0.4);
+        return `<div class="slice" style="clip-path: inset(0 ${R}% 0 ${L}%)"><img src="/assets/flags.webp" alt="" /></div>`;
+      }).join('');
+      host.innerHTML = `
+        <div class="o fl">
+          <div class="fw">
+            <svg class="guide" viewBox="0 0 100 33" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M0 5 Q 50 30 100 5" />
+            </svg>
+            ${slices}
+          </div>
+        </div>`;
+      const obj = $('.fl', host), guide = $('.guide path', obj);
+      const els = [...obj.querySelectorAll('.slice')];
+      let shown = 0;
+      return {
+        obj,
+        update(p) {
+          guide.style.strokeDashoffset = 1 - seg(p, 0, 0.12);
+          const want = Math.min(N, Math.floor(seg(p, 0.06, 1) * N + 0.0001));
+          while (shown < want) {
+            const el = els[shown++];
+            el.style.opacity = 1;
+            if (!reduce.matches)
+              el.animate(
+                [{ transform: 'translateY(-18%) rotate(-10deg)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+                { duration: 620, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }
+              );
+          }
+        },
+        async finish() {
+          fade($('.guide', obj), 1, 0, { duration: 200 });
+          await $('.fw', obj).animate(
+            { transform: ['none', 'rotate(1.6deg) translateY(-2%)', 'rotate(-0.8deg)', 'none'] },
+            { duration: 700, easing: 'ease-in-out' }
+          ).finished;
+        },
+        during() {},
+      };
+    },
+  },
+
+  {
+    name: 'Envelope',
+    caption: 'sealing the envelope',
+    target: '#card .card',
+    build() {
+      host.innerHTML = `
+        <div class="o ev">
+          <div class="flip">
+            <div class="face front">
+              <img src="/assets/env-closed.webp" alt="" />
+              <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="track" cx="50" cy="50" r="44" pathLength="1" />
+                <circle class="bar" cx="50" cy="50" r="44" pathLength="1" />
+              </svg>
+            </div>
+            <div class="face back">
+              <img src="/assets/card-bg.webp" alt="" />
+              <span class="dash"></span>
+            </div>
+          </div>
+        </div>`;
+      const obj = $('.ev', host), bar = $('.bar', obj);
+      return {
+        obj,
+        update(p) { bar.style.strokeDashoffset = 1 - p; },
+        async finish() {
+          const seal = $('.seal', obj);
+          await seal.animate({ scale: [1, 1.25, 1], opacity: [1, 1, 0] }, { duration: 420, easing: 'ease-out', fill: 'forwards' }).finished;
+          await $('.flip', obj).animate(
+            [{ transform: 'rotateY(0deg) scale(1)' }, { transform: 'rotateY(90deg) scale(1.06)' }, { transform: 'rotateY(180deg) scale(1)' }],
+            { duration: reduce.matches ? 1 : 760, easing: 'cubic-bezier(0.45, 0, 0.2, 1)', fill: 'forwards' }
+          ).finished;
+        },
+        during() {},
+      };
+    },
+  },
+
+  {
+    name: 'Chai',
+    caption: 'brewing chai',
+    target: '#chai .chai',
+    build() {
+      host.innerHTML = `
+        <div class="o ch">
+          <div class="clip ghost"><img src="/assets/chai.webp" alt="" /></div>
+          <div class="clip fill"><img src="/assets/chai.webp" alt="" /></div>
+          <svg class="steam" viewBox="0 0 120 110" aria-hidden="true">
+            <path d="M40 104c-10-14 10-22 0-38s8-26 2-44" />
+            <path d="M62 106c-9-16 12-24 2-42s6-28 0-46" />
+            <path d="M84 104c-8-12 9-20 1-34s5-22 0-36" />
+          </svg>
+        </div>`;
+      const obj = $('.ch', host), fill = $('.fill', obj);
+      let t0 = performance.now();
+      return {
+        obj,
+        update(p) {
+          // Liquid line rises from the bottom with a gentle moving wave on top.
+          const level = 100 - 100 * (p < 1 ? p * 1.02 : 1.1);
+          const amp = p < 1 ? 2.2 : 0;
+          const ph = (performance.now() - t0) / 260;
+          const pts = [];
+          for (let i = 0; i <= 20; i++) {
+            const x = i * 5;
+            pts.push(`${x}% ${level + Math.sin(i * 0.7 + ph) * amp}%`);
+          }
+          fill.style.clipPath = `polygon(${pts.join(',')}, 100% 100%, 0% 100%)`;
+        },
+        async finish() {
+          fade($('.steam', obj), 0, 1, { duration: 500 });
+          await obj.animate({ transform: ['none', 'translateY(-6px) rotate(-2deg)', 'none'] }, { duration: 460, easing: 'ease-in-out' }).finished;
+        },
+        during() {},
+      };
+    },
+  },
+  {
+    name: 'Clouds',
+    caption: '',
+    minMs: 1800,
+    get target() { return cloudVariant === 'sketch' ? '#mountains .rot' : '#__none'; },
+    build() {
+      const variant = cloudVariant;
+      const W = innerWidth, H = innerHeight;
+      const vertical = H > W * 1.15; // portrait phones part top/bottom
+      const ridge = [[0,100],[2.1,85.2],[4.2,75.6],[6.3,72.3],[8.3,67.6],[10.4,64.5],[12.5,62.3],[14.6,55.5],[16.7,51],[18.8,52.5],[20.8,52.1],[22.9,49.2],[25,42.6],[27.1,42.2],[29.2,41.4],[31.3,43.8],[33.3,46.3],[35.4,43.6],[37.5,37.9],[39.6,32.2],[41.7,33.6],[43.8,35.2],[45.8,28.7],[47.9,21.7],[50,16.8],[52.1,12.5],[54.2,9],[56.3,15.6],[58.3,21.9],[60.4,23.8],[62.5,32],[64.6,33.6],[66.7,38.9],[68.8,39.5],[70.8,43.8],[72.9,50.8],[75,52.1],[77.1,47.7],[79.2,47.1],[81.3,51.6],[83.3,54.9],[85.4,61.7],[87.5,66.4],[89.6,64.6],[91.7,69.7],[93.8,73.2],[95.8,76],[97.9,81.3],[99.9,100]];
+      const Y = 28.95 / 100;
+      const pt = ([x, y]) => `${x} ${(y * Y).toFixed(2)}`;
+      const ridgeD = 'M' + ridge.map(pt).join(' L');
+      const snow = [
+        [[54.2, 9], [52.6, 24], [54, 34], [52.8, 46]],
+        [[39.6, 32.2], [41, 44], [40, 55]],
+        [[25, 42.6], [26.4, 54], [25.4, 63]],
+        [[58.3, 21.9], [61, 33], [60, 42]],
+        [[77.1, 47.7], [78.6, 58], [77.8, 66]],
+      ].map((l) => 'M' + l.map(pt).join(' L'));
+
+      host.innerHTML = `
+        <div class="clouds"><div class="sky"></div></div>
+        <div class="o cw">
+          ${variant === 'sketch' ? `
+          <div class="o sk">
+            <svg viewBox="0 0 100 28.95" preserveAspectRatio="none" aria-hidden="true">
+              <path class="d ridge" pathLength="1" d="${ridgeD}" />
+              ${snow.map((d) => `<path class="d snow" pathLength="1" d="${d}" />`).join('')}
+              <circle class="d extra sun" pathLength="1" cx="84" cy="-3" r="3.4" />
+              <path class="d extra bird" pathLength="1" d="M66 -5.5 q1.3 -1.2 2.6 0 q1.3 -1.2 2.6 0" />
+              <path class="d extra bird" pathLength="1" d="M72.5 -9 q1 -0.9 2 0 q1 -0.9 2 0" />
+            </svg>
+            <img src="/assets/mountains.webp" alt="" />
+          </div>` : ''}
+          <div class="word">${variant === 'sketch' ? 'namaste' : 'hello there'}</div>
+          <svg class="swash" viewBox="0 0 260 22" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M8 14 C 60 4, 130 20, 190 10 S 245 6, 252 12" />
+          </svg>
+        </div>`;
+
+      /* Clouds: three depth layers, each split into two halves that meet in the middle.
+         Painted once into small canvases (soft edges baked in) — the animation only moves them. */
+      const clouds = $('.clouds', host);
+      const LAYERS = [
+        { R: 0.24, tint: '250,240,229', a: 0.95, seam: 0.10, out: 1.06, dd: '11s', da: 14, zoom: 1.5 },
+        { R: 0.19, tint: '253,247,240', a: 0.95, seam: 0.04, out: 1.16, dd: '8s',  da: 10, zoom: 1.9 },
+        { R: 0.15, tint: '255,252,248', a: 0.97, seam: -0.03, out: 1.3, dd: '6s', da: 7,  zoom: 2.5 },
+      ];
+      const halves = [];
+      LAYERS.forEach((L, li) => {
+        [0, 1].forEach((side) => {
+          // Seam runs along the long axis; "depth" goes from the seam into the cloud body.
+          const along = vertical ? W : H;
+          const across = (vertical ? H : W) * (0.5 + 0.12 + L.seam);
+          const el = document.createElement('div');
+          el.className = 'half';
+          const drift = document.createElement('div');
+          drift.className = 'drift ' + (vertical ? 'v' : 'h');
+          drift.style.setProperty('--dd', L.dd);
+          drift.style.setProperty('--da', (side ? 1 : -1) * L.da + 'px');
+          drift.style.animationDelay = -li * 1.7 + 's';
+          const cw = vertical ? along : across, ch = vertical ? across : along;
+          drift.append(paintCloud(cw, ch, vertical, side, L, li * 7 + side * 13 + 3));
+          el.append(drift);
+          Object.assign(el.style, vertical
+            ? { left: 0, width: W + 'px', height: across + 'px', [side ? 'bottom' : 'top']: 0 }
+            : { top: 0, height: H + 'px', width: across + 'px', [side ? 'right' : 'left']: 0 });
+          clouds.append(el);
+          halves.push({ el, side, L, across });
+        });
+      });
+
+      const obj = $('.cw', host);
+      const word = $('.word', obj), swash = $('.swash path', obj);
+      const sk = $('.sk', obj);
+      const ridgeP = sk && $('.ridge', sk), snowP = sk ? [...sk.querySelectorAll('.snow')] : [], extra = sk ? [...sk.querySelectorAll('.extra')] : [];
+      const sketch = variant === 'sketch';
+      return {
+        obj,
+        update(p) {
+          if (sketch) {
+            ridgeP.style.strokeDashoffset = 1 - seg(p, 0, 0.5);
+            snowP.forEach((s, i) => (s.style.strokeDashoffset = 1 - seg(p, 0.3 + i * 0.05, 0.55 + i * 0.05)));
+            extra.forEach((s, i) => (s.style.strokeDashoffset = 1 - seg(p, 0.45 + i * 0.06, 0.65 + i * 0.06)));
+          }
+          const wp = sketch ? seg(p, 0.42, 0.9) : seg(p, 0.04, 0.84);
+          const pos = (1 - wp) * 100 + '% 0';
+          word.style.webkitMaskPosition = pos; word.style.maskPosition = pos;
+          swash.style.strokeDashoffset = 1 - seg(p, sketch ? 0.88 : 0.82, 1);
+        },
+        async finish() {
+          await new Promise((r) => setTimeout(r, reduce.matches ? 0 : 280)); // let the word breathe
+        },
+        during() {},
+        async handoff(d, alive) {
+          const fly_ = variant === 'fly';
+          const PART = reduce.matches ? 400 : fly_ ? 1500 : 1400;
+          const ease = 'cubic-bezier(0.65, 0, 0.25, 1)';
+          // 1. The word lifts away.
+          const wordEls = sketch ? [word, $('.swash', obj)] : [obj];
+          wordEls.forEach((el) => el.animate(
+            [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-14px) scale(0.98)' }],
+            { duration: 420, easing: 'ease-in', fill: 'forwards' }
+          ));
+          fade($('.skip-hint'), 1, 0, { duration: 200 });
+          // 2. Clouds part — nearer layers travel further, so there's depth.
+          const pause = reduce.matches ? 0 : 160;
+          halves.forEach(({ el, side, L, across }) => {
+            const dir = side ? 1 : -1;
+            const dist = dir * across * L.out;
+            const tr = vertical ? `translateY(${dist}px)` : `translateX(${dist}px)`;
+            if (fly_) {
+              // Scale around the screen centre: rush past the viewer.
+              const r = el.getBoundingClientRect();
+              el.style.transformOrigin = `${W / 2 - r.left}px ${H / 2 - r.top}px`;
+            }
+            el.animate(
+              [{ transform: 'none', opacity: 1 }, { transform: `${tr}${fly_ ? ` scale(${L.zoom})` : ''}`, opacity: fly_ ? 0 : 1 }],
+              { duration: reduce.matches ? PART : PART - (L.out - 1) * 300, delay: pause, easing: ease, fill: 'forwards' }
+            );
+          });
+          loader.style.background = 'transparent';
+          fade($('.sky', clouds), 1, 0, { duration: 700, delay: pause + 120, easing: 'ease-out' });
+          // 3. The page zooms in behind them, like the camera arriving.
+          if (!reduce.matches)
+            site.animate(
+              [{ transform: `scale(${fly_ ? 1.22 : 1.1})` }, { transform: 'scale(1)' }],
+              { duration: PART + 200, delay: pause, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+            );
+          // 4. Sketch variant: the drawing flies to the real mountains and becomes them.
+          if (sketch) {
+            const target = targetOf(d, '#mountains .rot');
+            const from = lift(sk);
+            $('svg', sk).animate({ opacity: [1, 1, 0], offset: [0, 0.35, 0.9] }, { duration: PART, delay: pause, fill: 'forwards' });
+            $('img', sk).animate({ opacity: [0, 0, 1], offset: [0, 0.35, 0.9] }, { duration: PART, delay: pause, fill: 'forwards' });
+            await new Promise((r) => setTimeout(r, pause));
+            await sk.animate(
+              [
+                { transform: `translate(0px, 0px) rotate(${from.r0}deg) scale(1)` },
+                { transform: `translate(${target.cx - from.cx}px, ${target.cy - from.cy}px) rotate(${target.rot}deg) scale(${target.w / from.w})` },
+              ],
+              { duration: PART, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' }
+            ).finished;
+            if (!alive()) return;
+            land(d, '#mountains .rot');
+            await fade(sk, 1, 0, { duration: 160 }).finished;
+          } else {
+            await new Promise((r) => setTimeout(r, PART + pause));
+          }
+        },
+      };
+    },
+  },
+  {
+    name: 'Namaste',
+    caption: '',
+    minMs: 4200,
+    lateSite: true, // load the hero only as the clouds open, so its own entrance plays during the zoom
+    target: '#__none',
+    build() {
+      const W = innerWidth, H = innerHeight, M = Math.max(W, H);
+
+      /* ---- Mountain line art (traced from the hero's mountains, plus extra detail) ---- */
+      const ridge = [[0,100],[2.1,85.2],[4.2,75.6],[6.3,72.3],[8.3,67.6],[10.4,64.5],[12.5,62.3],[14.6,55.5],[16.7,51],[18.8,52.5],[20.8,52.1],[22.9,49.2],[25,42.6],[27.1,42.2],[29.2,41.4],[31.3,43.8],[33.3,46.3],[35.4,43.6],[37.5,37.9],[39.6,32.2],[41.7,33.6],[43.8,35.2],[45.8,28.7],[47.9,21.7],[50,16.8],[52.1,12.5],[54.2,9],[56.3,15.6],[58.3,21.9],[60.4,23.8],[62.5,32],[64.6,33.6],[66.7,38.9],[68.8,39.5],[70.8,43.8],[72.9,50.8],[75,52.1],[77.1,47.7],[79.2,47.1],[81.3,51.6],[83.3,54.9],[85.4,61.7],[87.5,66.4],[89.6,64.6],[91.7,69.7],[93.8,73.2],[95.8,76],[97.9,81.3],[99.9,100]];
+      const Y = 28.95 / 100;
+      const P = (x, y) => `${x.toFixed(2)} ${(y * Y).toFixed(2)}`;
+      const line = (pts) => 'M' + pts.map(([x, y]) => P(x, y)).join(' L');
+      const interp = (pts, x) => {
+        for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) {
+          const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+          return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0 || 1);
+        }
+        return pts[pts.length - 1][1];
+      };
+      // Back range: only drawn where it rises above the front ridge (no see-through lines).
+      const backPts = [[8,70],[14,52],[20,38],[26,46],[33,28],[38,40],[44,36],[50,30],[58,34],[64,24],[68,22],[73,32],[80,40],[86,36],[92,52],[98,70]];
+      const backSegs = [];
+      let cur = [];
+      for (let x = 8; x <= 98; x += 0.5) {
+        const by = interp(backPts, x), my = interp(ridge, x);
+        if (by < my - 1.2) cur.push([x, by]);
+        else if (cur.length) { if (cur.length > 2) backSegs.push(cur); cur = []; }
+      }
+      if (cur.length > 2) backSegs.push(cur);
+      // Hatching on the shadow (right-hand, descending) slopes
+      const hatch = [];
+      for (let i = 1; i < ridge.length - 2; i++) {
+        const [x, y] = ridge[i], [, yn] = ridge[i + 1];
+        if (x < 14 || x > 90 || yn <= y) continue;
+        for (let k = 0; k < 2; k++) {
+          const xs = x + k * 1.0, ys = interp(ridge, xs) + 3;
+          const len = 6 + ((i * 7 + k * 3) % 5);
+          hatch.push(line([[xs, ys], [xs - 1.1, ys + len]]));
+        }
+      }
+      const snowcap = [
+        [[48.6, 22], [50.2, 27], [51.8, 22.5], [53.4, 29], [55, 23], [56.6, 28], [58, 24.5]],
+        [[37.2, 41], [38.6, 45.5], [40, 41.5], [41.4, 46], [42.8, 42]],
+        [[24, 48], [25.4, 52], [26.8, 48.5], [28.2, 52.5], [29.6, 48.8]],
+      ].map(line);
+      const snow = [
+        [[54.2, 9], [52.6, 24], [54, 34], [52.8, 46]],
+        [[39.6, 32.2], [41, 44], [40, 55]],
+        [[25, 42.6], [26.4, 54], [25.4, 63]],
+        [[58.3, 21.9], [61, 33], [60, 42]],
+        [[77.1, 47.7], [78.6, 58], [77.8, 66]],
+      ].map(line);
+      const hill = `M${P(6, 92)} Q ${P(18, 80)} ${P(30, 90)} T ${P(56, 88)} T ${P(80, 90)} T ${P(97, 88)}`;
+      const tree = (x, h) => `M${P(x, 98)} L${P(x, 98 - h)} M${P(x - 1.3, 98 - h * 0.25)} L${P(x, 98 - h)} L${P(x + 1.3, 98 - h * 0.25)} M${P(x - 0.9, 98 - h * 0.55)} L${P(x, 98 - h * 0.95)} L${P(x + 0.9, 98 - h * 0.55)}`;
+      const trees = [[9, 14], [11.4, 18], [13.6, 12], [86, 13], [88.4, 17], [90.6, 11]].map(([x, h]) => tree(x, h));
+      const rays = Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2, r0 = 4.8, r1 = 6.4, cx = 86, cy = -14;
+        return `M${(cx + Math.cos(a) * r0).toFixed(2)} ${(cy + Math.sin(a) * r0).toFixed(2)} L${(cx + Math.cos(a) * r1).toFixed(2)} ${(cy + Math.sin(a) * r1).toFixed(2)}`;
+      });
+      const birds = ['M64 -10 q1.4 -1.3 2.8 0 q1.4 -1.3 2.8 0', 'M71 -15 q1.1 -1 2.2 0 q1.1 -1 2.2 0', 'M58.5 -16 q0.9 -0.8 1.8 0 q0.9 -0.8 1.8 0'];
+      const path = (cls, d) => `<path class="d ${cls}" pathLength="1" d="${d}" />`;
+
+      host.innerHTML = `
+        <div class="clouds blue"><div class="sky"></div></div>
+        <div class="o cw nm">
+          <div class="o sk">
+            <svg viewBox="0 0 100 28.95" preserveAspectRatio="none" aria-hidden="true">
+              ${backSegs.map((sg) => path('back', line(sg))).join('')}
+              ${path('ridge', line(ridge))}
+              ${snowcap.map((d) => path('snowcap', d)).join('')}
+              ${snow.map((d) => path('snow', d)).join('')}
+              ${hatch.map((d) => path('hatch', d)).join('')}
+              ${path('hill', hill)}
+              ${trees.map((d) => path('tree', d)).join('')}
+              <circle class="d extra sun" pathLength="1" cx="86" cy="-14" r="3.4" />
+              ${rays.map((d) => path('extra ray', d)).join('')}
+              ${birds.map((d) => path('extra bird', d)).join('')}
+            </svg>
+          </div>
+          <div class="word">namaste</div>
+          <svg class="swash" viewBox="0 0 260 22" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M8 14 C 60 4, 130 20, 190 10 S 245 6, 252 12" />
+          </svg>
+        </div>`;
+
+      /* ---- Dense blue clouds, arriving from every side ---- */
+      const clouds = $('.clouds', host);
+      const sprites = cloudSprites();
+      const D = Math.min(1100, Math.max(460, M * 0.72));
+      const step = D * 0.4;
+      const cx0 = W / 2, cy0 = H / 2, maxDist = Math.hypot(cx0, cy0) || 1;
+      let seed = 11;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const clumps = [];
+      for (let y = -step * 0.3; y <= H + step * 0.3; y += step) {
+        for (let x = -step * 0.3; x <= W + step * 0.3; x += step) {
+          const px = x + (rnd() - 0.5) * step * 0.7, py = y + (rnd() - 0.5) * step * 0.7;
+          const z = rnd();
+          const size = D * (0.78 + z * 0.45);
+          let dx = px - cx0, dy = py - cy0;
+          const dist = Math.hypot(dx, dy);
+          if (dist < step * 0.7) { const a = rnd() * Math.PI * 2; dx = Math.cos(a); dy = Math.sin(a); }
+          const len = Math.hypot(dx, dy) || 1;
+          clumps.push({ px, py, z, size, ux: dx / len, uy: dy / len, dist });
+        }
+      }
+      clumps.sort((a, b) => a.z - b.z); // far clouds first, near clouds on top
+      clumps.forEach((c, i) => {
+        const el = document.createElement('div');
+        el.className = 'clump';
+        Object.assign(el.style, { width: c.size + 'px', height: c.size * 0.8 + 'px', left: c.px - c.size / 2 + 'px', top: c.py - c.size * 0.4 + 'px' });
+        const cd = document.createElement('div');
+        cd.className = 'cd';
+        cd.style.setProperty('--t', (6 + rnd() * 5).toFixed(1) + 's');
+        cd.style.setProperty('--dx', ((rnd() - 0.5) * 24).toFixed(1) + 'px');
+        cd.style.setProperty('--dy', ((rnd() - 0.5) * 10).toFixed(1) + 'px');
+        cd.style.animationDelay = (-rnd() * 6).toFixed(1) + 's';
+        const img = document.createElement('img');
+        img.src = sprites[i % sprites.length];
+        img.alt = '';
+        if (rnd() > 0.5) img.style.scale = '-1 1';
+        cd.append(img); el.append(cd); clouds.append(el);
+        c.el = el;
+        // Arrive from the edges, inward toward the middle.
+        const E = M * 0.6 * (0.7 + c.z * 0.6);
+        if (!reduce.matches)
+          el.animate(
+            [{ transform: `translate(${c.ux * E}px, ${c.uy * E}px) scale(1.2)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+            { duration: 1100 + c.z * 300, delay: rnd() * 260, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+          );
+      });
+
+      const obj = $('.nm', host);
+      const sk = $('.sk', obj), word = $('.word', obj), swash = $('.swash path', obj);
+      const q = (c) => [...sk.querySelectorAll('.' + c)];
+      const groups = [
+        [q('ridge'), 0.38, 0.64],
+        [q('back'), 0.48, 0.68],
+        [q('snowcap'), 0.56, 0.72],
+        [q('snow'), 0.57, 0.73],
+        [q('hatch'), 0.6, 0.78],
+        [q('hill'), 0.62, 0.74],
+        [q('tree'), 0.66, 0.78],
+        [q('extra'), 0.66, 0.8],
+      ];
+      return {
+        obj,
+        update(p) {
+          for (const [els, a, b] of groups) {
+            const n = els.length;
+            els.forEach((el, i) => {
+              // stagger the members of each group across its window
+              const span = (b - a) * (n > 1 ? 0.55 : 1);
+              const s0 = a + (n > 1 ? ((b - a - span) * i) / (n - 1) : 0);
+              el.style.strokeDashoffset = 1 - seg(p, s0, s0 + span);
+            });
+          }
+          const pos = (1 - seg(p, 0.74, 0.95)) * 100 + '% 0';
+          word.style.webkitMaskPosition = pos; word.style.maskPosition = pos;
+          swash.style.strokeDashoffset = 1 - seg(p, 0.93, 1);
+        },
+        async finish() {
+          await new Promise((r) => setTimeout(r, reduce.matches ? 0 : 450)); // hold the finished drawing a beat
+        },
+        during() {},
+        async handoff(_, alive, startHero) {
+          const RM = reduce.matches;
+          // 1. The sketch and the word go first (the hero starts loading underneath meanwhile).
+          const heroReady = startHero();
+          const [, d] = await Promise.all([
+            obj.animate(
+              [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-16px) scale(0.97)' }],
+              { duration: RM ? 200 : 520, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+            ).finished,
+            heroReady,
+          ]);
+          if (!alive()) return;
+          fade($('.skip-hint'), 1, 0, { duration: 200 });
+          // 2. Clouds scatter outward in every direction, the middle opening first,
+          //    nearer clouds rushing past bigger and faster (the camera flying through).
+          const OUT = RM ? 450 : 1700;
+          clumps.forEach((c) => {
+            const X = M * 0.9 * (0.8 + c.z * 0.8);
+            const delay = RM ? 0 : (c.dist / maxDist) * 260;
+            c.el.animate(
+              [
+                { transform: 'none', opacity: 1 },
+                { transform: `translate(${c.ux * X * 0.55}px, ${c.uy * X * 0.55}px) scale(${1 + (0.4 + c.z * 0.8) * 0.55})`, opacity: 0.85, offset: 0.55 },
+                { transform: `translate(${c.ux * X}px, ${c.uy * X}px) scale(${1.4 + c.z * 0.9})`, opacity: 0 },
+              ],
+              { duration: OUT - c.z * 350, delay, easing: 'cubic-bezier(0.55, 0, 0.3, 1)', fill: 'forwards' }
+            );
+          });
+          loader.style.background = 'transparent';
+          fade($('.sky', clouds), 1, 0, { duration: RM ? 300 : 900, delay: RM ? 0 : 280, easing: 'ease-out' });
+          // 3. The page zooms in as the clouds clear.
+          //    (Zoom the hero's own wrapper inside the page, so the paper background stays put.)
+          const vp = d.querySelector('.viewport');
+          if (!RM && vp)
+            vp.animate(
+              [{ transform: 'scale(1.35)', opacity: 0.4 }, { transform: 'scale(1)', opacity: 1 }],
+              { duration: 2000, delay: 120, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            );
+          await new Promise((r) => setTimeout(r, OUT + 300));
+        },
+      };
+    },
+  },
+];
+
+/* ---------- Cloud painter ---------- */
+/* A handful of soft blue cumulus sprites, painted once and reused by every clump. */
+let spriteCache = null;
+function cloudSprites() {
+  if (spriteCache) return spriteCache;
+  const S = 640, k = 0.5, out = [];
+  for (let v = 0; v < 5; v++) {
+    const c = document.createElement('canvas');
+    c.width = S * k; c.height = S * 0.8 * k;
+    const g = c.getContext('2d');
+    g.scale(k, k);
+    let s = (v + 3) * 7919;
+    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    const blob = (x, y, r, col, a) => {
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, `rgba(${col},${a})`);
+      gr.addColorStop(0.55, `rgba(${col},${a * 0.75})`);
+      gr.addColorStop(1, `rgba(${col},0)`);
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    };
+    const cx = S / 2, cy = S * 0.38, puffs = [];
+    for (let i = 0; i < 30; i++) {
+      const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
+      const x = cx + Math.cos(a) * rr * S * 0.27;
+      const y = cy + Math.sin(a) * rr * S * 0.13 - (1 - rr) * S * 0.03;
+      const r = S * (0.08 + rnd() * 0.09) * (1.15 - rr * 0.4);
+      puffs.push([x, y, r]);
+    }
+    puffs.sort((a, b) => a[1] - b[1]);
+    puffs.forEach(([x, y, r]) => blob(x, y + r * 0.28, r * 1.05, '92,120,158', 0.3));   // cool shadow underneath
+    puffs.forEach(([x, y, r]) => blob(x, y, r, '226,235,246', 0.92));                   // body
+    puffs.forEach(([x, y, r]) => blob(x - r * 0.15, y - r * 0.25, r * 0.6, '255,255,255', 0.55)); // sunlit top
+    out.push(c.toDataURL('image/png'));
+  }
+  return (spriteCache = out);
+}
+
+function paintCloud(w, h, vertical, side, L, seed) {
+  const k = 0.5; // half resolution is plenty: the edges are soft
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(w * k); c.height = Math.ceil(h * k);
+  const g = c.getContext('2d');
+  g.scale(k, k);
+  let s = seed * 9301 + 49297;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const R = Math.min(Math.max(w, h), 1600) * L.R;
+  const along = vertical ? w : h, across = vertical ? h : w;
+  // (u along the seam, v = distance from the seam into the body) → canvas x/y
+  const at = (u, v) => {
+    if (vertical) return [u, side ? v : h - v];
+    return [side ? v : w - v, u];
+  };
+  const blob = (u, v, r, col, a, dy = 0) => {
+    const [x, y0] = at(u, v); const y = y0 + dy;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, `rgba(${col},${a})`);
+    gr.addColorStop(0.5, `rgba(${col},${a * 0.8})`);
+    gr.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  };
+  const puffs = [];
+  // Puffy edge along the seam
+  for (let u = -R * 0.5; u < along + R * 0.5; u += R * (0.55 + rnd() * 0.35))
+  { const r = R * (0.55 + rnd() * 0.5); puffs.push([u, r * 1.02 + rnd() * R * 0.45, r]); }
+  // Dense body behind it
+  const n = Math.ceil((along * across) / (R * R) * 0.85);
+  for (let i = 0; i < n; i++) { const r = R * (0.7 + rnd() * 0.7); puffs.push([rnd() * along, Math.max(r, R * 1.4 + rnd() * (across - R * 1.2)), r]); }
+  // Warm shadow first, then the lit cloud slightly above it
+  puffs.sort((a, b) => b[1] - a[1]); // paint far-from-seam first so the seam puffs sit on top
+  puffs.forEach(([u, v, r]) => { blob(u, v, r * 1.04, '190,160,130', 0.32, R * 0.2); blob(u, v, r, L.tint, L.a, -R * 0.05); });
+  return c;
+}
+
+/* ---------- Runner ---------- */
+const [hNum, hVar] = location.hash.slice(1).split('/');
+let current = +(hNum || 1) - 1;
+let cloudVariant = ['curtain', 'fly', 'sketch'].includes(hVar) ? hVar : 'sketch';
+if (!(current >= 0 && current < LOADERS.length)) current = 0;
+let duration = 2600;
+let token = 0;
+let skipAt = null;
+
+async function run() {
+  const my = ++token;
+  skipAt = null;
+  site.src = 'about:blank';
+  flyLayer.replaceChildren();
+  [loader, caption, site, $('.skip-hint')].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+  loader.style.display = '';
+  loader.style.opacity = 1;
+  loader.style.background = '';
+  caption.style.opacity = 1;
+
+  const def = LOADERS[current];
+  caption.textContent = def.caption;
+  const api = def.build();
+  api.update(0);
+  fade(api.obj, 0, 1, { duration: 400, easing: 'ease-out' });
+
+  // Simulated network: fast start, slower tail (feels like real loading).
+  const start = performance.now();
+  let p = 0;
+  await new Promise((done) => {
+    const step = (now) => {
+      if (my !== token) return;
+      const t = clamp((now - start) / Math.max(duration, def.minMs || 0));
+      let target = 1 - (1 - t) ** 2.2;
+      if (skipAt) {
+        const k = clamp((now - skipAt.time) / 280);
+        target = skipAt.p + (1 - skipAt.p) * (1 - (1 - k) ** 3);
+      }
+      p = Math.max(p, target);
+      api.update(p);
+      if (p >= 1) return done();
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    onSkip = () => { if (!skipAt) skipAt = { time: performance.now(), p }; };
+  });
+  if (my !== token) return;
+  onSkip = null;
+
+  // Begin loading the real site under the loader while the "done" beat plays.
+  const siteReady = def.lateSite ? null : startSite(def.target);
+  fade(caption, 1, 0, { duration: 250 });
+  await api.finish();
+  const d = siteReady ? await siteReady : null;
+  if (my !== token) return;
+
+  if (api.handoff) {
+    await api.handoff(d, () => my === token, () => startSite(def.target));
+    if (my === token) { loader.style.display = 'none'; flyLayer.replaceChildren(); }
+    return;
+  }
+
+  const target = targetOf(d, def.target);
+  const from = lift(api.obj);
+  fade(loader, 1, 0, { duration: 520, easing: 'ease-out' }).finished.then(() => { if (my === token) loader.style.display = 'none'; });
+  api.during(FLY_MS);
+  await fly(api.obj, from, target);
+  if (my !== token) return;
+
+  land(d, def.target);
+  await fade(api.obj, 1, 0, { duration: 140 }).finished;
+  if (my === token) flyLayer.replaceChildren();
+}
+
+let onSkip = null;
+loader.addEventListener('pointerdown', () => onSkip?.());
+
+/* ---------- Panel ---------- */
+const picks = [...document.querySelectorAll('#picks button')];
+const speeds = [...document.querySelectorAll('#speeds button')];
+const variants = [...document.querySelectorAll('#variants button')];
+const setHash = () => history.replaceState(null, '', '#' + (current + 1) + (current === 5 ? '/' + cloudVariant : ''));
+const sync = () => {
+  picks.forEach((b) => b.classList.toggle('on', +b.dataset.i === current));
+  variants.forEach((b) => b.classList.toggle('on', b.dataset.v === cloudVariant));
+  $('#variants').hidden = current !== 5;
+  speeds.forEach((b) => b.classList.toggle('on', +b.dataset.d === duration));
+};
+picks.forEach((b) => b.addEventListener('click', () => { current = +b.dataset.i; setHash(); sync(); run(); }));
+speeds.forEach((b) => b.addEventListener('click', () => { duration = +b.dataset.d; sync(); run(); }));
+variants.forEach((b) => b.addEventListener('click', () => { cloudVariant = b.dataset.v; setHash(); sync(); run(); }));
+$('#replay').addEventListener('click', run);
+$('#toggle').addEventListener('click', () => {
+  const p = $('#panel');
+  p.classList.toggle('min');
+  $('#toggle').textContent = p.classList.contains('min') ? 'Loaders' : '–';
+});
+$('#panel').addEventListener('pointerdown', (e) => e.stopPropagation());
+sync();
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sound board</title>
+<style>
+  :root { --ink: #3a2416; --brown: #6f2c06; --paper: #fbf5ec; --line: rgba(111, 44, 6, 0.14); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 'Urbanist', system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 120px; }
+  h1 { font-size: 26px; margin: 0 0 4px; color: var(--brown); }
+  .lede { margin: 0 0 24px; color: #6b5f5f; }
+  h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a7a70; margin: 28px 0 8px; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); transition: opacity 160ms; }
+  li.removed { opacity: 0.45; }
+  li.removed .name { text-decoration: line-through; }
+  .play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--brown); color: #fff; cursor: pointer; display: grid; place-items: center; transition: scale 120ms; }
+  .play:active { scale: 0.92; }
+  .play svg { width: 16px; height: 16px; fill: currentColor; margin-left: 2px; }
+  .name { font-weight: 700; font-size: 16px; }
+  .where { color: #6b5f5f; font-size: 14px; }
+  .code { font: 12px ui-monospace, monospace; color: #8a7a70; }
+  label.rm { display: flex; gap: 6px; align-items: center; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  label.rm input { width: 18px; height: 18px; accent-color: #b23a1d; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(251, 245, 236, 0.94); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .bar div { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+  .bar p { margin: 0; font-size: 14px; }
+  .bar button { border: 0; border-radius: 999px; padding: 10px 16px; background: var(--brown); color: #fff; font: 600 14px 'Urbanist', system-ui, sans-serif; cursor: pointer; }
+  .bar .ghost { background: transparent; color: var(--brown); box-shadow: inset 0 0 0 1.5px currentColor; }
+  @media (max-width: 520px) { li { grid-template-columns: 44px 1fr; } label.rm { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sound board</h1>
+  <p class="lede">Every sound on the site. Press play to hear one, and tick “Remove” on any you don’t like. The bar at the bottom lists your picks.</p>
+  <div id="groups"></div>
+</main>
+<div class="bar"><div>
+  <p id="summary">Nothing marked for removal.</p>
+  <span>
+    <button class="ghost" id="playAll" data-no-tick>Play all</button>
+    <button id="copy" data-no-tick>Copy list</button>
+  </span>
+</div></div>
+
+<script type="module">
+  import { play, setSound } from '/src/core/sound.js';
+  setSound(true); // this page always plays, even if the site's speaker is off
+
+  const groups = [
+    ['Everywhere', [
+      ['click', 'Click tick', 'Anything clickable: dock icons, buttons, the postcard, the folder and the post box'],
+    ]],
+    ['Sending a note', [
+      ['rustle', 'Paper rustle', 'Note sheet opens (and, quieter, when it closes)'],
+      ['flapOpen', 'Flap opens', 'Envelope flap folds open; also the hero postcard’s envelope'],
+      ['slide', 'Paper slide', 'Letter slides into the envelope; also the hero letter coming out and going back'],
+      ['flapClose', 'Flap closes', 'Envelope flap folds shut, with a soft tap'],
+      ['seal', 'Wax seal', 'Seal pressed on the envelope'],
+      ['whoosh', 'Whoosh', 'Envelope flies to the post box; hero postcard flips; paper ball tossed (quieter)'],
+      ['clunk', 'Post box clunk', 'Envelope drops into the post box'],
+      ['chime', 'Thank-you chime', 'Two bell notes with “thank you!”'],
+    ]],
+    ['Closing with the X', [
+      ['crumple', 'Paper crumple', 'Postcard scrunched into a ball'],
+      ['thud', 'Soft thud', 'Paper ball lands in the bin'],
+    ]],
+    ['Work section', [
+      ['flick', 'Card flick', 'Each time a new project card comes to the top of the stack'],
+    ]],
+    ['Small extras', [
+      ['pop', 'Pop', 'Photo added, or a copy saved'],
+      ['error', 'Error buzz', 'Note can’t be sent (empty, or a bad email)'],
+    ]],
+  ];
+
+  const icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+  const root = document.getElementById('groups');
+  const all = [];
+  for (const [title, items] of groups) {
+    const h = document.createElement('h2');
+    h.textContent = title;
+    const ul = document.createElement('ul');
+    for (const [id, name, where] of items) {
+      all.push([id, name]);
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <button class="play" data-no-tick aria-label="Play ${name}">${icon}</button>
+        <div><div class="name">${name} <span class="code">${id}</span></div><div class="where">${where}</div></div>
+        <label class="rm" data-no-tick><input type="checkbox" value="${id}" data-no-tick /> Remove</label>`;
+      li.querySelector('.play').addEventListener('click', () => play(id));
+      li.querySelector('input').addEventListener('change', (e) => {
+        li.classList.toggle('removed', e.target.checked);
+        update();
+      });
+      ul.append(li);
+    }
+    root.append(h, ul);
+  }
+
+  const picked = () => [...document.querySelectorAll('input:checked')].map((i) => all.find(([id]) => id === i.value)[1]);
+  const text = () => (picked().length ? `Remove these sounds: ${picked().join(', ')}` : 'Keep all the sounds.');
+  function update() {
+    const p = picked();
+    document.getElementById('summary').textContent = p.length ? `Remove: ${p.join(', ')}` : 'Nothing marked for removal.';
+  }
+
+  document.getElementById('copy').addEventListener('click', async (e) => {
+    try { await navigator.clipboard.writeText(text()); e.target.textContent = 'Copied ✓'; }
+    catch { e.target.textContent = 'Copy failed'; }
+    setTimeout(() => (e.target.textContent = 'Copy list'), 1600);
+  });
+  document.getElementById('playAll').addEventListener('click', () => {
+    all.forEach(([id], i) => setTimeout(() => play(id), i * 1100));
+  });
+</script>
+</body>
+</html>

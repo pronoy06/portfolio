@@ -1,0 +1,94 @@
+/* ---------- Footer: a Himalayan hill-town street ----------
+   The scene is laid out at the artwork's own size (2172×724) and scaled to fit by --k (set in footer.js).
+   The still street is an <img>; everything that moves is drawn on the canvas above it.
+   Figma frame: 1440×543, the street sits 63px below the top edge. */
+
+.site-footer {
+  --dock-room: 120px; /* keep the pavement clear of the pinned dock */
+  position: relative;
+  padding: calc(63 / 1440 * min(100vw, 1920px)) 0 var(--dock-room);
+  overflow: hidden;
+}
+
+.ft-scroll {
+  overflow: hidden;
+}
+
+.ft-frame {
+  position: relative;
+  width: min(100%, 1920px);
+  margin-inline: auto;
+  aspect-ratio: 2172 / 724;
+}
+
+.ft-scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2172px;
+  height: 724px;
+  transform: scale(var(--k, 0.663));
+  transform-origin: 0 0;
+  touch-action: pan-x pan-y;
+  /* The street settles up into place the first time it comes into view. */
+  opacity: 0;
+  translate: 0 36px;
+  transition:
+    opacity 900ms var(--ease-out),
+    translate 1100ms var(--ease-out);
+}
+.site-footer.is-in .ft-scene {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.ft-base,
+.ft-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Things to press ---------- */
+.ft-hot {
+  position: absolute;
+  padding: 0;
+  border-radius: 24px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ft-hot:focus-visible {
+  outline: 6px solid var(--ink-orange);
+  outline-offset: 4px;
+}
+
+/* ---------- Phone: the street is wider than the screen, so it scrolls sideways ---------- */
+@media (max-width: 760px) {
+  .site-footer {
+    --dock-room: 104px;
+    padding-top: 28px;
+  }
+  .ft-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ft-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .ft-frame {
+    width: calc(360px * 2172 / 724);
+    max-width: none;
+  }
+}
+
+/* ---------- Reduced motion: the street is simply there ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ft-scene {
+    transition: none;
+    translate: none;
+  }
+}

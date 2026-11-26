@@ -1,0 +1,6 @@
+/* All styles, in cascade order. index.html links this one file; Vite bundles the imports. */
+@import './base.css';
+@import '../sections/hero/hero.css';
+@import '../sections/note/note.css';
+@import '../sections/work/work.css';
+@import '../sections/footer/footer.css';

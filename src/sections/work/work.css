@@ -1,0 +1,322 @@
+/* ---------- Work: a stack of case-study postcards ---------- */
+
+.work {
+  --dock-room: 112px; /* keep the cards clear of the pinned dock */
+  --card-w: min(1080px, calc(100vw - 64px));
+  --card-h: min(620px, calc(100svh - 48px - var(--dock-room)));
+  position: relative;
+  color: var(--ink-dark);
+}
+
+/* Heading */
+.work-head {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 62svh;
+  padding: 96px 16px 48px;
+  text-align: center;
+}
+.work-kicker {
+  font-family: var(--font-hand);
+  font-size: 30px;
+  color: var(--ink-orange);
+  rotate: -3deg;
+}
+.work-title {
+  margin: 0;
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(44px, 7.4vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ink-brown);
+}
+.work-title-soft {
+  color: var(--ink-muted);
+  opacity: 0.75;
+}
+.work-arrow {
+  width: 54px;
+  margin-top: 18px;
+  rotate: -78deg;
+  opacity: 0.8;
+}
+
+/* The deck: a tall track with a sticky stage the cards stack inside. */
+.deck {
+  position: relative;
+}
+.deck-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  perspective: 1600px;
+  perspective-origin: 50% 0%;
+  overflow: clip;
+}
+
+/* A card */
+.wcard {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  padding: 40px 44px 40px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  border-radius: 22px;
+  background: var(--c);
+  color: var(--ink);
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 36px 60px -34px rgba(52, 28, 12, 0.55),
+    0 10px 22px -12px rgba(52, 28, 12, 0.3);
+  pointer-events: none;
+  font-family: 'Urbanist', system-ui, sans-serif;
+  font-weight: 600;
+}
+.wcard.is-top {
+  pointer-events: auto;
+}
+/* Postcard detail: a dashed line just inside the edge */
+.wcard::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1.5px dashed currentColor;
+  border-radius: 14px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+/* Cards further down the stack sit in shadow */
+.wcard-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #1b0e06;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+.wcard-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(42px, 5.6vw, 76px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.wcard-role {
+  margin-top: 10px;
+  font-size: 15px;
+  opacity: 0.72;
+}
+.wcard-num {
+  font-size: 18px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+.wcard-sum {
+  margin-top: 22px;
+  max-width: 54ch;
+  font-size: 17px;
+  line-height: 1.5;
+  opacity: 0.86;
+  text-wrap: pretty;
+}
+
+.wcard-foot {
+  align-self: end;
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: 36px;
+  align-items: end;
+}
+.wcard-meta {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.wcard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+.wcard-tags li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 40%, transparent);
+}
+
+/* The real link: covers the whole card. On a mouse it hides behind the cursor pill. */
+.wcard-open {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--c);
+  font-size: 14px;
+  text-decoration: none;
+}
+.wcard-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+.wcard-open:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wcard-open {
+    opacity: 0;
+    transition: opacity 160ms var(--ease-out);
+  }
+  .wcard-open:focus-visible {
+    opacity: 1;
+  }
+  .wcard {
+    cursor: none;
+  }
+}
+
+.wcard-cta {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: inline-flex;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--c);
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: 0 0;
+  transition:
+    opacity 180ms var(--ease-out),
+    scale 260ms var(--spring-bouncy);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+.wcard.hovering .wcard-cta {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Screenshots, as little prints */
+.wcard-shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.shot {
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: 7px 7px 20px;
+  border-radius: 4px;
+  background: #fffaf2;
+  rotate: var(--r, 0deg);
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.55);
+  transition: rotate 320ms var(--spring-bouncy), translate 320ms var(--spring-bouncy);
+}
+.shot img,
+.shot-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  object-fit: cover;
+}
+.shot-empty {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: rgba(52, 28, 12, 0.5);
+  background: repeating-linear-gradient(-45deg, rgba(111, 44, 6, 0.06) 0 8px, rgba(111, 44, 6, 0.12) 8px 16px);
+}
+.wcard.hovering .shot {
+  rotate: 0deg;
+  translate: 0 -4px;
+}
+
+/* Reduced motion: a plain list, no deck. */
+.deck.is-static .deck-stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+  perspective: none;
+  display: grid;
+  gap: 24px;
+  padding: 0 0 var(--dock-room);
+}
+.deck.is-static .wcard {
+  position: relative;
+  left: auto;
+  top: auto;
+  margin: 0 auto;
+}
+
+/* Tablets and phones */
+@media (max-width: 760px) {
+  .work {
+    --dock-room: 96px;
+    --card-w: calc(100vw - 32px);
+    --card-h: min(640px, calc(100svh - 32px - var(--dock-room)));
+  }
+  .work-kicker {
+    font-size: 24px;
+  }
+  .wcard {
+    top: 16px;
+    padding: 26px 24px 26px;
+    border-radius: 18px;
+  }
+  .wcard::before {
+    inset: 8px;
+    border-radius: 12px;
+  }
+  .wcard-sum {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+  .wcard-foot {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .wcard-meta {
+    order: 2;
+  }
+  .wcard-shots {
+    gap: 10px;
+  }
+  .shot {
+    padding: 4px 4px 12px;
+  }
+  .shot-empty {
+    font-size: 0;
+  }
+}

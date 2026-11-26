@@ -1,0 +1,19 @@
+{
+  "name": "pronoy-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "assets": "node scripts/optimize-assets.mjs && node scripts/footer-assets.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5",
+    "subset-font": "^2.9.0",
+    "svgo": "^3.3.5",
+    "vite": "^6.4.6",
+    "wawoff2": "^2.0.1"
+  }
+}
