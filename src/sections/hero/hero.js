@@ -1,6 +1,6 @@
 import { Spring, tick, springEasing, supportsLinear, project, rubberband } from '../../core/spring.js';
 import { loaderDone } from '../loader/loader.js';
-import { play as sfx, onSoundChange, setSound, soundOn } from '../../core/sound.js';
+import { play as sfx } from '../../core/sound.js';
 
 const root = document.documentElement;
 const stage = document.getElementById('stage');
@@ -36,12 +36,12 @@ function cssNum(name) {
 function fitStage() {
   const w = cssNum('--stage-w');
   const h = cssNum('--stage-h');
-  const mobile = w < 1000;
+  const mobile = w < 600;
   const vw = root.clientWidth;
   const vh = root.clientHeight;
-  stageScale = Math.min(vw / w, vh / h, mobile ? 1.4 : 1.3);
+  // Figma keeps the composition at 1:1 on large screens (the "large desktop" frame just adds margin).
+  stageScale = Math.min(vw / w, vh / h, mobile ? 1.4 : 1);
   root.style.setProperty('--stage-scale', stageScale);
-  dock.measure();
   if (typeof opened !== 'undefined' && opened) {
     computeFocus();
     renderCard();
@@ -138,8 +138,8 @@ function intro() {
   play(o('postbox'), { opacity: 0, transform: 'translate(40px, 60px) rotate(8deg) scale(0.92)' }, { delay: 760, curve: 'bouncy' });
   play(o('flags'), { opacity: 0, transform: 'translate(-24px, -50px) rotate(-7deg)' }, { delay: 560, curve: 'bouncy' });
   play(o('strip'), { opacity: 0, transform: 'translateY(26px)', clipPath: 'inset(0 100% 0 0)' }, { delay: 660 });
+  play(o('resume'), { opacity: 0, transform: 'translateY(20px) rotate(8deg) scale(0.8)' }, { delay: 900, curve: 'bouncy' });
   play(o('folder'), { opacity: 0, transform: 'scale(0.55) rotate(-12deg)' }, { delay: 860, curve: 'bouncy' });
-  play(o('dock'), { opacity: 0, transform: 'translateY(34px) scale(0.96)' }, { delay: 940, curve: 'soft' });
   // Handwriting: wipe the hint on left→right, then draw the arrow from its tail to its head.
   play(o('tap'), { opacity: 1, clipPath: 'inset(-20% 100% -20% 0)' }, { delay: 1250, duration: 900, curve: 'soft', to: { clipPath: 'inset(-20% 0% -20% 0)' } });
   play(o('arrow'), { opacity: 1, clipPath: 'inset(-20% 0 -20% 100%)' }, { delay: 1900, duration: 700, curve: 'soft', to: { clipPath: 'inset(-20% 0 -20% 0%)' } });
@@ -633,50 +633,6 @@ document.addEventListener('pointerdown', (e) => {
 });
 addEventListener('keydown', (e) => e.key === 'Escape' && setFolder(false));
 
-/* ---------- Dock magnification ---------- */
-
-const dock = (() => {
-  const nav = $('.dock');
-  const items = $$('.dock-item', nav).map((el) => ({ el, s: new Spring(1, { damping: 1, response: 0.22 }), c: 0 }));
-  const BASE = 24;
-  const MAX = 0.55; // up to ~37px
-  const RADIUS = 46; // stage px
-  let rect = null;
-
-  function measure() {
-    items.forEach((it) => (it.el.style.width = it.el.style.height = `${BASE}px`));
-    rect = nav.getBoundingClientRect();
-    items.forEach((it) => {
-      const r = it.el.getBoundingClientRect();
-      it.c = r.left + r.width / 2;
-    });
-    items.forEach((it) => {
-      const size = BASE * it.s.value;
-      it.el.style.width = it.el.style.height = `${size}px`;
-    });
-  }
-  function loop(dt) {
-    let moving = false;
-    for (const it of items) {
-      if (it.s.step(dt)) moving = true;
-      const size = BASE * it.s.value;
-      it.el.style.width = it.el.style.height = `${size.toFixed(2)}px`;
-    }
-    return moving;
-  }
-  function onMove(e) {
-    if (!rect || reduceMotion.matches || e.pointerType !== 'mouse') return;
-    const inside = e.clientY > rect.top - 40 * stageScale && e.clientY < rect.bottom + 10 && e.clientX > rect.left - 30 && e.clientX < rect.right + 30;
-    for (const it of items) {
-      const d = Math.abs(e.clientX - it.c) / stageScale;
-      it.s.target = inside ? 1 + MAX * Math.exp(-(d * d) / (2 * RADIUS * RADIUS)) : 1;
-    }
-    tick(loop);
-  }
-  addEventListener('pointermove', onMove, { passive: true });
-  return { measure };
-})();
-
 /* ---------- Boot ---------- */
 
 fitStage();
@@ -693,14 +649,3 @@ const ready = Promise.all([
 ]);
 // The postcard makes its entrance once the loader has cleared (immediately on repeat visits).
 Promise.all([Promise.race([ready, new Promise((r) => setTimeout(r, 900))]), loaderDone]).then(() => requestAnimationFrame(intro));
-
-/* ---------- Sound toggle in the dock ---------- */
-{
-  const btn = $('#soundToggle');
-  onSoundChange((on) => {
-    btn.setAttribute('aria-pressed', String(on));
-    btn.classList.toggle('off', !on);
-    $('.tip', btn).textContent = on ? 'Sound on' : 'Sound off';
-  });
-  btn.addEventListener('click', () => setSound(!soundOn()));
-}

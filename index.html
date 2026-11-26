@@ -22,10 +22,12 @@
       (function () {
         // Repeat visit in this tab: skip the loader before it paints.
         try { if (sessionStorage.getItem('seen-namaste') === '1') document.documentElement.classList.add('no-loader'); } catch (e) {}
+        // Same three layouts as the CSS: phone 390, tablet 1194, desktop 1440 (all 840 tall).
         var m = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
-        var w = m ? 430 : 1440, h = m ? 900 : 840;
+        var t = !m && matchMedia('(max-width: 1279px)').matches;
+        var w = m ? 390 : t ? 1194 : 1440, h = 840;
         var d = document.documentElement;
-        var s = Math.min(d.clientWidth / w, d.clientHeight / h, m ? 1.4 : 1.3);
+        var s = Math.min(d.clientWidth / w, d.clientHeight / h, m ? 1.4 : 1);
         document.documentElement.style.setProperty('--stage-scale', s);
       })();
     </script>
@@ -94,7 +96,7 @@
                 <span class="stamp stamp-exp"><img src="/assets/stamp-exp.webp" alt="1+ years of experience" /></span>
                 <span class="hello">
                   <span class="hi line">Hi I’m</span>
-                  <h1 class="name line">PRONOY SHARMA</h1>
+                  <h1 class="name line">PRONOY <span class="name-outline">SHARMA</span></h1>
                   <span class="role line">Product Designer</span>
                 </span>
                 <span class="glare" aria-hidden="true"></span>
@@ -208,6 +210,16 @@
         </div>
       </div>
 
+      <!-- Resume (Figma 237:7982) -->
+      <div class="obj" id="resume" data-depth="0.7">
+        <div class="in">
+          <a class="resume" href="/resume.pdf" download aria-label="Download Pronoy's resume">
+            <img src="/assets/fd/resume.webp" alt="" width="64" height="83" decoding="async" />
+            <span>pronoy’s_resume</span>
+          </a>
+        </div>
+      </div>
+
       <!-- Prayer flags -->
       <div class="obj" id="flags" data-depth="0.45">
         <div class="in"><div class="rot flags"><img src="/assets/flags.webp" alt="" width="342" height="114" /></div></div>
@@ -243,28 +255,42 @@
       </div>
     </footer>
 
-    <div class="dock-layer">
-    <!-- Dock -->
-    <div class="obj" id="dock" data-depth="0">
-      <div class="in">
-        <nav class="dock" aria-label="Main">
-          <img class="dock-bg" src="/assets/dock.svg" alt="" />
-          <a class="dock-item" href="#top" aria-label="Home"><img src="/assets/icon-home.svg" alt="" /><span class="tip">Home</span></a>
-          <a class="dock-item" href="#work" aria-label="Work"><img src="/assets/icon-files.svg" alt="" /><span class="tip">Work</span></a>
-          <a class="dock-item" href="#contact" aria-label="Email"><img src="/assets/icon-mail.svg" alt="" /><span class="tip">Email</span></a>
-          <a class="dock-item" href="#chat" aria-label="Chat"><img src="/assets/icon-chat.svg" alt="" /><span class="tip">Chat</span></a>
-          <span class="dock-sep" aria-hidden="true"></span>
-          <button class="dock-item dock-sound" id="soundToggle" type="button" aria-pressed="true" aria-label="Sound">
+    <!-- Navigation (Figma 237:7985 desktop rail, 245:20002 / 237:8887 top bar) -->
+    <nav class="rail" id="rail" aria-label="Main">
+      <a class="tile" href="#top"><img src="/assets/fd/icon-home.svg" alt="" width="24" height="24" /><span class="tip">Home</span></a>
+      <a class="tile" href="#work"><img src="/assets/fd/icon-files.svg" alt="" width="24" height="24" /><span class="tip">Work</span></a>
+      <a class="tile" href="#contact"><img src="/assets/fd/icon-mail.svg" alt="" width="24" height="24" /><span class="tip">Email</span></a>
+      <a class="tile" href="#kind-words"><img src="/assets/fd/icon-chat.svg" alt="" width="24" height="24" /><span class="tip">Kind words</span></a>
+      <button class="tile sound-toggle" type="button" aria-pressed="true" aria-label="Sound">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path class="spk" d="M3.5 9.2c0-.7.5-1.2 1.2-1.2h2.6l4.1-3.4c.8-.6 1.9-.1 1.9.9v13c0 1-1.1 1.5-1.9.9l-4.1-3.4H4.7c-.7 0-1.2-.5-1.2-1.2z"/>
               <g class="waves"><path d="M16.2 9.1a4.2 4.2 0 0 1 0 5.8"/><path d="M18.6 6.6a7.7 7.7 0 0 1 0 10.8"/></g>
               <g class="mute"><path d="m16.5 9.5 5 5"/><path d="m21.5 9.5-5 5"/></g>
             </svg>
-            <span class="tip">Sound on</span>
-          </button>
-        </nav>
-      </div>
-    </div>
+        <span class="tip">Sound on</span>
+      </button>
+    </nav>
+
+    <header class="topbar" aria-label="Site">
+      <button class="tile sound-toggle" type="button" aria-pressed="true" aria-label="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="spk" d="M3.5 9.2c0-.7.5-1.2 1.2-1.2h2.6l4.1-3.4c.8-.6 1.9-.1 1.9.9v13c0 1-1.1 1.5-1.9.9l-4.1-3.4H4.7c-.7 0-1.2-.5-1.2-1.2z"/>
+              <g class="waves"><path d="M16.2 9.1a4.2 4.2 0 0 1 0 5.8"/><path d="M18.6 6.6a7.7 7.7 0 0 1 0 10.8"/></g>
+              <g class="mute"><path d="m16.5 9.5 5 5"/><path d="m21.5 9.5-5 5"/></g>
+            </svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="Menu">
+        <img src="/assets/fd/icon-menu.svg" alt="" width="40" height="40" />
+      </button>
+    </header>
+    <div class="menu-sheet" id="menuSheet" hidden>
+      <nav aria-label="Menu">
+        <a href="#top">Home</a>
+        <a href="#work">Work</a>
+        <a href="#kind-words">Kind words</a>
+        <a href="#contact">Say hello</a>
+        <a href="/resume.pdf" download>Resume</a>
+      </nav>
     </div>
 
     <!-- Note sheet: write Pronoy a postcard -->

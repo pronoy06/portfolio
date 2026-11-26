@@ -8,30 +8,13 @@
   overflow: hidden;
 }
 
-/* The dock lives outside the stage so it stays pinned while the page scrolls.
-   It is scaled with the stage so it keeps its Figma size. */
-.dock-layer {
-  position: fixed;
-  left: 50%;
-  bottom: calc(30px * var(--stage-scale, 1) + env(safe-area-inset-bottom));
-  z-index: 40;
-  transform: translateX(-50%) scale(var(--stage-scale, 1));
-  transform-origin: 50% 100%;
-  transition: opacity 300ms var(--ease-out);
-}
-.dock-layer #dock {
-  position: relative;
-  left: auto;
-  top: auto;
-  transform: scale(var(--s, 1));
-  transform-origin: 50% 100%;
-}
 /* While the letter is out, the page holds still and the dock steps back. */
 .letter-open,
 .letter-open body {
   overflow: hidden;
 }
-.letter-open .dock-layer {
+.letter-open .rail,
+.letter-open .topbar {
   opacity: 0.35;
   pointer-events: none;
 }
@@ -82,6 +65,7 @@
 #arrow { --cx: 1061.15; --cy: 235; }
 #arrow .rot { --r: 4.63deg; }
 #postbox { --cx: 1308.5; --cy: 696.27; }
+#resume { --cx: 1293.4; --cy: 488.6; }
 
 /* z-order follows the Figma layer order */
 #mountains { z-index: 1; }
@@ -94,6 +78,7 @@
 #chai { z-index: 8; }
 #flags { z-index: 9; }
 #arrow { z-index: 11; }
+#resume { z-index: 7; }
 #postbox { z-index: 8; }
 
 /* ---------- Polaroids ---------- */
@@ -293,16 +278,20 @@ span.pattern svg {
 .name {
   left: 310.73px;
   top: 208.12px;
-  font-family: var(--font-display);
+  font-family: var(--font-busy);
+  font-weight: 400;
   font-size: 32px;
   line-height: 0.843;
   letter-spacing: -0.64px;
+}
+.name-outline {
+  font-family: var(--font-busy-outline);
 }
 .role {
   left: 310.73px;
   top: 245.12px;
   width: 253px;
-  font-family: var(--font-display);
+  font-family: var(--font-hand);
   font-size: 19px;
   line-height: normal;
 }
@@ -555,9 +544,9 @@ span.pattern svg {
 .tap-text {
   position: relative;
   font-family: var(--font-hand);
-  font-size: 36px;
+  font-size: 24px;
   line-height: 0.843;
-  letter-spacing: -0.72px;
+  letter-spacing: -0.48px;
   color: var(--ink-orange);
   white-space: nowrap;
 }
@@ -695,8 +684,9 @@ span.pattern svg {
 .folder-label {
   display: block;
   width: 100%;
-  font-family: var(--font-display);
-  font-size: 19.796px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 16px;
   line-height: 17.596px;
   color: var(--ink-brown);
   text-align: center;
@@ -835,7 +825,7 @@ span.pattern svg {
   white-space: nowrap;
 }
 .strip-title {
-  font-family: var(--font-display);
+  font-family: var(--font-hand);
   font-size: 19px;
   line-height: normal;
   color: var(--ink-muted);
@@ -953,114 +943,6 @@ span.pattern svg {
   100% { transform: rotate(-0.4deg) skewX(0.4deg); }
 }
 
-/* ---------- Dock ---------- */
-
-.dock {
-  position: relative;
-  height: 41px;
-  min-width: 203px;
-  padding: 0 21px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 19px;
-}
-.dock-bg {
-  position: absolute;
-  left: -1.9px;
-  right: -1.9px;
-  top: -1.9px;
-  bottom: -1.9px;
-  width: calc(100% + 3.8px);
-  height: calc(100% + 3.8px);
-  pointer-events: none;
-}
-.dock-item {
-  position: relative;
-  display: block;
-  width: 24px;
-  height: 24px;
-  margin-bottom: 8px;
-  flex: none;
-  --m: 1;
-}
-.dock-item::before {
-  /* comfortable hit area */
-  content: '';
-  position: absolute;
-  inset: -9px -10px;
-}
-.dock-item img {
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 100%;
-  transition: transform 120ms var(--ease-out);
-}
-.dock-item:active img {
-  transform: scale(0.88);
-}
-.tip {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 12px);
-  translate: -50% 4px;
-  padding: 5px 9px 4px;
-  border-radius: 8px;
-  background: rgba(255, 250, 244, 0.72);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  box-shadow: 0 0 0 0.5px rgba(80, 40, 20, 0.14), 0 6px 16px rgba(80, 40, 20, 0.14);
-  font-family: var(--font-display);
-  font-size: 12px;
-  color: var(--ink-brown);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms var(--ease-out), translate 300ms var(--ease-out);
-}
-.dock-item:hover .tip,
-.dock-item:focus-visible .tip {
-  opacity: 1;
-  translate: -50% 0;
-}
-
-/* Sound toggle: the last item in the dock */
-.dock-sep {
-  align-self: flex-end;
-  width: 1px;
-  height: 18px;
-  margin: 0 -6px 11px;
-  background: rgba(71, 71, 71, 0.18);
-  flex: none;
-}
-.dock-sound {
-  appearance: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #474747;
-  cursor: pointer;
-}
-.dock-sound svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  transform-origin: 50% 100%;
-  transition: transform 120ms var(--ease-out);
-}
-.dock-sound:active svg { transform: scale(0.88); }
-.dock-sound .spk { fill: currentColor; }
-.dock-sound .waves path,
-.dock-sound .mute path { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
-.dock-sound .waves path { transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out); transform-origin: 13px 12px; }
-.dock-sound .waves path + path { transition-delay: 40ms; }
-.dock-sound .mute { opacity: 0; transition: opacity 180ms var(--ease-out); }
-.dock-sound.off .waves path { opacity: 0; transform: scale(0.6); }
-.dock-sound.off .mute { opacity: 1; }
-.dock-sound:focus-visible { outline: 2px solid var(--ink-orange); outline-offset: 4px; border-radius: 4px; }
-.dock-sound:hover .tip,
-.dock-sound:focus-visible .tip { opacity: 1; translate: -50% 0; }
-
 /* ---------- Post box (send a note) ---------- */
 
 .postbox {
@@ -1169,26 +1051,56 @@ span.pattern svg {
 
 /* ---------- Mobile (portrait) composition ---------- */
 
+/* ---------- Tablet composition (Figma "hero tablet", 1194 × 840) ---------- */
+@media (max-width: 1279px) {
+  :root {
+    --stage-w: 1194;
+  }
+  #mountains { --cx: 421.6; --cy: 197.6; }
+  #photo1 { --cx: 218.6; --cy: 536.6; }
+  #photo2 { --cx: 246.9; --cy: 592.3; }
+  #card { --cx: 594; --cy: 392.2; }
+  #tap { --cx: 992.6; --cy: 252.4; }
+  #folder { --cx: 1053.2; --cy: 371.2; }
+  #strip { --cx: 597; --cy: 601.5; }
+  #chai { --cx: 944.5; --cy: 588; --s: 0.883; }
+  #flags { --cx: 263.4; --cy: 300.3; }
+  #arrow { --cx: 940.2; --cy: 239; }
+  #postbox { --cx: 1070.6; --cy: 710.2; }
+  #resume { --cx: 1096.4; --cy: 528.6; }
+}
+
+/* ---------- Phone composition (Figma "hero mobile", 390 × 840) ---------- */
 @media (max-width: 760px) and (orientation: portrait) {
   :root {
-    --stage-w: 430;
-    --stage-h: 900;
+    --stage-w: 390;
+    --stage-h: 840;
   }
-  #folder { --cx: 360; --cy: 92; --s: 0.66; }
-  #mountains { --cx: 200; --cy: 186; --s: 0.5; }
-  #flags { --cx: 128; --cy: 252; --s: 0.48; }
-  #card { --cx: 215; --cy: 382; --s: 0.6; }
-  #tap { --cx: 330; --cy: 530; --s: 0.78; }
-  #tap .rot { --r: -6deg; }
-  #arrow { --cx: 258; --cy: 522; --s: 0.6; }
+  #mountains { --cx: 190.8; --cy: 202.3; --s: 0.4685; }
+  #flags { --cx: 82; --cy: 290; --s: 0.43; }
+  #card { --cx: 194.6; --cy: 329.9; --s: 0.539; }
+  #tap { --cx: 311.6; --cy: 465.5; --s: 0.918; }
+  #arrow { --cx: 368; --cy: 436; --s: 0.52; }
   #arrow .rot { --r: 62deg; }
-  #strip { --cx: 215; --cy: 596; --s: 0.74; }
-  #photo1 { --cx: 112; --cy: 726; --s: 0.7; }
-  #photo2 { --cx: 140; --cy: 760; --s: 0.7; }
-  #chai { --cx: 318; --cy: 734; --s: 0.66; }
-  #dock { --s: 1.2; }
-  .dock-layer { bottom: calc(10px * var(--stage-scale, 1) + env(safe-area-inset-bottom)); }
-  #postbox { --cx: 70; --cy: 92; --s: 0.42; }
+  #resume { --cx: 179.9; --cy: 535.1; --s: 0.741; }
+  #chai { --cx: 346.5; --cy: 636.5; --s: 0.488; }
+  #postbox { --cx: 53.2; --cy: 624.4; --s: 0.615; }
+  #strip { --cx: 195.5; --cy: 744.3; }
+  /* Not part of the phone composition */
+  #folder,
+  #photo1,
+  #photo2 {
+    display: none;
+  }
+  /* "worked with:" sits above the logos on a taller strip */
+  .strip { width: 365.8px; height: 91px; }
+  .strip-bg { width: 369.6px; height: 94.8px; }
+  .strip-row {
+    top: 50%;
+    translate: -50% -50%;
+    flex-direction: column;
+    gap: 17px;
+  }
 }
 
 /* ---------- Accessibility ---------- */
@@ -1218,3 +1130,40 @@ span.pattern svg {
   }
 }
 
+
+/* ---------- Resume file (Figma 237:7982) ---------- */
+.resume {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 74px;
+  color: var(--ink-brown);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 17.596px;
+  text-align: center;
+}
+.resume img {
+  width: 63.5px;
+  height: 83.3px;
+  filter: drop-shadow(-3px 4px 4px rgba(0, 0, 0, 0.18));
+  transition: transform 420ms var(--spring-bouncy), filter 300ms var(--ease-out);
+  transform-origin: 50% 90%;
+}
+.resume span {
+  width: 62px;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (pointer: fine) {
+  .resume:hover img {
+    transform: translateY(-6px) rotate(-4deg);
+    filter: drop-shadow(-5px 10px 8px rgba(0, 0, 0, 0.2));
+  }
+}
+.resume:active img {
+  transform: scale(0.94);
+  transition-duration: 120ms;
+}

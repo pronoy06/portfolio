@@ -1,0 +1,208 @@
+/* ---------- Navigation ----------
+ * Desktop: a column of torn-paper tiles on the left of the postcard (Figma 237:7985).
+ * Tablet and phone: a top bar with the sound tile and a menu (245:20002, 237:8887).
+ * Both stay put while the page scrolls.
+ */
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #474747;
+  background: url('/assets/fd/dock-tile.svg') center / 43.8px 43.8px no-repeat;
+  text-decoration: none;
+  transition: transform 380ms var(--spring-bouncy);
+}
+.tile > img,
+.tile > svg {
+  width: 24px;
+  height: 24px;
+  translate: 0 -0.5px;
+}
+.tile::before {
+  /* comfortable hit area */
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    transform: translateX(3px) rotate(-4deg) scale(1.06);
+  }
+}
+.tile:active {
+  transform: scale(0.9);
+  transition-duration: 100ms;
+}
+.tile:focus-visible {
+  outline: 2px solid var(--ink-orange);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Sound icon: waves out when on, a cross when off */
+.sound-toggle {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.sound-toggle svg {
+  overflow: visible;
+}
+.sound-toggle .spk {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.sound-toggle .waves path,
+.sound-toggle .mute path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.sound-toggle .waves path {
+  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out);
+  transform-origin: 13px 12px;
+}
+.sound-toggle .waves path + path { transition-delay: 40ms; }
+.sound-toggle .mute { opacity: 0; transition: opacity 180ms var(--ease-out); }
+.sound-toggle.off .waves path { opacity: 0; transform: scale(0.6); }
+.sound-toggle.off .mute { opacity: 1; }
+
+/* ---------- Desktop rail ---------- */
+.rail {
+  position: fixed;
+  z-index: 40;
+  /* Figma: x = 45 in the 1440 frame, centred on the postcard's height. */
+  left: calc(50vw + (45px - 720px) * var(--stage-scale, 1));
+  top: 50vh;
+  top: 50svh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: translateY(-50%) scale(var(--stage-scale, 1));
+  transform-origin: 0 50%;
+  transition: opacity 300ms var(--ease-out);
+}
+.tip {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  translate: -4px -50%;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(255, 250, 244, 0.86);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 0 0 0.5px rgba(80, 40, 20, 0.14), 0 6px 16px rgba(80, 40, 20, 0.14);
+  font: 500 13px/1.1 var(--font-ui);
+  color: var(--ink-brown);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-out), translate 300ms var(--ease-out);
+}
+.tile:hover .tip,
+.tile:focus-visible .tip {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* ---------- Tablet and phone top bar ---------- */
+.topbar {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: calc(30px * var(--stage-scale, 1) + env(safe-area-inset-top)) 31px 10px;
+  pointer-events: none;
+  transition: background-color 300ms var(--ease-out), opacity 300ms var(--ease-out), padding 300ms var(--ease-out);
+}
+.topbar > * {
+  pointer-events: auto;
+}
+/* Once the postcard has scrolled away, the bar gets a little paper behind it. */
+.topbar.scrolled {
+  background: rgba(248, 234, 221, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding-top: calc(12px + env(safe-area-inset-top));
+}
+.menu-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  transition: transform 200ms var(--ease-out);
+}
+.menu-btn img {
+  width: 40px;
+  height: 40px;
+}
+.menu-btn:active {
+  transform: scale(0.9);
+}
+
+.menu-sheet {
+  position: fixed;
+  z-index: 41;
+  top: calc(80px + env(safe-area-inset-top));
+  right: 20px;
+  min-width: 200px;
+  padding: 10px;
+  transform-origin: 100% 0;
+  animation: menu-in 320ms var(--spring-bouncy);
+}
+.menu-sheet[hidden] {
+  display: none;
+}
+.menu-sheet::before {
+  /* torn paper behind the links */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fffaf3;
+  box-shadow: 0 18px 40px -12px rgba(60, 25, 5, 0.35);
+  filter: url(#rough);
+}
+.menu-sheet nav {
+  position: relative;
+  display: grid;
+}
+.menu-sheet a {
+  padding: 12px 14px;
+  font: 600 22px/1 var(--font-ui);
+  letter-spacing: -0.22px;
+  color: var(--ink-heading);
+  text-decoration: none;
+  border-radius: 6px;
+}
+.menu-sheet a:active,
+.menu-sheet a:hover {
+  background: rgba(245, 111, 60, 0.1);
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: scale(0.85) rotate(2deg); }
+}
+
+@media (max-width: 1279px) {
+  .rail { display: none; }
+  .topbar { display: flex; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .topbar { padding-left: 20px; padding-right: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-sheet { animation: none; }
+}

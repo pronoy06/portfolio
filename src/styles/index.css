@@ -2,6 +2,7 @@
 @import './base.css';
 @import '../sections/loader/loader.css';
 @import '../sections/hero/hero.css';
+@import '../sections/nav/nav.css';
 @import '../sections/note/note.css';
 @import '../sections/work/work.css';
 @import '../sections/footer/footer.css';
