@@ -10,6 +10,8 @@
 import { WORK } from './work-data.js';
 import { Spring, tick } from '../../core/spring.js';
 import { play } from '../../core/sound.js';
+import { hideLines, revealLines, onFirstView } from '../../core/reveal.js';
+import { loaderDone } from '../loader/loader.js';
 
 const section = document.getElementById('work');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -69,8 +71,26 @@ const cards = [...section.querySelectorAll('.wcard')].map((el) => ({
   el,
   shade: el.querySelector('.wcard-shade'),
   cta: el.querySelector('.wcard-cta'),
+  text: [el.querySelector('.wcard-title'), el.querySelector('.wcard-sum')],
+  whole: [el.querySelector('.wcard-tags')],
+  shown: false,
 }));
 const n = cards.length;
+
+/* Each card's text comes in line by line the first time it reaches the top of the stack
+   (the first card waits until the section is on screen). After that it stays put. */
+let seen = false;
+cards.forEach((c) => hideLines([...c.text, ...c.whole]));
+function showText(i) {
+  const c = cards[i];
+  if (!seen || !c || c.shown) return;
+  c.shown = true;
+  revealLines(c.text, { whole: c.whole, delay: 80 });
+}
+onFirstView(section.querySelector('.deck'), () => {
+  seen = true;
+  showText(Math.max(0, top));
+}, loaderDone);
 
 /* ---------- Scroll-driven deck ---------- */
 
@@ -127,6 +147,7 @@ function update() {
     if (top !== -1 && userScrolled) play('flick');
     cards.forEach(({ el }, i) => el.classList.toggle('is-top', i === now));
     top = now;
+    showText(now);
   }
 }
 

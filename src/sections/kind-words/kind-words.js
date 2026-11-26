@@ -9,6 +9,8 @@
 import { KIND_WORDS } from './kind-words-data.js';
 import { Spring, tick } from '../../core/spring.js';
 import { play } from '../../core/sound.js';
+import { hideLines, revealLines, onFirstView } from '../../core/reveal.js';
+import { loaderDone } from '../loader/loader.js';
 
 const section = document.getElementById('kind-words');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -132,10 +134,36 @@ function settle() {
     c.el.querySelectorAll('button').forEach((b) => (b.tabIndex = depth === 0 ? 0 : -1));
   });
   count.textContent = `${order[0] + 1} / ${cards.length}`;
+  showFront(cards[order[0]]);
   go();
 }
 
+/* Text comes in line by line: a card's front the first time it reaches the top of the
+   pile (once the section is on screen), its back the first time it is turned over. */
+let seen = false;
+const front = (c) => ['.kw-name', '.kw-role', '.kw-quote'].map((s) => c.el.querySelector(s));
+const back = (c) => [c.el.querySelector('.kw-back-name'), ...c.el.querySelectorAll('.kw-full p')];
+cards.forEach((c) => {
+  hideLines([...front(c), c.el.querySelector('.kw-more')]);
+  hideLines(back(c));
+});
+function showFront(c) {
+  if (!seen || c.frontShown) return;
+  c.frontShown = true;
+  revealLines(front(c), { whole: [c.el.querySelector('.kw-more')], delay: 120 });
+}
+function showBack(c) {
+  if (c.backShown) return;
+  c.backShown = true;
+  revealLines(back(c), { delay: 260, step: 60 });
+}
+onFirstView(pile, () => {
+  seen = true;
+  showFront(cards[order[0]]);
+}, loaderDone);
+
 function setFlip(c, on) {
+  if (on) showBack(c);
   c.flip.target = on ? 180 : 0;
   play('slide');
   go();

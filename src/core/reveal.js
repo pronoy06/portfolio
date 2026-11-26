@@ -56,6 +56,58 @@ export function revealWords(el, { delay = 0, stagger = 40, spread = 1100 } = {})
   return delay + (list.length - 1) * step + 800;
 }
 
+/* ---------- Line by line, for longer text on the cards ----------
+ * Words are grouped by the line they sit on, and each line rises together, 90ms after
+ * the one above. Several elements read as one block: the count carries on between them.
+ * `whole` elements (a button, a row of tags) each count as one more line at the end.
+ */
+export function hideLines(els) {
+  if (reduce.matches) return;
+  for (const el of els) if (el) el.classList.add('lines-wait');
+}
+
+export function revealLines(els, { delay = 0, step = 90, whole = [] } = {}) {
+  els = els.filter(Boolean);
+  whole = whole.filter(Boolean);
+  const all = [...els, ...whole];
+  const show = () => all.forEach((el) => el.classList.remove('lines-wait'));
+  if (reduce.matches) return show();
+  let line = 0;
+  const go = (target, n) =>
+    target.animate([FROM, TO], { duration: 700, delay: delay + n * step, easing: EASE, fill: 'backwards' });
+  for (const el of els) {
+    let lastTop = null;
+    for (const w of splitWords(el)) {
+      if (!w.offsetParent) continue; // not shown at this size
+      w.getAnimations().forEach((a) => a.cancel());
+      if (lastTop !== null && Math.abs(w.offsetTop - lastTop) > 4) line++;
+      lastTop = w.offsetTop;
+      go(w, line);
+    }
+    if (lastTop !== null) line++;
+  }
+  for (const el of whole) {
+    el.getAnimations().forEach((a) => a.cancel());
+    go(el, line++);
+  }
+  show();
+}
+
+/* Runs `fn` once, the first time `el` is properly on screen. */
+export function onFirstView(el, fn, ready = Promise.resolve()) {
+  ready.then(() => {
+    const io = new IntersectionObserver(
+      ([en]) => {
+        if (!en.isIntersecting) return;
+        io.disconnect();
+        fn();
+      },
+      { rootMargin: '0px 0px -20% 0px' }
+    );
+    io.observe(el);
+  });
+}
+
 /* Every [data-reveal] waits hidden until it scrolls into view, then plays once. */
 export function watchReveals(ready = Promise.resolve()) {
   const els = [...document.querySelectorAll('[data-reveal]')];

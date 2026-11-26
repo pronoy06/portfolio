@@ -198,6 +198,7 @@ figure {
 .rw {
   display: inline-block;
 }
-.reveal-wait .rw {
+.reveal-wait .rw,
+.lines-wait {
   opacity: 0;
 }
