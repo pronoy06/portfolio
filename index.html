@@ -283,8 +283,14 @@
               decoding="async"
               alt="A quiet Himalayan hill-town street: a monastery on the rocks, a traveller with a camera, a deodar tree, a dog asleep under a bench, a chai seller at his stall, a two-storey house, the Hill Store with a scooter outside, and a temple bell in a stone arch. Sparrows and two monkeys sit on the telephone wires above, under a string of prayer flags, and pigeons peck at grain on the pavement."
             />
-            <!-- The post box sticker, placed over the street's right end (Figma 283:15054; the hero's sticker art) -->
-            <img class="ft-postbox" src="/assets/postbox.webp" alt="" aria-hidden="true" width="175" height="194" decoding="async" />
+            <!-- The post box: opens the same note sheet as the hero's (src/sections/note) -->
+            <button class="postbox ft-postbox" id="ftPostbox" type="button" aria-label="Send Pronoy a note" aria-haspopup="dialog" aria-controls="noteSheet">
+              <span class="pb-art">
+                <img class="pb-img" src="/assets/postbox.webp" alt="" width="175" height="194" decoding="async" />
+                <span class="pb-slot" aria-hidden="true"><span class="pb-letter"></span></span>
+              </span>
+              <span class="pb-thanks" aria-hidden="true">thank you!</span>
+            </button>
           </div>
         </div>
       </div>

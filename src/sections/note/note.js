@@ -38,7 +38,9 @@ const errorEl = $('#noteError');
 const countEl = $('#noteCount');
 const sendBtn = $('#noteSend');
 const saveBtn = $('#noteSave');
-const postbox = $('#postboxBtn');
+const postbox = $('#postboxBtn'); // the hero's post box
+const postboxFooter = $('#ftPostbox'); // the same post box, at the foot of the street
+let activeBox = postbox; // whichever post box the note was opened from
 
 photoBox.insertBefore(photoImg, removeBtn);
 
@@ -54,8 +56,9 @@ let lastFocus = null;
 
 /* ---------- Open / close ---------- */
 
-function openSheet() {
+function openSheet(box = postbox) {
   if (dialog.open) return;
+  activeBox = box;
   lastFocus = document.activeElement;
   $('#pmDate').textContent = new Date()
     .toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })
@@ -100,7 +103,8 @@ function finishClose() {
   lastFocus?.focus?.({ preventScroll: true });
 }
 
-postbox.addEventListener('click', openSheet);
+postbox.addEventListener('click', () => openSheet(postbox));
+postboxFooter.addEventListener('click', () => openSheet(postboxFooter));
 document.addEventListener('click', (e) => {
   const opener = e.target.closest('[data-open-note]');
   if (opener) {
@@ -281,7 +285,7 @@ const MAIL = {
 };
 
 function slotRect() {
-  const slot = $('.pb-slot', postbox).getBoundingClientRect();
+  const slot = $('.pb-slot', activeBox).getBoundingClientRect();
   const onScreen = slot.width > 4 && slot.bottom > 0 && slot.top < innerHeight && slot.right > 0 && slot.left < innerWidth;
   return onScreen ? slot : null;
 }
@@ -517,18 +521,19 @@ function clearFlight() {
 
 function gulp() {
   if (reduce.matches) return;
-  $('.pb-art', postbox).animate(
+  $('.pb-art', activeBox).animate(
     { scale: [1, 1.06, 0.97, 1.01, 1], rotate: ['0deg', '-2.5deg', '1.5deg', '-0.5deg', '0deg'] },
     { duration: 700, easing: 'ease-out' }
   );
 }
 
 function thank() {
+  const box = activeBox;
   play('chime', { delay: 120 });
-  postbox.classList.remove('thanked');
-  void postbox.offsetWidth;
-  postbox.classList.add('thanked');
-  setTimeout(() => postbox.classList.remove('thanked'), 3000);
+  box.classList.remove('thanked');
+  void box.offsetWidth;
+  box.classList.add('thanked');
+  setTimeout(() => box.classList.remove('thanked'), 3000);
 }
 
 function resetCard() {

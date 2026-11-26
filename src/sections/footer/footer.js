@@ -777,7 +777,7 @@ function init() {
     dog.hover = false;
   });
   scene.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.ft-hot')) return;
+    if (e.target.closest('.ft-hot, .postbox')) return;
     const pt = toScene(e);
     pointer = pt;
     const m = monkeyAt(pt);

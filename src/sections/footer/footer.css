@@ -50,14 +50,15 @@
 }
 
 .ft-postbox {
-  /* Figma places the sticker at x 1239, y 302 in its 1440 × 480 street, i.e. 1869, 456 in the 2172 × 724 scene. */
+  /* Figma places the sticker at x 1239, y 302 in its 1440 × 480 street, i.e. 1869, 456 in the 2172 × 724 scene.
+     It is the hero's post box (.postbox in hero.css) at this size and position. */
   position: absolute;
   left: 1869px;
   top: 456px;
   width: 175px;
   height: 194px;
-  pointer-events: none;
-  filter: drop-shadow(7px 7px 6px rgba(0, 0, 0, 0.25));
+  margin: 0;
+  z-index: 1;
 }
 
 .ft-base,
