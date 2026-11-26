@@ -57,8 +57,8 @@ function face(p, i) {
 
 section.innerHTML = `
   <header class="kw-head">
-    <p class="kw-kicker">kind words</p>
-    <h2 class="kw-title" id="kwTitle">from people I've worked with</h2>
+    <p class="kw-kicker" data-reveal>kind words</p>
+    <h2 class="kw-title" id="kwTitle" data-reveal="150">from people I've worked with</h2>
   </header>
   <div class="kw-stage">
     <div class="kw-fit">

@@ -1,6 +1,7 @@
 import { Spring, tick, springEasing, supportsLinear, project, rubberband } from '../../core/spring.js';
 import { loaderDone } from '../loader/loader.js';
 import { play as sfx } from '../../core/sound.js';
+import { revealWords } from '../../core/reveal.js';
 
 const root = document.documentElement;
 const stage = document.getElementById('stage');
@@ -146,7 +147,7 @@ function intro() {
 
   // Inside the postcard
   drawPattern(560);
-  $$('.hello .line').forEach((el, i) => play(el, { opacity: 0, transform: 'translateY(12px)', filter: 'blur(4px)' }, { delay: 720 + i * 70, curve: 'soft' }));
+  $$('.hello .line').forEach((el, i) => revealWords(el, { delay: 720 + i * 140 }));
   ['.stamp-open', '.stamp-designer', '.stamp-exp'].forEach((sel, i) =>
     play($(sel), { opacity: 0, transform: 'scale(1.8) rotate(-9deg)' }, { delay: 1000 + i * 150, curve: 'thunk' })
   );
@@ -370,6 +371,9 @@ async function openEnvelope() {
   letterY.configure({ damping: 0.92, response: 0.9 });
   letterY.target = LETTER_PEAK;
   sfx('slide');
+  // The letter's words settle in as it slides out of the envelope.
+  revealWords($('.letter-hi'), { delay: 260 });
+  $$('.letter-body p').forEach((p, i) => revealWords(p, { delay: 420 + i * 500, stagger: 18, spread: 900 }));
   if (!(await until(token, () => letterY.value < LETTER_PEAK + 26))) return;
   await placeLetter(true);
   if (token !== run) return;

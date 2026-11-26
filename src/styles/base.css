@@ -193,3 +193,11 @@ figure {
     --fs-ctl: 16px;
   }
 }
+
+/* Word reveal (src/core/reveal.js): each word is its own box so it can rise and unblur. */
+.rw {
+  display: inline-block;
+}
+.reveal-wait .rw {
+  opacity: 0;
+}

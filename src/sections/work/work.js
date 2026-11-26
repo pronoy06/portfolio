@@ -52,8 +52,8 @@ function card(p, i) {
 section.innerHTML = `
   <div class="work-pin">
   <header class="work-head">
-    <p class="work-kicker">selected work</p>
-    <h2 class="work-title" id="workTitle">things I have shipped</h2>
+    <p class="work-kicker" data-reveal>selected work</p>
+    <h2 class="work-title" id="workTitle" data-reveal="150">things I have shipped</h2>
     <img class="work-curl" src="/assets/fd/doodle-curl.svg" alt="" aria-hidden="true" width="85" height="127" />
   </header>
   <div class="deck">
