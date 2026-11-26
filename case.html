@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Template for every case study page. scripts/vite-work.mjs fills the three case: markers
+     from case-studies/<slug>.md and writes the result to /work/<slug>/. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title><!--case:title--></title>
+    <meta name="description" content="<!--case:description-->" />
+    <meta name="theme-color" content="#f3e7d9" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%23d56837' transform='rotate(-6 16 16)'/%3E%3C/svg%3E" />
+    <script type="module" src="/src/case.js"></script>
+  </head>
+  <body class="case-page">
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+      <filter id="rough" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.24" numOctaves="3" seed="8718" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <!--case:main-->
+  </body>
+</html>

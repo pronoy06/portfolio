@@ -1,0 +1,108 @@
+# Pages CMS (https://pagescms.org): the editing screens for this site.
+# Each case study is one file in case-studies/. Its card on the home page and its page at
+# /work/<file-name>/ are both built from it (scripts/vite-work.mjs).
+
+media:
+  - name: work
+    label: Case study images and videos
+    input: public/uploads/work
+    output: /uploads/work
+    rename: safe
+    extensions: [jpg, jpeg, png, webp, gif, svg, mp4, webm]
+
+content:
+  - name: work
+    label: Case studies
+    type: collection
+    path: case-studies
+    format: yaml-frontmatter
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      primary: title
+      fields: [title, client, order, draft]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Heading
+        type: string
+        required: true
+        description: The big line on the card and at the top of the page.
+
+      - name: client
+        label: Client name
+        type: string
+        description: Shown on the little paper label. Leave empty for a personal project and the label says "Personal Project".
+
+      - name: client_logo
+        label: Client logo
+        type: image
+        description: Optional. A small square mark (SVG or PNG) shown before the client name. Ignored for personal projects.
+        options:
+          media: work
+          path: public/uploads/work/logos
+
+      - name: summary
+        label: Short description
+        type: text
+        required: true
+        description: One or two sentences under the heading.
+
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Short labels, shown in capitals. Three fit nicely.
+
+      - name: colour
+        label: Card colour
+        type: select
+        options:
+          values:
+            - name: '#5ba5ff'
+              label: Sky blue
+            - name: '#529e0b'
+              label: Leaf green
+            - name: '#ff5b5b'
+              label: Coral red
+            - name: '#122872'
+              label: Midnight navy
+
+      - name: media
+        label: Card image or video
+        type: file
+        description: A screenshot (JPG, PNG or WebP) or a short video (MP4). Videos play muted on a loop; keep them to a few seconds and under 10 MB.
+        options:
+          media: work
+          path: public/uploads/work
+          extensions: [jpg, jpeg, png, webp, gif, mp4, webm]
+
+      - name: media_alt
+        label: Describe the image
+        type: string
+        description: A short description for people who can't see it, e.g. "Wallet screen showing the refund timeline".
+
+      - name: order
+        label: Position in the stack
+        type: number
+        description: 1 is the top card, 2 the one under it, and so on.
+        options:
+          min: 1
+
+      - name: draft
+        label: Draft (hide from the site)
+        type: boolean
+        default: false
+
+      - name: body
+        label: Case study page
+        type: rich-text
+        description: The full case study. Use headings for each part (Overview, The problem, What I did, Outcome). Images can go anywhere in the text.
+        options:
+          format: markdown
+          media: work
+          path: public/uploads/work

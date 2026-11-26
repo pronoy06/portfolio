@@ -223,7 +223,8 @@
   background: #fffdfb;
   filter: url(#rough);
 }
-.wcard-shot img {
+.wcard-shot img,
+.wcard-shot video {
   position: absolute;
   inset: 6px;
   width: calc(100% - 12px);

@@ -1,0 +1,245 @@
+/* ---------- Case study page (/work/<slug>/) ----------
+ * A starter layout in the site's fonts and colours, until the page is designed in Figma.
+ * Content comes from case-studies/<slug>.md (scripts/vite-work.mjs builds the markup).
+ */
+
+.case-page {
+  min-height: 100svh;
+}
+
+.cs-back {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(248, 234, 221, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font: 600 var(--fs-ctl)/1 var(--font-ui);
+  color: var(--ink-heading);
+  text-decoration: none;
+  transition: transform 300ms var(--spring-bouncy);
+}
+.cs-back:hover span {
+  display: inline-block;
+  transform: translateX(-3px);
+}
+.cs-back:focus-visible,
+.cs-next:focus-visible {
+  outline: 2px solid var(--ink-orange);
+  outline-offset: 3px;
+}
+
+.cs {
+  --w: min(1072px, calc(100vw - 32px));
+  padding: clamp(24px, 6svh, 72px) 0 96px;
+}
+
+/* Heading block: client label, title, summary, tags */
+.cs-head {
+  width: min(720px, calc(100vw - 32px));
+  margin: 0 auto;
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+.cs-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14.7px;
+  font: 600 var(--fs-body-sm)/1 var(--font-ui);
+  color: var(--ink-dark);
+  isolation: isolate;
+}
+.cs-chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  filter: url(#rough);
+}
+.cs-chip img {
+  width: 19.3px;
+  height: 19.4px;
+}
+.cs-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--fs-title) * 1.3);
+  line-height: 0.98;
+  letter-spacing: -1px;
+  color: var(--ink-heading);
+  text-wrap: balance;
+}
+.cs-sum {
+  max-width: 62ch;
+  font: 500 var(--fs-body)/1.5 var(--font-copy);
+  color: var(--ink-brown);
+  text-wrap: pretty;
+}
+.cs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+.cs-tags li {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: var(--c);
+  color: #fff;
+  font: 500 var(--fs-body-sm)/1 var(--font-copy);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* The card's image or video, on a sheet of the card's colour */
+.cs-media {
+  position: relative;
+  width: var(--w);
+  margin: clamp(32px, 6svh, 64px) auto 0;
+  padding: clamp(10px, 1.6vw, 20px);
+  isolation: isolate;
+}
+.cs-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 16px;
+  background: var(--c);
+  filter: url(#rough);
+}
+.cs-media-el {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #fffdfb;
+}
+
+/* The written case study */
+.cs-body {
+  width: min(720px, calc(100vw - 32px));
+  margin: clamp(40px, 8svh, 88px) auto 0;
+  font: 500 var(--fs-body)/1.65 var(--font-copy);
+  color: var(--ink-dark);
+}
+.cs-body > * + * {
+  margin-top: 1em;
+}
+.cs-body h2 {
+  margin-top: 2.2em;
+  font: 800 calc(var(--fs-title) * 0.62) / 1.1 var(--font-ui);
+  letter-spacing: -0.6px;
+  color: var(--ink-heading);
+}
+.cs-body h3 {
+  margin-top: 1.8em;
+  font: 700 calc(var(--fs-body) * 1.15) / 1.25 var(--font-ui);
+  color: var(--ink-heading);
+}
+.cs-body h2 + *,
+.cs-body h3 + * {
+  margin-top: 0.6em;
+}
+.cs-body ul,
+.cs-body ol {
+  padding-left: 1.3em;
+}
+.cs-body li + li {
+  margin-top: 0.35em;
+}
+.cs-body a {
+  color: var(--ink-red);
+  text-underline-offset: 3px;
+}
+.cs-body strong {
+  font-weight: 700;
+}
+.cs-body blockquote {
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--c);
+  font-family: var(--font-hand);
+  font-size: calc(var(--fs-body) * 1.35);
+  line-height: 1.3;
+  color: var(--ink-heading);
+}
+/* Pictures in the text run a little wider than the words */
+.cs-body img,
+.cs-body video {
+  display: block;
+  width: min(1072px, calc(100vw - 32px));
+  max-width: none;
+  height: auto;
+  margin-left: 50%;
+  translate: -50% 0;
+  border-radius: 10px;
+}
+.cs-body hr {
+  border: 0;
+  height: 1px;
+  background: rgba(89, 31, 3, 0.2);
+  margin: 2.5em 0;
+}
+
+/* Next case study */
+.cs-next {
+  position: relative;
+  width: min(720px, calc(100vw - 32px));
+  margin: 96px auto 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 24px;
+  align-items: end;
+  padding: 28px 30px;
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 400ms var(--spring-bouncy);
+}
+.cs-next::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 14px;
+  background: var(--c);
+  filter: url(#rough);
+}
+.cs-next-k {
+  grid-column: 1;
+  font: 400 var(--fs-body)/1 var(--font-hand);
+  opacity: 0.85;
+}
+.cs-next-t {
+  grid-column: 1;
+  font: 400 var(--fs-title)/1 var(--font-display);
+  text-wrap: balance;
+}
+.cs-next-a {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font: 600 var(--fs-title)/1 var(--font-ui);
+  transition: transform 300ms var(--spring-bouncy);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cs-next:hover {
+    transform: rotate(-0.6deg) translateY(-3px);
+  }
+  .cs-next:hover .cs-next-a {
+    transform: translateX(6px);
+  }
+}

@@ -5,9 +5,10 @@
  * like flipping through a stack of postcards. The motion is tied 1:1 to scroll,
  * so it can be scrubbed both ways. Reduced motion shows a plain list instead.
  *
- * Content lives in work-data.js. Card look: Figma Final Design (279:14662).
+ * Content lives in case-studies/*.md (edited with Pages CMS, read by scripts/vite-work.mjs).
+ * Card look: Figma Final Design (279:14662).
  */
-import { WORK } from './work-data.js';
+import { WORK } from 'virtual:work';
 import { Spring, tick } from '../../core/spring.js';
 import { play } from '../../core/sound.js';
 import { hideLines, revealLines, onFirstView } from '../../core/reveal.js';
@@ -26,24 +27,28 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 /* ---------- Markup (Figma 279:14665 desktop card, 245:20063 phone card) ---------- */
 
-const LOGO = '<img class="wchip-logo" src="/assets/fd/logo-brandcontext.svg" alt="" width="20" height="20" />';
+// The card's picture: a video plays muted on a loop (only while its card is on top); an image just sits.
+function media(p) {
+  if (!p.media) return '';
+  if (p.mediaKind === 'video')
+    return `<video src="${esc(p.media)}" muted loop playsinline preload="metadata" aria-label="${esc(p.mediaAlt || p.title)}"></video>`;
+  return `<img src="${esc(p.media)}" alt="${esc(p.mediaAlt)}" loading="lazy" decoding="async" />`;
+}
 
 function card(p, i) {
-  const shot = p.shot
-    ? `<img src="${esc(p.shot)}" alt="${esc(p.title)}, screen" loading="lazy" decoding="async" />`
-    : '';
+  const logo = p.logo ? `<img class="wchip-logo" src="${esc(p.logo)}" alt="" width="20" height="20" />` : '';
   return `
     <article class="wcard" style="--c:${esc(p.colour)};z-index:${WORK.length - i}" aria-labelledby="wc${i}">
       <span class="wcard-paper" aria-hidden="true"></span>
       <div class="wcard-head">
-        <span class="wchip">${p.logo ? LOGO : ''}<span>${esc(p.tag)}</span></span>
+        <span class="wchip">${logo}<span>${esc(p.label)}</span></span>
         <h3 class="wcard-title" id="wc${i}">${esc(p.title)}</h3>
       </div>
       <div class="wcard-body">
         <p class="wcard-sum">${esc(p.summary)}</p>
         <ul class="wcard-tags" aria-label="Areas">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
-      <figure class="wcard-shot">${shot}</figure>
+      <figure class="wcard-shot">${media(p)}</figure>
       <a class="wcard-open" href="${esc(p.href)}"><span class="wcard-pill">View case study <span aria-hidden="true">→</span></span></a>
       <span class="wcard-cta" aria-hidden="true">View case study <span>→</span></span>
       <span class="wcard-shade" aria-hidden="true"></span>
@@ -71,6 +76,7 @@ const cards = [...section.querySelectorAll('.wcard')].map((el) => ({
   el,
   shade: el.querySelector('.wcard-shade'),
   cta: el.querySelector('.wcard-cta'),
+  video: el.querySelector('.wcard-shot video'),
   text: [el.querySelector('.wcard-title'), el.querySelector('.wcard-sum')],
   whole: [el.querySelector('.wcard-tags')],
   shown: false,
@@ -87,6 +93,20 @@ function showText(i) {
   c.shown = true;
   revealLines(c.text, { whole: c.whole, delay: 80 });
 }
+/* Only the top card's video plays, and only while Work is on screen (none with reduced motion). */
+let onScreen = false;
+function playVideos() {
+  cards.forEach(({ video }, i) => {
+    if (!video) return;
+    if (onScreen && i === top && !reduceMotion.matches) video.play().catch(() => {});
+    else video.pause();
+  });
+}
+new IntersectionObserver(([en]) => {
+  onScreen = en.isIntersecting;
+  playVideos();
+}).observe(section);
+
 onFirstView(section.querySelector('.deck'), () => {
   seen = true;
   showText(Math.max(0, top));
@@ -148,6 +168,7 @@ function update() {
     cards.forEach(({ el }, i) => el.classList.toggle('is-top', i === now));
     top = now;
     showText(now);
+    playVideos();
   }
 }
 
