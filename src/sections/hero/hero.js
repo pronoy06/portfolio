@@ -215,8 +215,8 @@ const envClosed = $('.env-closed');
 const innerLayers = [$('.env-base'), $('.env-pocket'), flapBack, letterClip];
 
 const LETTER_IN = 30; // letter top (card px) while tucked inside the envelope
-const LETTER_OUT = -361; // final resting top, from the Figma "back with letter" frame
-const LETTER_PEAK = -384; // pulled slightly higher before it's laid in front
+const LETTER_OUT = -244; // final resting top, from the Figma "back with letter" frame (237:10662)
+const LETTER_PEAK = -268; // pulled slightly higher before it's laid in front
 
 const rx = new Spring(0, { damping: 1, response: 0.45 });
 const ry = new Spring(0, { damping: 1, response: 0.45 });
@@ -249,12 +249,12 @@ function computeFocus() {
   const baseRot = parseFloat(getComputedStyle(card).getPropertyValue('--r')) || 0;
   const W = cssNum('--stage-w');
   const H = cssNum('--stage-h');
-  // Letter + open envelope span from y = -361 to 346 (707px tall), centred 180.5px above the card centre.
-  const visual = Math.min(1, (W - 32) / 615, (H - 70) / 707);
+  // Letter + open envelope span from y = -244 to 346 (590px tall), centred 122px above the card centre.
+  const visual = Math.min(1, (W - 32) / 615, (H - 70) / 590);
   focusTarget = {
     s: visual / objScale,
     dx: (W / 2 - cx) / objScale,
-    dy: (H / 2 + 180.5 * visual - cy) / objScale,
+    dy: (H / 2 + 122 * visual - cy) / objScale,
     r: -baseRot,
   };
 }
@@ -376,6 +376,7 @@ async function openEnvelope() {
   letterY.configure({ damping: 0.78, response: 0.5 });
   letterY.target = LETTER_OUT;
   tick(cardLoop);
+  wakeMe(true);
   $('.btn-work', back).focus({ preventScroll: true });
 }
 
@@ -383,6 +384,7 @@ async function closeEnvelope() {
   const token = ++run;
   opened = false;
   root.classList.remove('letter-open');
+  wakeMe(false);
   setInteractive(false);
   if (reduceMotion.matches) return snapTo(false);
 
@@ -409,6 +411,30 @@ async function closeEnvelope() {
   scrim.classList.remove('on');
   front.focus({ preventScroll: true });
 }
+
+/* The drawing of Pronoy on the letter waves hello, blinks now and then, and laughs on hover. */
+const me = $('.letter-me');
+let blinkTimer = 0;
+function wakeMe(on) {
+  clearTimeout(blinkTimer);
+  letter.classList.toggle('awake', on);
+  me.classList.remove('blink', 'laugh');
+  if (!on || reduceMotion.matches) return;
+  const blink = () => {
+    me.classList.add('blink');
+    setTimeout(() => me.classList.remove('blink'), 150);
+    blinkTimer = setTimeout(blink, 2600 + Math.random() * 2600);
+  };
+  blinkTimer = setTimeout(blink, 2400);
+}
+me.parentElement.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && opened && me.classList.add('laugh'));
+me.parentElement.addEventListener('pointerleave', () => me.classList.remove('laugh'));
+// On touch, tapping the drawing makes him laugh for a moment.
+me.style.pointerEvents = 'auto';
+me.addEventListener('click', () => {
+  me.classList.add('laugh');
+  setTimeout(() => me.classList.remove('laugh'), 900);
+});
 
 // Reduced motion: no travel or folding — a quick cross-fade between end states.
 function snapTo(open) {

@@ -414,12 +414,15 @@ span.pattern svg {
   initial-value: 120%;
 }
 .letter {
+  /* Figma "inside letter" (283:15159): 571 × 446, centred over the 615px envelope */
   position: absolute;
-  left: 45px;
+  left: 22px;
   top: 820px;
-  width: 525px;
-  height: 661px;
-  color: #4a2410;
+  width: 571px;
+  height: 446px;
+  color: var(--ink-letter);
+  font-family: var(--font-ui);
+  font-weight: 500;
   will-change: transform;
   pointer-events: auto;
   --reveal: 120%;
@@ -429,95 +432,214 @@ span.pattern svg {
 .letter.revealing {
   transition: --reveal 520ms cubic-bezier(0.25, 0.8, 0.3, 1);
 }
+/* Cream card with a torn orange edge. The filter sits on its own layer so the text stays sharp. */
 .letter-paper {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(-4px 10px 4.65px rgba(0, 0, 0, 0.25));
+  border: 8px solid var(--ink-letter);
+  border-radius: 22px;
+  background: var(--letter-bg);
+  filter: url(#rough) drop-shadow(-4px 10px 4.65px rgba(0, 0, 0, 0.25));
+}
+.letter-hi {
+  position: absolute;
+  left: 32px;
+  top: 47px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 0.843;
+  letter-spacing: -0.44px;
+  rotate: -1.78deg;
+}
+.letter-wave {
+  width: 41.9px;
+  height: 36px;
+  margin-top: -6px;
+  transform-origin: 70% 90%;
+}
+.letter.awake .letter-wave {
+  animation: wave-hand 1.4s ease-in-out 200ms 2;
+}
+@keyframes wave-hand {
+  0%, 60%, 100% { rotate: 0deg; }
+  10%, 30%, 50% { rotate: 14deg; }
+  20%, 40% { rotate: -8deg; }
 }
 .letter-body {
   position: absolute;
-  left: 62px;
-  top: 92px;
-  width: 400px;
-  font-family: var(--font-hand);
-  font-size: 27px;
-  line-height: 1.3;
+  left: 30px;
+  top: 93px;
+  width: 358px;
+  font-size: 14px;
+  line-height: normal;
+  letter-spacing: -0.14px;
 }
 .letter-body p + p {
-  margin-top: 14px;
+  margin-top: 13px;
 }
-.letter-hi {
-  font-size: 34px;
+
+/* The little drawing of Pronoy: blinks now and then, laughs when you hover the letter,
+   and waves hello (hand + "Hi!") when the letter first comes out. */
+.letter-me {
+  position: absolute;
+  left: 403px;
+  top: 26px;
+  width: 138.7px;
+  height: 133.2px;
 }
-.letter-sign {
-  text-align: right;
-  font-size: 32px;
+.letter-me img {
+  position: absolute;
+  max-width: none;
+}
+.me-body {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Head variants are cut from the same sheet and laid exactly over the drawn head. */
+.me-head {
+  left: 39.2px;
+  top: 4.6px;
+  width: 61.5px;
+  height: 72.5px;
+  opacity: 0;
+}
+.letter-me.blink .me-blink,
+.letter-me.laugh .me-laugh {
+  opacity: 1;
+}
+.me-hand {
+  left: -22px;
+  top: 52px;
+  width: 37px;
+  height: 61px;
+  opacity: 0;
+  transform-origin: 50% 95%;
+}
+.me-hi {
+  left: -48px;
+  top: 12px;
+  width: 44px;
+  height: 35px;
+  opacity: 0;
+}
+.letter.awake .me-hand {
+  animation: me-hand 1.8s cubic-bezier(0.34, 1.4, 0.64, 1) 350ms both;
+}
+.letter.awake .me-hi {
+  animation: me-hi 1.8s cubic-bezier(0.34, 1.4, 0.64, 1) 600ms both;
+}
+@keyframes me-hand {
+  0% { opacity: 0; transform: translateY(18px) rotate(-20deg); }
+  18% { opacity: 1; transform: translateY(0) rotate(8deg); }
+  32% { transform: rotate(-12deg); }
+  46% { transform: rotate(10deg); }
+  60% { transform: rotate(-8deg); }
+  74% { opacity: 1; transform: rotate(0deg); }
+  100% { opacity: 0; transform: translateY(8px) rotate(0deg); }
+}
+@keyframes me-hi {
+  0% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+  20% { opacity: 1; transform: scale(1.08) rotate(-4deg); }
+  30%, 75% { opacity: 1; transform: scale(1) rotate(-4deg); }
+  100% { opacity: 0; transform: scale(0.9) rotate(-4deg); }
+}
+.letter-stamp {
+  position: absolute;
+  left: 415.4px;
+  top: 150px;
+  width: 113.7px;
+  height: 35px;
+  rotate: -1deg;
+}
+.letter-actions {
+  position: absolute;
+  left: 30px;
+  top: 322px;
+  display: flex;
+  align-items: flex-end;
+  gap: 9.5px;
 }
 .letter-btn {
-  position: absolute;
-  top: 406px;
-  width: 138px;
-  height: 35px;
-  background: #a1260b;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 19px;
-  line-height: 35px;
-  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4.5px;
+  padding: 4.5px 10.9px;
+  border: 0.45px solid var(--ink-red);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 1.18;
+  letter-spacing: -0.29px;
   text-decoration: none;
+  white-space: nowrap;
   transition: background-color 200ms var(--ease-out), translate 300ms var(--spring), box-shadow 300ms var(--ease-out);
 }
+.letter-btn img {
+  width: 10px;
+  height: 10px;
+}
 .btn-work {
-  left: 59px;
+  background: var(--ink-red);
+  color: #fff;
 }
 .btn-hello {
-  left: 206px;
+  color: var(--ink-red);
+}
+.btn-hello img {
+  width: 11px;
+  height: 11px;
 }
 .letter-btn:hover {
-  background: #b8300f;
   translate: 0 -2px;
-  box-shadow: 0 4px 10px rgba(120, 30, 5, 0.25);
+  box-shadow: 0 4px 10px rgba(120, 13, 25, 0.22);
+}
+.btn-work:hover {
+  background: #ad1420;
+}
+.btn-hello:hover {
+  background: rgba(152, 13, 25, 0.06);
 }
 .letter-btn:active {
   translate: 0 0;
-  background: #8c2009;
   transition-duration: 80ms;
-}
-.letter-art {
-  position: absolute;
-  left: 14px;
-  top: 479px;
-  width: 498px;
-  height: 166px;
-  object-fit: cover;
 }
 .letter-close {
   position: absolute;
-  right: 22px;
-  top: 22px;
-  width: 36px;
-  height: 36px;
+  right: 18px;
+  bottom: 18px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #7a3a16;
-  background: rgba(255, 248, 236, 0.6);
-  box-shadow: 0 0 0 1px rgba(122, 58, 22, 0.18);
+  color: var(--ink-letter);
+  background: rgba(245, 111, 60, 0.08);
+  box-shadow: 0 0 0 1px rgba(245, 111, 60, 0.3);
   transition: background-color 200ms, transform 300ms var(--spring);
 }
 .letter-close svg {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   fill: none;
 }
 .letter-close:hover {
-  background: #fff8ec;
+  background: rgba(245, 111, 60, 0.16);
   transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter.awake .letter-wave,
+  .letter.awake .me-hand,
+  .letter.awake .me-hi {
+    animation: none;
+  }
 }
 
 /* Focus mode: everything else dims while the letter is out. */
