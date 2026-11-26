@@ -1,0 +1,364 @@
+/* ---------- Kind words: testimonial cards (Figma 279:14529, cards 246:23717) ---------- */
+
+.kind-words {
+  --kw-w: 850px;
+  --kw-h: 480px;
+  position: relative;
+  padding: 50px 16px 0;
+  overflow: hidden;
+}
+
+.kw-head {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+}
+.kw-kicker {
+  padding: 12px 0 16px;
+  font-family: var(--font-hand);
+  font-size: 72px;
+  line-height: 0.843;
+  letter-spacing: -1.44px;
+  color: #c78317;
+  rotate: -2.42deg;
+}
+.kw-title {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 72px;
+  line-height: 0.843;
+  letter-spacing: -1.44px;
+  color: var(--ink-heading);
+  text-wrap: balance;
+}
+
+.kw-stage {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  padding: 110px 0 0;
+}
+.kw-pile {
+  position: relative;
+  width: min(var(--kw-w), calc(100vw - 64px));
+  height: var(--kw-h);
+  outline: none;
+  touch-action: pan-y;
+}
+.kw-pile:focus-visible {
+  outline: 2px dashed var(--ink-orange);
+  outline-offset: 24px;
+  border-radius: 8px;
+}
+.kw-burst {
+  position: absolute;
+  right: -64px;
+  top: -96px;
+  width: 101.6px;
+  height: 94.6px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* A card: two faces on a flipping layer */
+.kw-card {
+  position: absolute;
+  inset: 0;
+  perspective: 1800px;
+  cursor: grab;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.kw-card:not(.is-top) {
+  cursor: pointer;
+}
+.kw-card.dragging {
+  cursor: grabbing;
+}
+.kw-flip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.kw-face {
+  position: absolute;
+  inset: 0;
+  padding: 37.7px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: normal;
+  letter-spacing: -0.24px;
+}
+.kw-back {
+  transform: rotateY(180deg);
+}
+/* The torn paper behind each face; the filter stays off the text. */
+.kw-paper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c);
+  filter: url(#rough) drop-shadow(-6px 12px 10px rgba(52, 28, 12, 0.22));
+}
+.kw-face {
+  isolation: isolate;
+}
+.kw-back .kw-paper {
+  background: var(--letter-bg);
+  border: 11.3px solid var(--c);
+}
+
+/* Front: who said it, then the start of the note */
+.kw-front {
+  color: var(--cream-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.kw-author {
+  align-self: center;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-left: 90px;
+  max-width: 560px;
+}
+.kw-author img {
+  width: 95px;
+  height: 95px;
+  flex: none;
+  object-fit: cover;
+}
+.kw-name {
+  margin-bottom: 7px;
+}
+.kw-role {
+  white-space: nowrap;
+}
+.kw-preview {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+.kw-quote {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.kw-more {
+  padding: 8px 21px;
+  border: 2px solid var(--cream-text);
+  border-radius: 47px;
+  font: 400 24px/0.804 var(--font-ui);
+  letter-spacing: -0.48px;
+  color: var(--cream-text);
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 300ms var(--spring-bouncy);
+}
+.kw-more:hover {
+  background: var(--cream-text);
+  color: var(--c);
+}
+.kw-more:active {
+  transform: scale(0.95);
+}
+.kw-more:focus-visible,
+.kw-turn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Back: the full note */
+.kw-back {
+  color: var(--c);
+}
+.kw-back-name {
+  position: absolute;
+  right: 26.6px;
+  top: 28.3px;
+  text-align: right;
+}
+.kw-full {
+  position: absolute;
+  left: 50%;
+  top: 105px;
+  width: min(733px, calc(100% - 80px));
+  translate: -50% 0;
+}
+.kw-full p + p {
+  margin-top: 8px;
+}
+/* The desktop back carries on from the front, as in the Figma back frames. */
+.kw-full-start {
+  display: none;
+}
+.kw-turn {
+  position: absolute;
+  left: 22px;
+  top: 22px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--c);
+  transition: background-color 200ms, transform 300ms var(--spring-bouncy);
+}
+.kw-turn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kw-turn:hover {
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  transform: rotate(-20deg);
+}
+
+.kw-hint {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  color: var(--ink-muted);
+}
+
+/* Torn paper scraps along the bottom of the section, cut off by its edge */
+.kw-scraps {
+  position: relative;
+  height: 230px;
+  margin: 90px -16px 0;
+}
+.kw-scraps span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: var(--z, 0);
+  width: var(--w);
+  height: 320px;
+  background: var(--c);
+  rotate: var(--r);
+  filter: url(#rough-lg) drop-shadow(0 -8px 14px rgba(52, 28, 12, 0.16));
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1279px) {
+  .kw-kicker,
+  .kw-title {
+    font-size: 64px;
+  }
+}
+
+/* ---------- Phones (Figma 278:2 and friends, 358 × 545) ---------- */
+@media (max-width: 760px) {
+  .kind-words {
+    --kw-w: 358px;
+    --kw-h: 545px;
+    padding-top: 40px;
+  }
+  .kw-kicker {
+    font-size: 44px;
+    letter-spacing: -0.88px;
+  }
+  .kw-title {
+    font-size: 40px;
+    letter-spacing: -0.8px;
+    max-width: 340px;
+  }
+  .kw-stage {
+    padding-top: 70px;
+  }
+  .kw-pile {
+    width: min(var(--kw-w), calc(100vw - 32px));
+  }
+  .kw-burst {
+    right: -10px;
+    top: -76px;
+    width: 70px;
+    height: 65px;
+  }
+  .kw-face {
+    padding: 35px;
+  }
+  .kw-author {
+    align-self: stretch;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+  }
+  .kw-author img {
+    width: 64px;
+    height: 64px;
+  }
+  .kw-name {
+    margin-bottom: 4px;
+    font-size: 16px;
+    line-height: 21px;
+    letter-spacing: -0.16px;
+  }
+  .kw-role {
+    white-space: normal;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.14px;
+  }
+  .kw-quote {
+    font-size: 18px;
+    line-height: 25px;
+    letter-spacing: -0.18px;
+    -webkit-line-clamp: 11;
+  }
+  .kw-preview {
+    gap: 20px;
+  }
+  .kw-more {
+    height: 44px;
+    padding: 0 18px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.32px;
+  }
+  /* On the phone the back holds the whole note, from the start */
+  .kw-back {
+    font-size: 14px;
+    line-height: 1.32;
+    letter-spacing: -0.14px;
+  }
+  .kw-back-name {
+    font-size: 14px;
+    right: 24px;
+    top: 26px;
+  }
+  .kw-full {
+    top: 66px;
+    width: calc(100% - 58px);
+  }
+  .kw-full-start {
+    display: block;
+  }
+  .kw-ellip {
+    display: none;
+  }
+  .kw-turn {
+    left: 16px;
+    top: 16px;
+    width: 32px;
+    height: 32px;
+  }
+  .kw-scraps {
+    height: 150px;
+    margin-top: 60px;
+  }
+  .kw-scraps span {
+    height: 220px;
+  }
+  .kw-hint {
+    font-size: 17px;
+  }
+}

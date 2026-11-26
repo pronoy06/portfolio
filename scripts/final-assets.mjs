@@ -17,12 +17,8 @@ const p = (u) => fileURLToPath(u);
 
 /* ---------- Plain images (width ≈ 2× the size they show at) ---------- */
 const images = {
-  'resume@2x': ['resume', 148, 86],
   'avatar-letter': ['avatar/body', 300, 84],
   'stamp-open-green@3x': ['stamp-open-green', 240, 88],
-  'doodle-burst@2x': ['doodle-burst', 407, 88],
-  'doodle-zigzag@2x': ['doodle-zigzag', 328, 88],
-  'doodle-lines@2x': ['doodle-lines', 395, 88],
   'loader/mountains@2x': ['loader-mountains', 2088, 86],
   'avatar-shashwat': ['people/shashwat', 200, 82],
   'avatar-sahil': ['people/sahil', 200, 82],
@@ -36,24 +32,48 @@ for (const [src, [name, w, q]] of Object.entries(images)) {
   console.log(`fd/${name}: ${info.width}x${info.height} ${(info.size / 1024).toFixed(0)}KB`);
 }
 
+/* ---------- Doodles: single-colour ink exported on a flat background ----------
+ * Alpha comes from how far each pixel is from the background colour, and the
+ * colour becomes the ink's, so the anti-aliased edges stay soft. */
+for (const [src, name] of [
+  ['doodle-burst@2x', 'doodle-burst'],
+  ['doodle-zigzag@2x', 'doodle-zigzag'],
+  ['doodle-lines@2x', 'doodle-lines'],
+]) {
+  const { data, info } = await sharp(await readFile(new URL(`${src}.png`, SRC))).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const bg = [data[0], data[1], data[2]];
+  const dist = (i) => Math.hypot(data[i] - bg[0], data[i + 1] - bg[1], data[i + 2] - bg[2]);
+  // the ink is the pixel furthest from the background
+  let ink = 0, far = 0;
+  for (let i = 0; i < data.length; i += 4) if (dist(i) > far) (far = dist(i)), (ink = i);
+  // The zigzag was exported on Figma's dark canvas, where the halo is lighter than the ink;
+  // its maroon ink is picked out by redness instead.
+  const dark = bg[0] + bg[1] + bg[2] < 200;
+  const col = dark ? [65, 15, 27] : [data[ink], data[ink + 1], data[ink + 2]];
+  for (let i = 0; i < data.length; i += 4) {
+    const a = dark
+      ? Math.min(1, Math.max(0, (data[i] - data[i + 1] - 12) / 55))
+      : Math.min(1, dist(i) / (far * 0.85));
+    data[i] = col[0];
+    data[i + 1] = col[1];
+    data[i + 2] = col[2];
+    data[i + 3] = Math.round(a * 255);
+  }
+  const out = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
+    .webp({ quality: 88, alphaQuality: 90, effort: 6 })
+    .toFile(p(new URL(`${name}.webp`, OUT)));
+  console.log(`fd/${name}: ${out.width}x${out.height} ink rgb(${col})`);
+}
+
 /* ---------- Character pieces, cut out of the sheet (282:14856) ----------
  * The sheet is drawn on cream paper. Flood-filling the paper from the edges
  * makes only the outside transparent, so faces stay solid and can sit on top
  * of the letter's avatar to blink or laugh. */
-const sheet = sharp(await readFile(new URL('character-sheet.png', SRC)));
-const pieces = {
-  // name: [left, top, width, height] in sheet px
-  'head-blink': [640, 350, 270, 305],
-  'head-laugh': [200, 350, 270, 305],
-  'head-wink': [1085, 15, 270, 305],
-  'hand-wave': [225, 690, 200, 300],
-  hi: [655, 735, 245, 195],
-};
-for (const [name, [left, top, width, height]] of Object.entries(pieces)) {
-  const { data, info } = await sheet.clone().extract({ left, top, width, height }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+async function cutOut(img, tol = 46) {
+  const { data, info } = await img.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const W = info.width, H = info.height;
   const bg = [data[0], data[1], data[2]];
-  const near = (i) => Math.abs(data[i] - bg[0]) + Math.abs(data[i + 1] - bg[1]) + Math.abs(data[i + 2] - bg[2]) < 46;
+  const near = (i) => Math.abs(data[i] - bg[0]) + Math.abs(data[i + 1] - bg[1]) + Math.abs(data[i + 2] - bg[2]) < tol;
   const seen = new Uint8Array(W * H);
   const stack = [];
   for (let x = 0; x < W; x++) stack.push(x, (H - 1) * W + x);
@@ -70,7 +90,26 @@ for (const [name, [left, top, width, height]] of Object.entries(pieces)) {
     if (y > 0) stack.push(k - W);
     if (y < H - 1) stack.push(k + W);
   }
-  const out = await sharp(data, { raw: { width: W, height: H, channels: 4 } })
+  return sharp(data, { raw: { width: W, height: H, channels: 4 } });
+}
+{
+  const out = await (await cutOut(sharp(await readFile(new URL('resume@2x.png', SRC))), 18))
+    .webp({ quality: 86, alphaQuality: 90, effort: 6 })
+    .toFile(p(new URL('resume.webp', OUT)));
+  console.log(`fd/resume: ${out.width}x${out.height}`);
+}
+const sheet = sharp(await readFile(new URL('character-sheet.png', SRC)));
+const pieces = {
+  // name: [left, top, width, height] in sheet px
+  'head-blink': [640, 350, 270, 305],
+  'head-laugh': [200, 350, 270, 305],
+  'head-wink': [1085, 15, 270, 305],
+  'hand-wave': [225, 690, 200, 300],
+  hi: [655, 735, 245, 195],
+};
+for (const [name, [left, top, width, height]] of Object.entries(pieces)) {
+  const cut = await cutOut(sheet.clone().extract({ left, top, width, height }));
+  const out = await sharp(await cut.png().toBuffer())
     .trim({ threshold: 1 })
     .webp({ quality: 86, alphaQuality: 90, effort: 6 })
     .toFile(p(new URL(`avatar/${name}.webp`, OUT)));

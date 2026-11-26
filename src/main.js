@@ -4,4 +4,5 @@ import './sections/hero/hero.js';
 import './sections/nav/nav.js';
 import './sections/note/note.js';
 import './sections/work/work.js';
+import './sections/kind-words/kind-words.js';
 import './sections/footer/footer.js';

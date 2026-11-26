@@ -5,7 +5,7 @@
  * like flipping through a stack of postcards. The motion is tied 1:1 to scroll,
  * so it can be scrubbed both ways. Reduced motion shows a plain list instead.
  *
- * Content lives in work-data.js.
+ * Content lives in work-data.js. Card look: Figma Final Design (279:14662).
  */
 import { WORK } from './work-data.js';
 import { Spring, tick } from '../../core/spring.js';
@@ -21,36 +21,28 @@ const SHRINK = 0.045; // each card further back is this much smaller
 const STEP = 0.8; // scroll distance per card, in viewport heights
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const pad = (n) => String(n).padStart(2, '0');
 
-/* ---------- Markup ---------- */
+/* ---------- Markup (Figma 279:14665 desktop card, 245:20063 phone card) ---------- */
 
-function shot(src, i, title) {
-  const tilt = ['-2deg', '1.6deg', '-0.8deg'][i % 3];
-  const inner = src
-    ? `<img src="${esc(src)}" alt="${esc(title)} screen ${i + 1}" loading="lazy" decoding="async" />`
-    : `<span class="shot-empty">add a screenshot</span>`;
-  return `<figure class="shot" style="--r:${tilt}">${inner}</figure>`;
-}
+const LOGO = '<img class="wchip-logo" src="/assets/fd/logo-brandcontext.svg" alt="" width="20" height="20" />';
 
 function card(p, i) {
+  const shot = p.shot
+    ? `<img src="${esc(p.shot)}" alt="${esc(p.title)}, screen" loading="lazy" decoding="async" />`
+    : '';
   return `
-    <article class="wcard" style="--c:${esc(p.colour)};--ink:${esc(p.ink)};z-index:${WORK.length - i}" aria-labelledby="wc${i}">
-      <div class="wcard-top">
-        <div>
-          <h3 class="wcard-title" id="wc${i}">${esc(p.title)}</h3>
-          <p class="wcard-role">${esc(p.role)}</p>
-        </div>
-        <span class="wcard-num" aria-hidden="true">(${pad(i + 1)})</span>
+    <article class="wcard" style="--c:${esc(p.colour)};z-index:${WORK.length - i}" aria-labelledby="wc${i}">
+      <span class="wcard-paper" aria-hidden="true"></span>
+      <div class="wcard-head">
+        <span class="wchip">${p.logo ? LOGO : ''}<span>${esc(p.tag)}</span></span>
+        <h3 class="wcard-title" id="wc${i}">${esc(p.title)}</h3>
       </div>
-      <p class="wcard-sum">${esc(p.summary)}</p>
-      <div class="wcard-foot">
-        <div class="wcard-meta">
-          <ul class="wcard-tags" aria-label="Skills">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-          <a class="wcard-open" href="${esc(p.href)}">View case study <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="wcard-shots">${p.shots.slice(0, 3).map((s, j) => shot(s, j, p.title)).join('')}</div>
+      <div class="wcard-body">
+        <p class="wcard-sum">${esc(p.summary)}</p>
+        <ul class="wcard-tags" aria-label="Areas">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
+      <figure class="wcard-shot">${shot}</figure>
+      <a class="wcard-open" href="${esc(p.href)}"><span class="wcard-pill">View case study <span aria-hidden="true">→</span></span></a>
       <span class="wcard-cta" aria-hidden="true">View case study <span>→</span></span>
       <span class="wcard-shade" aria-hidden="true"></span>
     </article>`;
@@ -58,15 +50,15 @@ function card(p, i) {
 
 section.innerHTML = `
   <header class="work-head">
-    <p class="work-kicker">postcards from past projects</p>
-    <h2 class="work-title" id="workTitle">
-      <span class="work-title-soft">Selected work</span>
-      <span>Things I have shipped</span>
-    </h2>
-    <img class="work-arrow" src="/assets/arrow.svg" alt="" aria-hidden="true" />
+    <p class="work-kicker">selected work</p>
+    <h2 class="work-title" id="workTitle">things I have shipped</h2>
+    <img class="work-curl" src="/assets/fd/doodle-curl.svg" alt="" aria-hidden="true" width="85" height="127" />
   </header>
   <div class="deck">
-    <div class="deck-stage">${WORK.map(card).join('')}</div>
+    <div class="deck-stage">
+      <img class="work-lines" src="/assets/fd/doodle-lines.webp" alt="" aria-hidden="true" width="197" height="175" />
+      ${WORK.map(card).join('')}
+    </div>
   </div>`;
 
 const deck = section.querySelector('.deck');
