@@ -108,7 +108,7 @@
 .ft-kicker {
   padding: 8px 0 12px;
   font-family: var(--font-hand);
-  font-size: 72px;
+  font-size: var(--fs-title);
   line-height: 0.843;
   letter-spacing: -1.44px;
   color: #6d9450;
@@ -118,7 +118,7 @@
   position: relative;
   font-family: var(--font-ui);
   font-weight: 800;
-  font-size: 72px;
+  font-size: var(--fs-title);
   line-height: 1.18;
   letter-spacing: -1.44px;
   color: var(--ink-heading);
@@ -133,7 +133,7 @@
 }
 .ft-sub {
   max-width: 1147px;
-  font: 500 27.9px/normal var(--font-copy);
+  font: 500 var(--fs-body)/normal var(--font-copy);
   letter-spacing: -0.28px;
   color: #a05530;
   text-wrap: balance;
@@ -152,7 +152,7 @@
   gap: 10px;
   padding: 10px 24px;
   border: 1px solid var(--ink-red);
-  font: 500 32px/1.18 var(--font-ui);
+  font: 500 var(--fs-ctl)/1.18 var(--font-ui);
   letter-spacing: -0.64px;
   text-decoration: none;
   white-space: nowrap;
@@ -204,7 +204,7 @@
 }
 .ft-copy {
   margin-top: 4px;
-  font: 500 20px/1.18 var(--font-ui);
+  font: 500 var(--fs-body-sm)/1.18 var(--font-ui);
   letter-spacing: -0.4px;
   color: var(--ink-heading);
   text-align: center;
@@ -217,11 +217,11 @@
   }
   .ft-kicker,
   .ft-title {
-    font-size: 52px;
+    font-size: var(--fs-title);
     letter-spacing: -1.04px;
   }
   .ft-sub {
-    font-size: 24px;
+    font-size: var(--fs-body);
     letter-spacing: -0.24px;
   }
   .ft-scroll {
@@ -235,12 +235,12 @@
     gap: 8px;
   }
   .ft-kicker {
-    font-size: 40px;
+    font-size: var(--fs-title);
     letter-spacing: -0.8px;
     padding: 4px 0 8px;
   }
   .ft-title {
-    font-size: 36px;
+    font-size: var(--fs-title);
     line-height: 1.18;
     letter-spacing: -0.72px;
     max-width: 372px;
@@ -254,7 +254,7 @@
   }
   .ft-sub {
     max-width: 372px;
-    font-size: 24px;
+    font-size: var(--fs-ctl);
     letter-spacing: -0.24px;
   }
   .ft-actions {
@@ -264,7 +264,7 @@
     margin-top: clamp(16px, 3.5svh, 47px);
   }
   .ft-btn {
-    font-size: 24px;
+    font-size: var(--fs-body);
     letter-spacing: -0.48px;
     padding: 10px 24px;
   }
@@ -272,6 +272,6 @@
     margin-top: 0;
   }
   .ft-copy {
-    font-size: 16px;
+    font-size: var(--fs-body-sm);
   }
 }

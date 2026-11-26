@@ -100,7 +100,7 @@
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   box-shadow: 0 0 0 0.5px rgba(80, 40, 20, 0.14), 0 6px 16px rgba(80, 40, 20, 0.14);
-  font: 500 13px/1.1 var(--font-ui);
+  font: 500 var(--fs-ctl)/1.1 var(--font-ui);
   color: var(--ink-brown);
   white-space: nowrap;
   opacity: 0;
@@ -181,7 +181,7 @@
 }
 .menu-sheet a {
   padding: 12px 14px;
-  font: 600 22px/1 var(--font-ui);
+  font: 600 var(--fs-body)/1 var(--font-ui);
   letter-spacing: -0.22px;
   color: var(--ink-heading);
   text-decoration: none;

@@ -33,7 +33,7 @@
 }
 .work-kicker {
   font-family: var(--font-hand);
-  font-size: 72px;
+  font-size: var(--fs-title);
   line-height: 0.843;
   letter-spacing: -1.44px;
   color: #5699b8;
@@ -43,7 +43,7 @@
 .work-title {
   font-family: var(--font-ui);
   font-weight: 800;
-  font-size: 72px;
+  font-size: var(--fs-title);
   line-height: 0.843;
   letter-spacing: -1.44px;
   color: var(--ink-heading);
@@ -146,7 +146,7 @@
   gap: 6px;
   height: 44px;
   padding: 0 14.7px;
-  font: 600 15.24px/18.26px 'Urbanist', var(--font-ui);
+  font: 600 var(--fs-body-sm)/18.26px 'Urbanist', var(--font-ui);
   color: var(--ink-dark);
   isolation: isolate;
 }
@@ -165,7 +165,7 @@
 .wcard-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 52px;
+  font-size: var(--fs-title);
   line-height: 0.96;
   letter-spacing: -1.04px;
   font-variation-settings: 'wdth' 100;
@@ -181,7 +181,7 @@
   min-height: 0;
 }
 .wcard-sum {
-  font: 500 19px/normal var(--font-copy);
+  font: 500 var(--fs-body)/normal var(--font-copy);
   letter-spacing: -0.19px;
   text-wrap: pretty;
 }
@@ -199,7 +199,7 @@
   padding: 0 12px;
   border-radius: 4px;
   background: #fff;
-  font: 500 10px/10px var(--font-copy);
+  font: 500 var(--fs-body-sm)/10px var(--font-copy);
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #71768b;
@@ -255,7 +255,7 @@
   padding: 10px 16px;
   border-radius: 999px;
   background: #fff;
-  font: 600 14px/1 var(--font-ui);
+  font: 600 var(--fs-ctl)/1 var(--font-ui);
 }
 .wcard-open:focus-visible {
   outline: none;
@@ -288,7 +288,7 @@
   border-radius: 999px;
   background: #fff;
   color: var(--c);
-  font: 600 14px/1 var(--font-ui);
+  font: 600 var(--fs-ctl)/1 var(--font-ui);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -350,12 +350,12 @@
     --nav-room: 64px;
   }
   .work-kicker {
-    font-size: 40px;
+    font-size: var(--fs-title);
     letter-spacing: -0.8px;
     padding: 4px 0 8px;
   }
   .work-title {
-    font-size: 36px;
+    font-size: var(--fs-title);
     letter-spacing: -0.72px;
     max-width: 300px;
   }
@@ -377,15 +377,15 @@
   }
   .wchip {
     height: 41px;
-    font-size: 14.2px;
+    font-size: var(--fs-body-sm);
     padding: 0 13.7px;
   }
   .wcard-title {
-    font-size: 28px;
+    font-size: var(--fs-title);
     letter-spacing: -0.56px;
   }
   .wcard-sum {
-    font-size: 18px;
+    font-size: var(--fs-body);
     letter-spacing: -0.18px;
   }
   .wcard-body {
@@ -393,8 +393,9 @@
     gap: 18px;
   }
   .wcard-tags {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .wcard-shot {
     min-height: 80px;
@@ -404,6 +405,6 @@
     right: 33px;
     bottom: 33px;
     padding: 8px 12px;
-    font-size: 13px;
+    font-size: var(--fs-ctl);
   }
 }

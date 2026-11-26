@@ -72,7 +72,7 @@
   left: 50%;
   bottom: calc(28px + env(safe-area-inset-bottom));
   translate: -50% 0;
-  font: 500 14px/1 var(--font-ui);
+  font: 500 var(--fs-body-sm)/1 var(--font-ui);
   color: rgba(10, 32, 58, 0.45);
   opacity: 0;
   animation: ld-hint 400ms ease 1600ms forwards;

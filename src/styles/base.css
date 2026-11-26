@@ -87,6 +87,13 @@
   --font-busy-outline: 'Superbusy Outline', 'Superbusy', cursive;
   --font-copy: 'Manrope', 'Grift', system-ui, sans-serif;
 
+  /* Type scale (desktop): page title 35–50px, body 18–24px (text) / 14–20px (controls),
+     secondary text 2px under body. Tablet and phone overrides are at the end of this file. */
+  --fs-title: 50px;
+  --fs-body: 20px;
+  --fs-body-sm: 18px; /* secondary text: 2px under body */
+  --fs-ctl: 18px; /* buttons and other controls */
+
   /* Final Design palette */
   --ink-heading: #591f03;
   --ink-letter: #f56f3c;
@@ -166,4 +173,23 @@ figure {
    the filter definitions lives at the top of index.html. */
 .rough {
   filter: url(#rough);
+}
+
+/* Tablet: page title 44px, body 18px, secondary and controls 16px. */
+@media (max-width: 1279px) {
+  :root {
+    --fs-title: 44px;
+    --fs-body: 18px;
+    --fs-body-sm: 16px;
+    --fs-ctl: 16px;
+  }
+}
+/* Phone: page title 36px (range 28–40), body 18px (range 16–20), secondary and controls 16px. */
+@media (max-width: 760px) {
+  :root {
+    --fs-title: 36px;
+    --fs-body: 18px;
+    --fs-body-sm: 16px;
+    --fs-ctl: 16px;
+  }
 }

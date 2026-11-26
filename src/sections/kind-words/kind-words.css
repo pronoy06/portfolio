@@ -25,7 +25,7 @@
 .kw-kicker {
   padding: 12px 0 16px;
   font-family: var(--font-hand);
-  font-size: 72px;
+  font-size: var(--fs-title);
   line-height: 0.843;
   letter-spacing: -1.44px;
   color: #c78317;
@@ -34,7 +34,7 @@
 .kw-title {
   font-family: var(--font-ui);
   font-weight: 800;
-  font-size: 72px;
+  font-size: var(--fs-title);
   line-height: 0.843;
   letter-spacing: -1.44px;
   color: var(--ink-heading);
@@ -108,7 +108,7 @@
   -webkit-backface-visibility: hidden;
   font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 24px;
+  font-size: var(--fs-body);
   line-height: normal;
   letter-spacing: -0.24px;
 }
@@ -174,7 +174,7 @@
   padding: 8px 21px;
   border: 2px solid var(--cream-text);
   border-radius: 47px;
-  font: 400 24px/0.804 var(--font-ui);
+  font: 400 var(--fs-ctl)/0.804 var(--font-ui);
   letter-spacing: -0.48px;
   color: var(--cream-text);
   transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 300ms var(--spring-bouncy);
@@ -244,7 +244,7 @@
 
 .kw-hint {
   font-family: var(--font-hand);
-  font-size: 20px;
+  font-size: var(--fs-body-sm);
   color: var(--ink-muted);
 }
 
@@ -283,12 +283,12 @@
     --scrap-h: clamp(60px, 9svh, 90px);
   }
   .kw-kicker {
-    font-size: 40px;
+    font-size: var(--fs-title);
     letter-spacing: -0.8px;
     padding: 4px 0 8px;
   }
   .kw-title {
-    font-size: 36px;
+    font-size: var(--fs-title);
     letter-spacing: -0.72px;
     max-width: 320px;
   }
@@ -319,18 +319,18 @@
   }
   .kw-name {
     margin-bottom: 4px;
-    font-size: 16px;
+    font-size: var(--fs-body);
     line-height: 21px;
     letter-spacing: -0.16px;
   }
   .kw-role {
     white-space: normal;
-    font-size: 14px;
+    font-size: var(--fs-body-sm);
     line-height: 19px;
     letter-spacing: -0.14px;
   }
   .kw-quote {
-    font-size: 18px;
+    font-size: var(--fs-body);
     line-height: 25px;
     letter-spacing: -0.18px;
     -webkit-line-clamp: 11;
@@ -341,18 +341,18 @@
   .kw-more {
     height: 44px;
     padding: 0 18px;
-    font-size: 16px;
+    font-size: var(--fs-ctl);
     line-height: 22px;
     letter-spacing: -0.32px;
   }
   /* On the phone the back holds the whole note, from the start */
   .kw-back {
-    font-size: 14px;
+    font-size: var(--fs-body-sm);
     line-height: 1.32;
     letter-spacing: -0.14px;
   }
   .kw-back-name {
-    font-size: 14px;
+    font-size: var(--fs-body-sm);
     right: 24px;
     top: 26px;
   }
@@ -373,6 +373,6 @@
     height: 32px;
   }
   .kw-hint {
-    font-size: 17px;
+    font-size: var(--fs-body-sm);
   }
 }
