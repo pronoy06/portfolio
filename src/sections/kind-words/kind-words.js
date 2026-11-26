@@ -61,23 +61,38 @@ section.innerHTML = `
     <h2 class="kw-title" id="kwTitle">from people I've worked with</h2>
   </header>
   <div class="kw-stage">
+    <div class="kw-fit">
     <div class="kw-pile" role="group" aria-labelledby="kwTitle" tabindex="0">
       <img class="kw-burst" src="/assets/fd/doodle-burst.webp" alt="" aria-hidden="true" width="203" height="189" />
       ${KIND_WORDS.map(face).join('')}
     </div>
+    </div>
     <p class="kw-hint" aria-live="polite"><span class="kw-count">1 / ${KIND_WORDS.length}</span> · <span class="kw-how">throw the card to see the next one</span></p>
   </div>
   <div class="kw-scraps" aria-hidden="true">
-    <span style="--c:#ffffff;--x:-6%;--y:22px;--w:32%;--r:3deg"></span>
-    <span style="--c:#658e5f;--x:-2%;--y:8px;--w:42%;--r:-3deg"></span>
-    <span style="--c:#9d1821;--x:-4%;--y:58px;--w:25%;--r:7deg"></span>
-    <span style="--c:#ffffff;--x:40%;--y:70px;--w:26%;--r:3deg"></span>
-    <span style="--c:#7642df;--x:41%;--y:34px;--w:41%;--r:-4deg;--z:-1"></span>
-    <span style="--c:#085784;--x:85%;--y:-6px;--w:22%;--r:-9deg;--z:-2"></span>
-    <span style="--c:#eeae46;--x:81%;--y:40px;--w:22%;--r:-6deg"></span>
+    <span style="--c:#ffffff;--x:-4%;--y:30%;--w:24%;--r:4deg"></span>
+    <span style="--c:#658e5f;--x:2%;--y:6%;--w:40%;--r:-3deg"></span>
+    <span style="--c:#9d1821;--x:-3%;--y:40%;--w:23%;--r:7deg"></span>
+    <span style="--c:#7642df;--x:41%;--y:18%;--w:40%;--r:-4deg"></span>
+    <span style="--c:#ffffff;--x:40%;--y:46%;--w:25%;--r:3deg"></span>
+    <span style="--c:#085784;--x:84%;--y:0%;--w:24%;--r:-9deg;--z:-1"></span>
+    <span style="--c:#eeae46;--x:80%;--y:32%;--w:24%;--r:-6deg"></span>
   </div>`;
 
 const pile = section.querySelector('.kw-pile');
+const fitBox = section.querySelector('.kw-fit');
+
+/* The section is exactly one screen. The pile keeps its Figma size (850 × 480, or
+   358 × 545 on a phone) and is scaled down only when the screen is too short for it. */
+let k = 1;
+function fit() {
+  const w = pile.offsetWidth;
+  const h = pile.offsetHeight;
+  k = Math.min(1, (fitBox.clientHeight - 24) / (h + 24), (fitBox.clientWidth - 8) / (w + 30));
+  section.style.setProperty('--kw-k', Math.max(0.5, k).toFixed(4));
+  k = Math.max(0.5, k);
+}
+new ResizeObserver(fit).observe(fitBox);
 const count = section.querySelector('.kw-count');
 const cards = [...section.querySelectorAll('.kw-card')].map((el) => ({
   el,
@@ -160,8 +175,8 @@ pile.addEventListener('pointermove', (e) => {
   if (!drag.moved && Math.hypot(dx, dy) < 6) return;
   drag.moved = true;
   drag.c.el.classList.add('dragging');
-  drag.c.x.value = drag.c.x.target = drag.bx + dx;
-  drag.c.y.value = drag.c.y.target = drag.by + dy * 0.4;
+  drag.c.x.value = drag.c.x.target = drag.bx + dx / k;
+  drag.c.y.value = drag.c.y.target = drag.by + (dy * 0.4) / k;
   drag.c.r.value = drag.c.r.target = dx * 0.03;
   drag.hist.push({ x: e.clientX, t: e.timeStamp });
   if (drag.hist.length > 5) drag.hist.shift();

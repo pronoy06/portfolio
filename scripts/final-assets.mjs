@@ -130,6 +130,12 @@ const svgs = {
   'doodle-curl': 'doodle-curl',
   'logo-brandcontext': 'logo-brandcontext',
   'loader/l1': 'loader-namaste',
+  // "worked with" logos, in the strip's grey (Figma 245:18121)
+  'logos/bc-mark': 'logo-bc-mark',
+  'logos/divider': 'logo-divider',
+  'logos/vive': 'logo-vive',
+  'logos/google': 'logo-google',
+  'logos/sony': 'logo-sony',
   'loader/l2': 'loader-swoosh',
 };
 for (const [src, name] of Object.entries(svgs)) {

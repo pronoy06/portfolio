@@ -195,6 +195,18 @@
   from { opacity: 0; transform: scale(0.85) rotate(2deg); }
 }
 
+/* Over the footer street (where everything is touchable) the navigation steps aside. */
+.nav-away .rail,
+.nav-away .topbar,
+.nav-away .menu-sheet {
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-away .rail .tile,
+.nav-away .topbar > * {
+  pointer-events: none;
+}
+
 @media (max-width: 1279px) {
   .rail { display: none; }
   .topbar { display: flex; }

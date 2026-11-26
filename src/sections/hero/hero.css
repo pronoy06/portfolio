@@ -64,7 +64,8 @@
 #flags .rot { --r: -19.64deg; }
 #arrow { --cx: 1061.15; --cy: 235; }
 #arrow .rot { --r: 4.63deg; }
-#postbox { --cx: 1308.5; --cy: 696.27; }
+/* Figma draws the post box at 195 × 217 (the artwork here is 266 × 296). */
+#postbox { --cx: 1332.4; --cy: 721.5; --s: 0.733; }
 #resume { --cx: 1293.4; --cy: 488.6; }
 
 /* z-order follows the Figma layer order */
@@ -439,7 +440,7 @@ span.pattern svg {
   border: 8px solid var(--ink-letter);
   border-radius: 22px;
   background: var(--letter-bg);
-  filter: url(#rough) drop-shadow(-4px 10px 4.65px rgba(0, 0, 0, 0.25));
+  filter: url(#paper) drop-shadow(-4px 10px 4.65px rgba(0, 0, 0, 0.25));
 }
 .letter-hi {
   position: absolute;
@@ -1188,7 +1189,7 @@ span.pattern svg {
   #chai { --cx: 944.5; --cy: 588; --s: 0.883; }
   #flags { --cx: 263.4; --cy: 300.3; }
   #arrow { --cx: 940.2; --cy: 239; }
-  #postbox { --cx: 1070.6; --cy: 710.2; }
+  #postbox { --cx: 1094.5; --cy: 735.4; }
   #resume { --cx: 1096.4; --cy: 528.6; }
 }
 
@@ -1206,7 +1207,7 @@ span.pattern svg {
   #arrow .rot { --r: 62deg; }
   #resume { --cx: 179.9; --cy: 535.1; --s: 0.741; }
   #chai { --cx: 346.5; --cy: 636.5; --s: 0.488; }
-  #postbox { --cx: 53.2; --cy: 624.4; --s: 0.615; }
+  #postbox { --cx: 67.9; --cy: 639.9; --s: 0.451; }
   #strip { --cx: 195.5; --cy: 744.3; }
   /* Not part of the phone composition */
   #folder,

@@ -1,11 +1,23 @@
 /* ---------- Work: a stack of case-study cards (Figma 279:14662) ---------- */
 
 .work {
-  --dock-room: 40px;
   --card-w: min(1072px, calc(100vw - 64px));
-  --card-h: 536px;
+  --card-max: 536px;
+  --card-top: 36px; /* gap between the heading and the top card */
+  --peek-room: 72px; /* room under the stack for the cards peeking out */
+  --nav-room: 0px; /* the tablet/phone top bar sits over the top of the screen */
   position: relative;
   color: var(--ink-dark);
+}
+/* One screen: heading and stack together. It stays pinned while the cards flip. */
+.work-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-top: calc(var(--nav-room) + clamp(16px, 4.5svh, 50px));
 }
 
 /* Heading: "selected work" handwritten over "things I have shipped" */
@@ -14,7 +26,6 @@
   width: max-content;
   max-width: calc(100vw - 32px);
   margin: 0 auto;
-  padding: 50px 0 24px;
   display: grid;
   justify-items: center;
   gap: 3px;
@@ -38,47 +49,56 @@
   color: var(--ink-heading);
 }
 /* The curly arrow that loops down from the end of the heading toward the cards */
+.work-head {
+  z-index: 2;
+}
 .work-curl {
   position: absolute;
   right: -96px;
-  top: 172px;
+  top: 96px;
   width: 85px;
   height: 127px;
 }
 
-/* The deck: a tall track with a sticky stage the cards stack inside. */
+/* The deck fills the rest of the screen. Leaving cards are clipped at its top edge,
+   so they slip away under the heading instead of flying over it. */
 .deck {
   position: relative;
+  min-height: 0;
 }
 .deck-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  position: relative;
+  height: 100%;
   perspective: 1600px;
   perspective-origin: 50% 0%;
   overflow: clip;
+  /* a soft edge where the leaving card slips out of sight */
+  -webkit-mask-image: linear-gradient(transparent 0, #000 calc(var(--card-top) + 4px));
+  mask-image: linear-gradient(transparent 0, #000 calc(var(--card-top) + 4px));
 }
 /* Little burst of lines at the stack's top-left corner */
 .work-lines {
   position: absolute;
   left: calc(50% - var(--card-w) / 2 - 122px);
   top: calc(var(--card-top) - 75px);
+  z-index: 0;
   width: 197px;
   height: 175px;
   pointer-events: none;
 }
+.deck-stage {
+  z-index: 1;
+}
 
 /* ---------- A card ---------- */
-.deck-stage {
-  --card-top: max(70px, calc((100svh - var(--card-h)) / 2));
-}
 .wcard {
+  --card-h: min(var(--card-max), calc(100% - var(--card-top) - var(--peek-room)));
   position: absolute;
   left: 50%;
   top: var(--card-top);
   width: var(--card-w);
   height: var(--card-h);
+  max-height: var(--card-max);
   margin-left: calc(var(--card-w) / -2);
   padding: 28.5px;
   display: grid;
@@ -100,7 +120,7 @@
   inset: 0;
   border-radius: 16px;
   background: var(--c);
-  filter: url(#rough) drop-shadow(0 22px 30px rgba(52, 28, 12, 0.22));
+  filter: url(#paper) drop-shadow(0 22px 30px rgba(52, 28, 12, 0.22));
 }
 .wcard-shade {
   position: absolute;
@@ -285,6 +305,11 @@
 }
 
 /* Reduced motion: a plain list, no deck. */
+.work.is-static .work-pin {
+  position: static;
+  height: auto;
+  display: block;
+}
 .deck.is-static .deck-stage {
   position: static;
   height: auto;
@@ -292,7 +317,7 @@
   perspective: none;
   display: grid;
   gap: 32px;
-  padding: 40px 0 var(--dock-room);
+  padding: 40px 0;
 }
 .deck.is-static .wcard {
   position: relative;
@@ -306,6 +331,9 @@
 
 /* Tablet */
 @media (max-width: 1279px) {
+  .work {
+    --nav-room: 70px;
+  }
   .work-curl {
     right: -70px;
   }
@@ -313,15 +341,13 @@
 
 /* Phones (Figma 245:20010): one column, screenshot at the bottom */
 @media (max-width: 760px) {
+  /* Figma phone frame (266:14040): kicker 40px, title 36px, card 358 × 613 */
   .work {
     --card-w: calc(100vw - 32px);
-    --card-h: min(613px, calc(100svh - 110px));
-  }
-  .deck-stage {
-    --card-top: max(84px, calc((100svh - var(--card-h)) / 2 + 20px));
-  }
-  .work-head {
-    padding-top: 64px;
+    --card-max: 613px;
+    --card-top: 20px;
+    --peek-room: 46px;
+    --nav-room: 64px;
   }
   .work-kicker {
     font-size: 40px;
@@ -329,9 +355,9 @@
     padding: 4px 0 8px;
   }
   .work-title {
-    font-size: 40px;
-    letter-spacing: -0.8px;
-    max-width: 320px;
+    font-size: 36px;
+    letter-spacing: -0.72px;
+    max-width: 300px;
   }
   .work-curl {
     right: -18px;
@@ -371,7 +397,7 @@
     grid-template-columns: repeat(2, max-content);
   }
   .wcard-shot {
-    min-height: 120px;
+    min-height: 80px;
   }
   .wcard-pill {
     top: auto;

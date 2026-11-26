@@ -44,6 +44,11 @@ new IntersectionObserver(([en]) => bar.classList.toggle('scrolled', !en.isInters
   $('#top')
 );
 
+/* The navigation hides while the footer fills most of the screen. */
+new IntersectionObserver(([en]) => document.documentElement.classList.toggle('nav-away', en.intersectionRatio > 0.45), {
+  threshold: [0, 0.45, 0.5, 1],
+}).observe($('#footer'));
+
 /* Entrance: the tiles drop in one after another as the postcard arrives. */
 loaderDone.then(() => {
   const tiles = [...$$('.rail .tile'), ...$$('.topbar > *')];

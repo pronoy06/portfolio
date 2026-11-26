@@ -48,17 +48,20 @@ function card(p, i) {
     </article>`;
 }
 
+// The whole section (heading + stack) is pinned as one screen while the cards flip.
 section.innerHTML = `
+  <div class="work-pin">
   <header class="work-head">
     <p class="work-kicker">selected work</p>
     <h2 class="work-title" id="workTitle">things I have shipped</h2>
     <img class="work-curl" src="/assets/fd/doodle-curl.svg" alt="" aria-hidden="true" width="85" height="127" />
   </header>
   <div class="deck">
+    <img class="work-lines" src="/assets/fd/doodle-lines.webp" alt="" aria-hidden="true" width="197" height="175" />
     <div class="deck-stage">
-      <img class="work-lines" src="/assets/fd/doodle-lines.webp" alt="" aria-hidden="true" width="197" height="175" />
       ${WORK.map(card).join('')}
     </div>
+  </div>
   </div>`;
 
 const deck = section.querySelector('.deck');
@@ -80,14 +83,15 @@ let userScrolled = false;
 function layout() {
   vh = innerHeight;
   cardH = cards[0]?.el.offsetHeight || 600;
-  deck.style.height = reduceMotion.matches ? '' : `${vh + (n - 1) * vh * STEP + vh * 0.2}px`;
+  // The track: one screen to arrive, then one step of scroll per card, plus a short rest at the end.
+  section.style.height = reduceMotion.matches ? '' : `${vh + (n - 1) * vh * STEP + vh * 0.25}px`;
   update();
 }
 
 function update() {
   frame = 0;
   if (reduceMotion.matches) return;
-  const p = Math.min(n - 1, Math.max(0, -deck.getBoundingClientRect().top / (vh * STEP)));
+  const p = Math.min(n - 1, Math.max(0, -section.getBoundingClientRect().top / (vh * STEP)));
   const lift = (cardH * SHRINK) / 2 + PEEK; // the drop that leaves PEEK px showing after shrinking
 
   cards.forEach(({ el, shade }, i) => {
@@ -105,11 +109,11 @@ function update() {
       opacity = d > DEPTH ? 0 : 1;
     } else {
       const t = Math.min(-d, 1);
-      // Stays solid while it clears the top edge; only fades once it's nearly gone.
-      y = -t * (cardH + 80);
+      // Tips back and slides up under the heading (the stage clips it there), fading as it goes.
+      y = -t * (cardH * 0.9);
       tilt = t * 32;
       scale = 1 - t * 0.06;
-      opacity = t < 0.85 ? 1 : 1 - (t - 0.85) / 0.15;
+      opacity = t < 0.55 ? 1 : 1 - (t - 0.55) / 0.45;
     }
     el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotateX(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
     el.style.opacity = opacity.toFixed(3);
@@ -141,6 +145,7 @@ addEventListener('resize', () => requestAnimationFrame(layout));
 
 function setMode() {
   deck.classList.toggle('is-static', reduceMotion.matches);
+  section.classList.toggle('is-static', reduceMotion.matches);
   if (reduceMotion.matches) {
     cards.forEach(({ el, shade }) => {
       el.style.transform = el.style.opacity = el.style.visibility = shade.style.opacity = '';

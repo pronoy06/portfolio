@@ -3,8 +3,16 @@
 .kind-words {
   --kw-w: 850px;
   --kw-h: 480px;
+  --nav-room: 0px;
+  --scrap-h: clamp(80px, 12svh, 140px);
   position: relative;
-  padding: 50px 16px 0;
+  /* One screen: heading, the pile, and the paper scraps along the bottom edge. */
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) var(--scrap-h);
+  padding: calc(var(--nav-room) + clamp(16px, 4.5svh, 50px)) 16px 0;
   overflow: hidden;
 }
 
@@ -34,15 +42,25 @@
 }
 
 .kw-stage {
+  min-height: 0;
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   justify-items: center;
-  gap: 26px;
-  padding: 110px 0 0;
+  gap: 6px;
+  padding: clamp(16px, 3.5svh, 48px) 0 8px;
+}
+.kw-fit {
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
 }
 .kw-pile {
   position: relative;
   width: min(var(--kw-w), calc(100vw - 64px));
   height: var(--kw-h);
+  flex: none;
+  scale: var(--kw-k, 1);
   outline: none;
   touch-action: pan-y;
 }
@@ -103,7 +121,8 @@
   inset: 0;
   z-index: -1;
   background: var(--c);
-  filter: url(#rough) drop-shadow(-6px 12px 10px rgba(52, 28, 12, 0.22));
+  /* Figma card effects: torn edge, cream speckle, shadow 13.6 / 14.7 / 14 at 25% */
+  filter: url(#paper) drop-shadow(13.6px 14.7px 14px rgba(0, 0, 0, 0.25));
 }
 .kw-face {
   isolation: isolate;
@@ -232,8 +251,7 @@
 /* Torn paper scraps along the bottom of the section, cut off by its edge */
 .kw-scraps {
   position: relative;
-  height: 230px;
-  margin: 90px -16px 0;
+  margin: 0 -16px;
 }
 .kw-scraps span {
   position: absolute;
@@ -241,38 +259,41 @@
   top: var(--y);
   z-index: var(--z, 0);
   width: var(--w);
-  height: 320px;
+  height: calc(var(--scrap-h) * 2);
   background: var(--c);
   rotate: var(--r);
-  filter: url(#rough-lg) drop-shadow(0 -8px 14px rgba(52, 28, 12, 0.16));
+  filter: url(#paper) drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.14));
 }
 
 /* ---------- Tablet ---------- */
+/* Tablet keeps the 72px heading (Figma 279:14578); only the top bar needs room. */
 @media (max-width: 1279px) {
-  .kw-kicker,
-  .kw-title {
-    font-size: 64px;
+  .kind-words {
+    --nav-room: 70px;
   }
 }
 
 /* ---------- Phones (Figma 278:2 and friends, 358 × 545) ---------- */
 @media (max-width: 760px) {
+  /* Phone headings follow the other phone sections: kicker 40px, title 36px */
   .kind-words {
     --kw-w: 358px;
     --kw-h: 545px;
-    padding-top: 40px;
+    --nav-room: 64px;
+    --scrap-h: clamp(60px, 9svh, 90px);
   }
   .kw-kicker {
-    font-size: 44px;
-    letter-spacing: -0.88px;
-  }
-  .kw-title {
     font-size: 40px;
     letter-spacing: -0.8px;
-    max-width: 340px;
+    padding: 4px 0 8px;
+  }
+  .kw-title {
+    font-size: 36px;
+    letter-spacing: -0.72px;
+    max-width: 320px;
   }
   .kw-stage {
-    padding-top: 70px;
+    padding-top: 30px;
   }
   .kw-pile {
     width: min(var(--kw-w), calc(100vw - 32px));
@@ -350,13 +371,6 @@
     top: 16px;
     width: 32px;
     height: 32px;
-  }
-  .kw-scraps {
-    height: 150px;
-    margin-top: 60px;
-  }
-  .kw-scraps span {
-    height: 220px;
   }
   .kw-hint {
     font-size: 17px;

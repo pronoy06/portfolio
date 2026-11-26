@@ -40,6 +40,18 @@
         <feTurbulence type="fractalNoise" baseFrequency="0.24" numOctaves="3" seed="8718" result="n" />
         <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
       </filter>
+      <!-- "paper": the torn edge plus Figma's fine cream speckle (card texture, 246:23946). -->
+      <filter id="paper" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.24" numOctaves="3" seed="8718" result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.4167" numOctaves="3" seed="5238" stitchTiles="stitch" result="noise" />
+        <feColorMatrix in="noise" type="luminanceToAlpha" result="lum" />
+        <feComponentTransfer in="lum" result="speck"><feFuncA type="discrete" tableValues="1 0" /></feComponentTransfer>
+        <feComposite operator="in" in="speck" in2="shape" result="specks" />
+        <feFlood flood-color="#fffde7" flood-opacity="0.1" />
+        <feComposite operator="in" in2="specks" result="tint" />
+        <feMerge><feMergeNode in="shape" /><feMergeNode in="tint" /></feMerge>
+      </filter>
       <filter id="rough-lg" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="3274" result="n" />
         <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
@@ -178,13 +190,13 @@
               <p class="strip-title">worked with:</p>
               <ul class="logos" aria-label="Companies">
                 <li class="logo brandcontext">
-                  <span class="bc-mark"><img src="/assets/logo-brandcontext.svg" alt="" width="14.4" height="14.459" /></span>
+                  <span class="bc-mark"><img src="/assets/fd/logo-bc-mark.svg" alt="" width="14.4" height="14.459" /></span>
                   <span class="bc-text">BrandContext</span>
                 </li>
-                <li class="divider" aria-hidden="true"><img src="/assets/divider.svg" alt="" width="1" height="18" /></li>
-                <li class="logo"><img src="/assets/logo-vive.svg" alt="HTC VIVE" width="64" height="16" /></li>
-                <li class="logo"><img src="/assets/logo-google.svg" alt="Google" width="49" height="16" /></li>
-                <li class="logo"><img src="/assets/logo-sony.svg" alt="Sony" width="54" height="10" /></li>
+                <li class="divider" aria-hidden="true"><img src="/assets/fd/logo-divider.svg" alt="" width="1" height="18" /></li>
+                <li class="logo"><img src="/assets/fd/logo-vive.svg" alt="HTC VIVE" width="64" height="16" /></li>
+                <li class="logo"><img src="/assets/fd/logo-google.svg" alt="Google" width="49" height="16" /></li>
+                <li class="logo"><img src="/assets/fd/logo-sony.svg" alt="Sony" width="54" height="10" /></li>
               </ul>
             </div>
           </div>
