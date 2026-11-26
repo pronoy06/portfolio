@@ -569,8 +569,9 @@ span.pattern svg {
   display: inline-flex;
   align-items: center;
   gap: 4.5px;
+  position: relative;
+  isolation: isolate;
   padding: 4.5px 10.9px;
-  border: 0.45px solid var(--ink-red);
   font-family: var(--font-ui);
   font-weight: 500;
   font-size: 14.5px;
@@ -584,8 +585,18 @@ span.pattern svg {
   width: 10px;
   height: 10px;
 }
+/* Fill and stroke on their own layer with the grain filter (as in Figma), so the label stays sharp. */
+.letter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-bg, transparent);
+  border: 0.8px solid var(--ink-red);
+  filter: url(#grain);
+}
 .btn-work {
-  background: var(--ink-red);
+  --btn-bg: var(--ink-red);
   color: #fff;
 }
 .btn-hello {
@@ -600,10 +611,10 @@ span.pattern svg {
   box-shadow: 0 4px 10px rgba(120, 13, 25, 0.22);
 }
 .btn-work:hover {
-  background: #ad1420;
+  --btn-bg: #ad1420;
 }
 .btn-hello:hover {
-  background: rgba(152, 13, 25, 0.06);
+  --btn-bg: rgba(152, 13, 25, 0.06);
 }
 .letter-btn:active {
   translate: 0 0;

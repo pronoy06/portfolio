@@ -162,16 +162,28 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  position: relative;
+  isolation: isolate;
   padding: 10px 24px;
-  border: 1px solid var(--ink-red);
   font: 500 var(--fs-ctl)/1.18 var(--font-ui);
   letter-spacing: -0.64px;
   text-decoration: none;
   white-space: nowrap;
   transition: background-color 200ms var(--ease-out), translate 300ms var(--spring), box-shadow 300ms var(--ease-out);
 }
+/* Fill and stroke sit on their own layer with the grain filter, so the label stays sharp. */
+.ft-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-bg);
+  border: 1.4px solid var(--ink-red);
+  filter: url(#grain);
+  transition: background-color 200ms var(--ease-out);
+}
 .ft-write {
-  background: var(--ink-red);
+  --btn-bg: var(--ink-red);
   color: #fff;
 }
 .ft-write img {
@@ -180,7 +192,7 @@
   transition: transform 300ms var(--spring-bouncy);
 }
 .ft-resume {
-  background: #f9ebdd;
+  --btn-bg: #f9ebdd;
   color: var(--ink-red);
 }
 .ft-resume svg {
@@ -198,7 +210,7 @@
     translate: 0 -2px;
     box-shadow: 0 6px 14px rgba(120, 13, 25, 0.2);
   }
-  .ft-write:hover { background: #ad1420; }
+  .ft-write:hover { --btn-bg: #ad1420; }
   .ft-write:hover img { transform: translate(2px, -2px); }
   .ft-resume:hover svg { transform: translateY(2px); }
 }

@@ -52,6 +52,23 @@
         <feComposite operator="in" in2="specks" result="tint" />
         <feMerge><feMergeNode in="shape" /><feMergeNode in="tint" /></feMerge>
       </filter>
+      <!-- "grain": the buttons' texture (Figma CTA 283:15061): a fine rough edge on the stroke plus speckle in the fill. -->
+      <filter id="grain" x="-4%" y="-14%" width="108%" height="128%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="21" result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="shape" />
+        <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="1" seed="7" result="noise" />
+        <feColorMatrix in="noise" type="saturate" values="0" result="mono" />
+        <feComponentTransfer in="mono" result="speck">
+          <feFuncR type="linear" slope="3" intercept="-1" />
+          <feFuncG type="linear" slope="3" intercept="-1" />
+          <feFuncB type="linear" slope="3" intercept="-1" />
+          <feFuncA type="linear" slope="0" intercept="1" />
+        </feComponentTransfer>
+        <feComposite operator="in" in="speck" in2="shape" result="specks" />
+        <!-- shape + small zero-centred noise: grain without darkening the colour -->
+        <feComposite operator="arithmetic" in="shape" in2="specks" k1="0" k2="1" k3="0.11" k4="-0.055" result="grained" />
+        <feComposite operator="in" in="grained" in2="shape" />
+      </filter>
       <filter id="rough-lg" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="3274" result="n" />
         <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />

@@ -261,6 +261,7 @@ function computeFocus() {
 }
 
 function renderCard() {
+  unsettleSharp();
   const f = flip.value;
   const arc = Math.sin((Math.min(Math.max(f, 0), 180) / 180) * Math.PI);
   const s = lift.value + arc * 0.05;
@@ -293,7 +294,33 @@ function renderCard() {
 function cardLoop(dt) {
   const moving = [rx, ry, lift, flip, focus, flap, letterY].map((s) => s.step(dt)).some(Boolean);
   renderCard();
+  if (!moving) settleSharp();
   return moving;
+}
+
+/* While the card moves it lives on GPU layers, which Chrome paints once and then stretches.
+   The open letter is zoomed up ~1.4×, so a stretched picture reads blurry. Once everything has
+   come to rest, drop the 3D flip, the layer hints and the wipe mask, so the text is redrawn
+   sharp at its real size. renderCard() puts it all back as soon as anything moves again. */
+let sharp = false;
+function settleSharp() {
+  if (!opened || Math.abs(flip.value - 180) > 0.5 || Math.abs(rx.value) > 0.05 || Math.abs(ry.value) > 0.05) return;
+  sharp = true;
+  card3d.style.transform = `scale(${lift.value.toFixed(4)})`;
+  card3d.style.transformStyle = 'flat';
+  card3d.style.willChange = 'auto';
+  back.style.transform = 'none';
+  letter.style.willChange = 'auto';
+  letter.style.transform = `translate(0, ${Math.round(letterY.value)}px)`;
+  letter.style.maskImage = letter.style.webkitMaskImage = 'none';
+}
+function unsettleSharp() {
+  if (!sharp) return;
+  sharp = false;
+  card3d.style.transformStyle = card3d.style.willChange = '';
+  back.style.transform = '';
+  letter.style.willChange = '';
+  letter.style.maskImage = letter.style.webkitMaskImage = '';
 }
 
 /** Resolve once `cond()` is true (checked every frame), or false if the sequence was superseded. */
@@ -460,6 +487,7 @@ function snapTo(open) {
       document.body.classList.remove('flipped');
     }
     renderCard();
+    settleSharp();
   }, 160);
 }
 
