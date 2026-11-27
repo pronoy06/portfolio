@@ -402,6 +402,10 @@
     justify-content: flex-start;
     gap: 20px;
   }
+  .wcard-title {
+    font-size: 30px; /* Figma mobile card */
+    line-height: 33px;
+  }
   .wcard-sum {
     font-size: 15px;
     line-height: 22px;
