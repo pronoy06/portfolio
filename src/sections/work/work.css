@@ -76,11 +76,13 @@
   perspective: 1600px;
   perspective-origin: 50% 30%;
 }
-/* Little burst of lines at the stack's top-left corner */
+/* Little burst of lines just above the stack's top-left corner (Figma 295:15508: the drawn lines
+   span 80px left of the card to 50px into it, and 114px above it to 28px below its top edge;
+   the image has about 30px / 20px of empty margin before the lines start). */
 .work-lines {
   position: absolute;
-  left: calc(50% - var(--card-w) / 2 - 113px);
-  top: -71px;
+  left: calc(50% - var(--card-w) / 2 - 110px);
+  top: -134px;
   z-index: 0;
   width: 197px;
   height: 175px;
