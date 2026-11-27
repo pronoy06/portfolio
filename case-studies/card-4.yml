@@ -1,0 +1,17 @@
+# Work card 4. Edit in Pages CMS, or here by hand.
+title: 'Tapped "Unlock", nothing happened: fixing Lenskart''s silent cashback wallet'
+client:
+client_logo:
+partner_logo:
+summary: "Lenskart users had money waiting in their wallet but couldn't tell if claiming it worked. I traced the silent button to a backend that can't credit instantly, and redesigned the flow so every tap gets a clear answer."
+tags:
+  - Product Design
+  - Interaction Design
+  - Fintech / Wallet
+  - UX Research
+colour: indigo
+media: /uploads/work/lenskart-wallet.png
+media_alt: "Lenskart home screen with a cashback reminder and a wallet balance of ₹0 with ₹483 pending"
+link:
+order: 4
+draft: false

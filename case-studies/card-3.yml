@@ -10,8 +10,8 @@ tags:
   - Enterprise
   - Retail Compliance
 colour: teal
-media:
-media_alt:
+media: /uploads/work/fixture-compliance.webp
+media_alt: "Fixture report screen showing a compliance score of 82, devices on display or missing, and AI notes"
 link:
 order: 3
 draft: false

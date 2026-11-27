@@ -151,20 +151,23 @@
   text-wrap: balance;
 }
 .ft-actions {
-  display: flex;
-  flex-wrap: wrap;
+  /* Equal columns, so every button is as wide as the widest one */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   justify-content: center;
-  align-items: flex-end;
-  gap: 21px;
+  gap: 16px;
   margin-top: clamp(20px, 4svh, 47px);
 }
 .ft-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   position: relative;
   isolation: isolate;
-  padding: 10px 24px;
+  height: 50px; /* the same for every button, whatever its icon */
+  padding: 0 24px;
   font: 500 var(--fs-ctl)/1.18 var(--font-ui);
   letter-spacing: -0.64px;
   text-decoration: none;
@@ -186,18 +189,20 @@
   --btn-bg: var(--ink-red);
   color: #fff;
 }
-.ft-write img {
+/* One icon size for all three buttons */
+.ft-write img,
+.ft-btn svg {
+  flex: none;
   width: 20px;
-  height: 19px;
+  height: 20px;
   transition: transform 300ms var(--spring-bouncy);
 }
-.ft-resume {
+.ft-resume,
+.ft-linkedin {
   --btn-bg: #f9ebdd;
   color: var(--ink-red);
 }
-.ft-resume svg {
-  width: 26px;
-  height: 25px;
+.ft-btn svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -213,6 +218,7 @@
   .ft-write:hover { --btn-bg: #ad1420; }
   .ft-write:hover img { transform: translate(2px, -2px); }
   .ft-resume:hover svg { transform: translateY(2px); }
+  .ft-linkedin:hover svg { transform: rotate(-8deg) scale(1.08); }
 }
 .ft-btn:active {
   translate: 0 0;
@@ -324,15 +330,20 @@
     letter-spacing: -0.24px;
   }
   .ft-actions {
-    flex-direction: column;
-    align-items: center;
-    gap: 21px;
+    /* Stacked, all the same width */
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    justify-content: stretch;
+    width: min(100%, 300px);
+    margin-inline: auto;
+    gap: 14px;
     margin-top: clamp(16px, 3.5svh, 47px);
   }
   .ft-btn {
     font-size: var(--fs-body);
     letter-spacing: -0.48px;
-    padding: 10px 24px;
+    height: 50px;
+    padding: 0 24px;
   }
   .ft-scroll {
     margin-top: 0;

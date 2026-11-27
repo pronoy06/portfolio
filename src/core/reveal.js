@@ -66,9 +66,27 @@ export function hideLines(els) {
   for (const el of els) if (el) el.classList.add('lines-wait');
 }
 
+// Text cut to a few lines (-webkit-line-clamp) can't have its words wrapped in boxes:
+// Safari then collapses it to one line. Such text rises as one block instead.
+const clamped = (el) => {
+  const cs = getComputedStyle(el);
+  const v = cs.webkitLineClamp ?? cs.getPropertyValue('-webkit-line-clamp');
+  return !!v && v !== 'none';
+};
+
 export function revealLines(els, { delay = 0, step = 90, whole = [] } = {}) {
   els = els.filter(Boolean);
   whole = whole.filter(Boolean);
+  const blocks = els.filter(clamped);
+  // If its words were wrapped earlier (at another screen size), unwrap them again.
+  for (const el of blocks)
+    if (el.dataset.split) {
+      el.querySelectorAll('.rw').forEach((w) => w.replaceWith(w.textContent));
+      el.normalize();
+      delete el.dataset.split;
+    }
+  els = els.filter((el) => !blocks.includes(el));
+  whole = [...blocks, ...whole];
   const all = [...els, ...whole];
   const show = () => all.forEach((el) => el.classList.remove('lines-wait'));
   if (reduce.matches) return show();

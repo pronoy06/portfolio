@@ -93,7 +93,9 @@ async function cutOut(img, tol = 46) {
   return sharp(data, { raw: { width: W, height: H, channels: 4 } });
 }
 {
-  const out = await (await cutOut(sharp(await readFile(new URL('resume@2x.png', SRC))), 18))
+  // The document icon already has a transparent background; just trim it.
+  const out = await sharp(await readFile(new URL('resume-doc.png', SRC)))
+    .trim({ threshold: 1 })
     .webp({ quality: 86, alphaQuality: 90, effort: 6 })
     .toFile(p(new URL('resume.webp', OUT)));
   console.log(`fd/resume: ${out.width}x${out.height}`);
@@ -104,7 +106,6 @@ const pieces = {
   'head-blink': [640, 350, 270, 305],
   'head-laugh': [200, 350, 270, 305],
   'head-wink': [1085, 15, 270, 305],
-  'hand-wave': [225, 690, 200, 300],
   hi: [655, 735, 245, 195],
 };
 for (const [name, [left, top, width, height]] of Object.entries(pieces)) {

@@ -219,6 +219,11 @@ const innerLayers = [$('.env-base'), $('.env-pocket'), flapBack, letterClip];
 const LETTER_IN = 30; // letter top (card px) while tucked inside the envelope
 const LETTER_OUT = -244; // final resting top, from the Figma "back with letter" frame (237:10662)
 const LETTER_PEAK = -268; // pulled slightly higher before it's laid in front
+// On a phone the letter is laid out for reading and grows taller, so where it rests is worked
+// out from its height (see computeFocus). Its foot stays over the envelope, above the clip line.
+const PHONE_FOOT = 330;
+let letterOut = LETTER_OUT;
+let letterPeak = LETTER_PEAK;
 
 const rx = new Spring(0, { damping: 1, response: 0.45 });
 const ry = new Spring(0, { damping: 1, response: 0.45 });
@@ -251,14 +256,51 @@ function computeFocus() {
   const baseRot = parseFloat(getComputedStyle(card).getPropertyValue('--r')) || 0;
   const W = cssNum('--stage-w');
   const H = cssNum('--stage-h');
-  // Letter + open envelope span from y = -244 to 346 (590px tall), centred 122px above the card centre.
-  const visual = Math.min(1, (W - 32) / 615, (H - 70) / 590);
+  let visual;
+  let top = LETTER_OUT;
+  // The stage is scaled to fit the screen, and on screens with a different shape it doesn't
+  // fill it (a short phone, a 4:3 tablet). The open letter is sized against the real screen,
+  // in stage px, so it can use all of it.
+  const SW = root.clientWidth / stageScale;
+  const SH = root.clientHeight / stageScale;
+  if (W < 600) {
+    // Phone: the envelope fills the width, and the letter's text is sized up by exactly what
+    // that shrinks it by, so it reads at the site's phone sizes (--lk in hero.css).
+    visual = Math.min(1 / stageScale, (SW - 24) / 615);
+    root.classList.add('letter-phone');
+    // Text at the site's phone size (16px) if the letter then fits the screen's height;
+    // on short phones step the text down a little rather than shrinking the whole letter.
+    let h = 0;
+    for (let px = 16; px >= 13; px -= 0.5) {
+      letter.style.setProperty('--lk', ((px / 16) / (visual * stageScale)).toFixed(4));
+      h = letter.offsetHeight;
+      if ((346 - (PHONE_FOOT - h)) * visual <= SH - 40) break;
+    }
+    top = PHONE_FOOT - h;
+    // Still too tall at 13px (a tiny screen): shrink the whole letter to fit.
+    visual = Math.min(visual, (SH - 40) / (346 - top));
+    letterOut = top;
+    letterPeak = top - 24;
+  } else {
+    root.classList.remove('letter-phone');
+    letter.style.removeProperty('--lk');
+    // Letter + open envelope span from y = -244 to 346 (590px tall). At full size the text is
+    // 14px; where the stage is scaled down (tablets, small laptops) zoom the letter back up to
+    // that, as far as the screen allows.
+    const fit = Math.min((SW - 32) / 615, (SH - 70) / 590);
+    visual = Math.min(fit, Math.max(1, 1 / stageScale));
+    letterOut = LETTER_OUT;
+    letterPeak = LETTER_PEAK;
+  }
+  // Centre the letter + envelope (top .. 346) on screen; the card's own centre is at y = 173.
+  const shift = 173 - (top + 346) / 2;
   focusTarget = {
     s: visual / objScale,
     dx: (W / 2 - cx) / objScale,
-    dy: (H / 2 + 122 * visual - cy) / objScale,
+    dy: (H / 2 + shift * visual - cy) / objScale,
     r: -baseRot,
   };
+  if (opened && letterY.target < 0) letterY.target = letterOut;
 }
 
 function renderCard() {
@@ -397,16 +439,16 @@ async function openEnvelope() {
   sfx('flapOpen');
   if (!(await until(token, () => flap.value > 0.92))) return;
   letterY.configure({ damping: 0.92, response: 0.9 });
-  letterY.target = LETTER_PEAK;
+  letterY.target = letterPeak;
   sfx('slide');
   // The letter's words settle in as it slides out of the envelope.
   revealWords($('.letter-hi'), { delay: 260 });
   $$('.letter-body p').forEach((p, i) => revealWords(p, { delay: 420 + i * 500, stagger: 18, spread: 900 }));
-  if (!(await until(token, () => letterY.value < LETTER_PEAK + 26))) return;
+  if (!(await until(token, () => letterY.value < letterPeak + 26))) return;
   await placeLetter(true);
   if (token !== run) return;
   letterY.configure({ damping: 0.78, response: 0.5 });
-  letterY.target = LETTER_OUT;
+  letterY.target = letterOut;
   tick(cardLoop);
   wakeMe(true);
   $('.btn-work', back).focus({ preventScroll: true });
@@ -422,7 +464,7 @@ async function closeEnvelope() {
 
   if (letterClip.classList.contains('in-front')) {
     letterY.configure({ damping: 0.9, response: 0.45 });
-    letterY.target = LETTER_PEAK;
+    letterY.target = letterPeak;
     tick(cardLoop);
     await placeLetter(false);
     if (token !== run) return;
@@ -444,7 +486,7 @@ async function closeEnvelope() {
   front.focus({ preventScroll: true });
 }
 
-/* The drawing of Pronoy on the letter waves hello, blinks now and then, and laughs on hover. */
+/* The drawing of Pronoy on the letter says hi, blinks now and then, and laughs on hover. */
 const me = $('.letter-me');
 let blinkTimer = 0;
 function wakeMe(on) {
@@ -459,13 +501,14 @@ function wakeMe(on) {
   };
   blinkTimer = setTimeout(blink, 2400);
 }
-me.parentElement.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && opened && me.classList.add('laugh'));
-me.parentElement.addEventListener('pointerleave', () => me.classList.remove('laugh'));
-// On touch, tapping the drawing makes him laugh for a moment.
+// Only hovering the drawing itself makes him laugh and say "Hi!", not the whole letter.
+me.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && opened && me.classList.add('laugh'));
+me.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && me.classList.remove('laugh'));
+// On touch, tapping the drawing makes him laugh and say "Hi!" for a moment.
 me.style.pointerEvents = 'auto';
 me.addEventListener('click', () => {
   me.classList.add('laugh');
-  setTimeout(() => me.classList.remove('laugh'), 900);
+  setTimeout(() => me.classList.remove('laugh'), 1400);
 });
 
 // Reduced motion: no travel or folding — a quick cross-fade between end states.
@@ -476,7 +519,7 @@ function snapTo(open) {
       [flip, open ? 180 : 0],
       [focus, open ? 1 : 0],
       [flap, open ? 1 : 0],
-      [letterY, open ? LETTER_OUT : LETTER_IN],
+      [letterY, open ? letterOut : LETTER_IN],
     ]) {
       s.value = s.target = v;
       s.velocity = 0;

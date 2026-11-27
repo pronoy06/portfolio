@@ -14,6 +14,7 @@ const NOTE_ENDPOINT = import.meta.env.VITE_NOTE_ENDPOINT || '';
 const MAX_CHARS = 400;
 
 import { play } from '../../core/sound.js';
+import { scrollToY } from '../../core/smooth.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,6 +56,12 @@ let closing = false;
 let lastFocus = null;
 
 /* ---------- Open / close ---------- */
+
+// The post box nearest the reader: the footer one once you've scrolled down to it.
+function boxInView() {
+  const r = postboxFooter.getBoundingClientRect();
+  return r.width && r.top < innerHeight && r.bottom > 0 ? postboxFooter : postbox;
+}
 
 function openSheet(box = postbox) {
   if (dialog.open) return;
@@ -109,7 +116,7 @@ document.addEventListener('click', (e) => {
   const opener = e.target.closest('[data-open-note]');
   if (opener) {
     e.preventDefault();
-    openSheet();
+    openSheet(boxInView());
   }
 });
 dialog.addEventListener('click', (e) => {
@@ -337,7 +344,32 @@ async function foldFlap(env, open, duration = 460) {
   }
 }
 
+/* If the post box is off screen or cut off at the edge (the footer one on a phone, under
+   "Write me"), bring it into view behind the sheet first, so the envelope always has
+   somewhere to land. */
+async function boxOnScreen() {
+  if (reduce.matches) return;
+  const art = () => ($('.pb-art', activeBox) || activeBox).getBoundingClientRect();
+  let r = art();
+  if (!r.width) return;
+  const room = 16;
+  let moved = false;
+  // On a phone the footer street scrolls sideways; slide it over to the post box.
+  const street = activeBox.closest('.ft-scroll');
+  if (street && (r.left < room || r.right > innerWidth - room)) {
+    street.scrollLeft += r.left + r.width / 2 - innerWidth * 0.62;
+    moved = true;
+  }
+  r = art();
+  if (r.top < room || r.bottom > innerHeight - room) {
+    scrollToY(Math.max(0, scrollY + r.top + r.height / 2 - innerHeight * 0.62), { immediate: true });
+    moved = true;
+  }
+  if (moved) await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+}
+
 async function postInto(letterReady) {
+  await boxOnScreen();
   const slot = slotRect();
   if (reduce.matches || !slot) {
     return wait(card.animate({ opacity: [1, 0], transform: ['none', 'scale(0.96)'] }, { duration: 300, fill: 'forwards' }));
@@ -536,6 +568,28 @@ function thank() {
   setTimeout(() => box.classList.remove('thanked'), 3000);
 }
 
+/* A small paper note at the bottom of the screen, so it's always clear the postcard went,
+   even when the post box itself is off screen. */
+const toast = document.createElement('div');
+toast.className = 'note-toast';
+toast.setAttribute('role', 'status');
+toast.setAttribute('aria-live', 'polite');
+toast.innerHTML = '<strong class="nt-title"></strong><span class="nt-line"></span>';
+document.body.append(toast);
+let toastTimer = 0;
+function posted(note) {
+  $('.nt-title', toast).textContent = 'Posted!';
+  $('.nt-line', toast).textContent = note.email
+    ? 'Your note is on its way to me. I’ll write back soon.'
+    : 'Your note is on its way to me. Thank you!';
+  clearTimeout(toastTimer);
+  toast.classList.remove('show');
+  void toast.offsetWidth;
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+}
+toast.addEventListener('click', () => toast.classList.remove('show'));
+
 function resetCard() {
   form.reset();
   clearPhoto();
@@ -567,6 +621,7 @@ form.addEventListener('submit', async (e) => {
     clearFlight();
     resetCard();
     thank();
+    posted(note);
   } else {
     // Bring the card back out with the draft intact.
     clearFlight();

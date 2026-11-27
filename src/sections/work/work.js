@@ -30,7 +30,9 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // The card's picture: a video plays muted on a loop (only while its card is on top); an image just sits.
 function media(p) {
-  if (!p.media) return '';
+  // No picture yet: a rubber "coming soon" stamp on the blank paper.
+  if (!p.media)
+    return `<span class="wcard-soon"><span class="soon-big">Coming soon</span><span class="soon-small">case study on its way</span></span>`;
   if (p.mediaKind === 'video')
     return `<video src="${esc(p.media)}" muted loop playsinline preload="metadata" aria-label="${esc(p.mediaAlt || p.title)}"></video>`;
   return `<img src="${esc(p.media)}" alt="${esc(p.mediaAlt)}" loading="lazy" decoding="async" />`;

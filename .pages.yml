@@ -76,6 +76,8 @@ content:
               label: Blue
             - name: teal
               label: Teal
+            - name: indigo
+              label: Indigo
 
       - name: media
         label: Card image or video

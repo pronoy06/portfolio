@@ -15,3 +15,8 @@ content/
 # Raw Figma exports and original font files: kept on this Mac only.
 # The site uses the optimised copies in public/assets/.
 assets-src/
+test-results/
+
+# Trial pages and personal working notes: kept on this Mac, not on GitHub.
+playground/
+README.md

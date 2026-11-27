@@ -17,11 +17,13 @@ const RESOLVED = '\0virtual:work';
 const VIDEO = /\.(mp4|webm|mov)$/i;
 const RASTER = /\.(jpe?g|png)$/i;
 const MAX_VIDEO_MB = 10;
-/* Card colours (Figma 293:15281, 295:15422, 237:10835): a top-to-bottom gradient. */
+/* Card colours (Figma 293:15281, 295:15422, 237:10835): a top-to-bottom gradient.
+   Indigo (Figma 309:15948) is a flat colour. */
 const COLOURS = {
   green: ['#79b012', '#898b01'],
   blue: ['#3a7cec', '#0b46a9'],
   teal: ['#47a1c9', '#1a7aa4'],
+  indigo: ['#5048db', '#5048db'],
 };
 const colourOf = (v) => COLOURS[v] || (/^#[0-9a-f]{3,8}$/i.test(v || '') ? [v, v] : COLOURS.green);
 

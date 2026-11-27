@@ -60,6 +60,9 @@
   height: var(--kw-h);
   flex: none;
   scale: var(--kw-k, 1);
+  /* Take up only the scaled size in the layout, so the pile stays centred between the
+     heading and the scraps instead of hanging into them. */
+  margin-block: calc((var(--kw-k, 1) - 1) * var(--kw-h) / 2);
   outline: none;
   touch-action: pan-y;
 }
@@ -202,15 +205,20 @@
   position: absolute;
   left: 50%;
   top: 105px;
+  bottom: 34px; /* stays inside the coloured border; a long note scrolls */
   width: min(733px, calc(100% - 80px));
   translate: -50% 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--c) 45%, transparent) transparent;
+  /* the last line fades out at the bottom edge so it reads as "there's more" */
+  mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
+  padding-bottom: 20px;
 }
 .kw-full p + p {
   margin-top: 8px;
-}
-/* The desktop back carries on from the front, as in the Figma back frames. */
-.kw-full-start {
-  display: none;
 }
 .kw-turn {
   position: absolute;
@@ -271,6 +279,10 @@
     --kw-h: 545px;
     --nav-room: 64px;
     --scrap-h: clamp(60px, 9svh, 90px);
+    /* At least one screen, taller if the full-size card needs it */
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
   }
   .kw-kicker {
     font-size: var(--fs-title);
@@ -335,7 +347,7 @@
     line-height: 22px;
     letter-spacing: -0.32px;
   }
-  /* On the phone the back holds the whole note, from the start */
+  /* The back carries on from the front with "…", as in the Figma back frames (desktop and phone) */
   .kw-back {
     font-size: var(--fs-body-sm);
     line-height: 1.32;
@@ -348,13 +360,8 @@
   }
   .kw-full {
     top: 66px;
+    bottom: 22px;
     width: calc(100% - 58px);
-  }
-  .kw-full-start {
-    display: block;
-  }
-  .kw-ellip {
-    display: none;
   }
   .kw-turn {
     left: 16px;

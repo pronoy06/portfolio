@@ -9,6 +9,7 @@
   --shot-h: 0px; /* the picture's height when work.js measures a card (phone only) */
   position: relative;
   color: var(--ink-dark);
+  overflow-x: clip; /* the curly arrow can poke past a narrow phone's edge; clip keeps the deck sticky */
 }
 /* One screen, pinned while the heading leaves and the cards flip. work.js moves the heading
    and the deck; the deck's top edge is the top card's top edge. */
@@ -232,6 +233,58 @@
   height: calc(100% - 12px);
   object-fit: cover;
 }
+/* "Coming soon" rubber stamp, for a card that has no picture yet */
+.wcard-soon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  rotate: -7deg;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px 26px 14px;
+  color: #c8342a;
+  text-align: center;
+  white-space: nowrap;
+  isolation: isolate;
+  opacity: 0.88;
+  transition: rotate 420ms var(--spring-bouncy), scale 420ms var(--spring-bouncy);
+}
+/* Double inked border, roughed up like a worn rubber stamp (the filter stays off the text) */
+.wcard-soon::before,
+.wcard-soon::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  filter: url(#rough);
+}
+.wcard-soon::before {
+  inset: 0;
+}
+.wcard-soon::after {
+  inset: 6px;
+  border-width: 1.5px;
+  border-radius: 3px;
+}
+.soon-big {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.soon-small {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 1;
+}
+.wcard.hovering .wcard-soon {
+  rotate: -4deg;
+  scale: 1.04;
+}
 .wcard.measuring .wcard-shot {
   min-height: var(--shot-h);
 }
@@ -415,6 +468,24 @@
   .wcard-tags {
     gap: 8px;
   }
+  /* The first phone card leaves only a short strip for the picture, so the stamp is small */
+  .wcard-shot {
+    container-type: size; /* lets the stamp size itself to the strip's height */
+  }
+  .wcard-soon {
+    gap: min(3px, 3cqh);
+    padding: min(9px, 10cqh) min(14px, 16cqh) min(8px, 9cqh);
+    rotate: -5deg;
+  }
+  .wcard-soon::after {
+    inset: 4px;
+  }
+  .soon-big {
+    font-size: min(22px, 26cqh);
+  }
+  .soon-small {
+    font-size: min(13px, 15cqh);
+  }
   .wcard-tags li {
     height: auto;
     padding: 8px 10px;
@@ -429,5 +500,57 @@
     bottom: 33px;
     padding: 8px 12px;
     font-size: var(--fs-ctl);
+  }
+}
+
+/* Short phone screens (an iPhone with Safari's bars showing, an SE): the card has to fit the
+   screen, so tighten its spacing and type a little and keep room for the picture. */
+@media (max-width: 760px) and (max-height: 700px) {
+  .work {
+    --shot-h: 120px;
+  }
+  .wcard {
+    padding: 22px;
+    row-gap: 16px;
+  }
+  .wcard-head {
+    gap: 14px;
+  }
+  .wchip {
+    height: 32px;
+  }
+  .wcard-title {
+    font-size: 26px;
+    line-height: 29px;
+  }
+  .wcard-body {
+    gap: 14px;
+  }
+  .wcard-sum {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .wcard-tags {
+    gap: 6px;
+  }
+  .wcard-tags li {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+  .wcard-shot {
+    min-height: 90px;
+  }
+}
+/* The smallest phones (320px wide, like the first iPhone SE): shorter description, smaller heading */
+@media (max-width: 359px) and (max-height: 700px) {
+  .wcard-title {
+    font-size: 22px;
+    line-height: 25px;
+  }
+  .wcard-sum {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }

@@ -46,8 +46,7 @@ function face(p, i) {
         <div class="kw-face kw-back" aria-hidden="true">
           <span class="kw-paper" aria-hidden="true"></span>
           <p class="kw-back-name">${esc(p.name)}</p>
-          <div class="kw-full">
-            <p class="kw-full-start">${esc(p.front)}</p>
+          <div class="kw-full" data-lenis-prevent>
             ${rest}
           </div>
           <button class="kw-turn" type="button" aria-label="Turn the card back over">
@@ -84,17 +83,26 @@ section.innerHTML = `
 const pile = section.querySelector('.kw-pile');
 const fitBox = section.querySelector('.kw-fit');
 
-/* The section is exactly one screen. The pile keeps its Figma size (850 × 480, or
-   358 × 545 on a phone) and is scaled down only when the screen is too short for it. */
+/* On tablets and desktops the section is exactly one screen: the pile keeps its Figma size
+   (850 × 480) and is scaled down only when the screen is too short for it. On a phone the
+   card always stays full size (358 × 545) so it can be read, and the section grows taller
+   than the screen instead when it has to (see kind-words.css). */
+const phone = matchMedia('(max-width: 760px)');
 let k = 1;
 function fit() {
-  const w = pile.offsetWidth;
-  const h = pile.offsetHeight;
-  k = Math.min(1, (fitBox.clientHeight - 24) / (h + 24), (fitBox.clientWidth - 8) / (w + 30));
-  section.style.setProperty('--kw-k', Math.max(0.5, k).toFixed(4));
-  k = Math.max(0.5, k);
+  if (phone.matches) {
+    k = 1;
+  } else {
+    const w = pile.offsetWidth;
+    const h = pile.offsetHeight;
+    // fitBox's height includes the room the scaled pile already takes, so measure the track.
+    const room = fitBox.parentElement.clientHeight - parseFloat(getComputedStyle(fitBox.parentElement).paddingTop) - parseFloat(getComputedStyle(fitBox.parentElement).paddingBottom);
+    k = Math.max(0.5, Math.min(1, (room - 24) / (h + 24), (fitBox.clientWidth - 8) / (w + 30)));
+  }
+  section.style.setProperty('--kw-k', k.toFixed(4));
 }
-new ResizeObserver(fit).observe(fitBox);
+new ResizeObserver(fit).observe(section);
+phone.addEventListener('change', fit);
 const cards = [...section.querySelectorAll('.kw-card')].map((el) => ({
   el,
   x: new Spring(0, { damping: 0.82, response: 0.55 }),
@@ -109,8 +117,14 @@ function render() {
     c.el.style.transform = `translate3d(${c.x.value.toFixed(2)}px, ${c.y.value.toFixed(2)}px, 0) rotate(${c.r.value.toFixed(3)}deg)`;
     c.el.firstElementChild.style.transform = `rotateY(${c.flip.value.toFixed(2)}deg)`;
     const back = c.flip.value > 90;
-    c.el.querySelector('.kw-front').setAttribute('aria-hidden', String(back));
-    c.el.querySelector('.kw-back').setAttribute('aria-hidden', String(!back));
+    const front = c.el.querySelector('.kw-front');
+    const rear = c.el.querySelector('.kw-back');
+    front.setAttribute('aria-hidden', String(back));
+    rear.setAttribute('aria-hidden', String(!back));
+    // Hide the face that's turned away. Safari stops honouring backface-visibility once a card
+    // has been flipped and turned back, and the back would show through, mirrored.
+    front.style.visibility = back ? 'hidden' : '';
+    rear.style.visibility = back ? '' : 'hidden';
   });
 }
 function loop(dt) {
@@ -212,6 +226,8 @@ let dragged = false; // a drag ends with a click event; don't count it as a tap
 pile.addEventListener('pointerdown', (e) => {
   const el = e.target.closest('.kw-card');
   if (!el || e.target.closest('button') || e.button > 0) return;
+  // scrolling a long note on the back of a card shouldn't drag the card
+  if (e.target.closest('.kw-full')) return;
   const c = cards[+el.dataset.i];
   if (c !== cards[order[0]]) return; // tapping a card underneath is handled on click
   drag = { c, x0: e.clientX, y0: e.clientY, bx: c.x.value, by: c.y.value, moved: false, hist: [{ x: e.clientX, t: e.timeStamp }] };
