@@ -140,7 +140,14 @@ function layout() {
   const max = parseFloat(cs.getPropertyValue('--card-max')) || 573;
   const stack = (n > 1 ? Math.min(n - 1, DEPTH) : 0) * peek();
   // The card is sized to sit centred with its peeking cards; in the first frame it may run off the bottom.
-  cardH = Math.max(320, Math.min(max, vh - navRoom - stack - 32));
+  // All cards share one height: Figma's, or the tallest card's content if that needs more.
+  let need = max;
+  cards.forEach(({ el }) => {
+    el.style.height = 'auto';
+    need = Math.max(need, el.offsetHeight);
+    el.style.height = '';
+  });
+  cardH = Math.max(320, Math.min(need, vh - navRoom - stack - 32));
   section.style.setProperty('--card-h', `${cardH}px`);
   const headBottom = head.offsetTop + head.offsetHeight;
   restY = headBottom + gap;
