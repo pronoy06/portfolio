@@ -1,6 +1,6 @@
 # Pronoy Sharma — portfolio
 
-Vite + plain JS/CSS, no runtime dependencies. Designed in Figma (file `FOJ98fbsOvdBbmKvzPaoRf`, "Postcard").
+Vite + plain JS/CSS. One runtime dependency: [Lenis](https://lenis.dev) for smooth wheel scrolling. Designed in Figma (file `FOJ98fbsOvdBbmKvzPaoRf`, "Postcard").
 
 ## Commands
 
@@ -26,6 +26,7 @@ src/
   core/                    shared helpers used by several sections
     spring.js              spring physics + the shared animation loop
     sound.js               UI sounds (synthesized; the dock speaker turns them off)
+    smooth.js              smooth scrolling (Lenis); pauses while the loader, letter, postcard sheet or menu is open
   sections/                one folder per part of the page, JS + CSS side by side
     loader/                "namaste" over the mountains; plays once per visit, Esc/click skips
     hero/                  postcard, envelope + letter (avatar waves/blinks/laughs), polaroids, folder, resume

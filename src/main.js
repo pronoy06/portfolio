@@ -1,4 +1,5 @@
 // Entry point. Each section of the page lives in src/sections/<name>/ with its own JS and CSS.
+import './core/smooth.js'; // smooth wheel scrolling for the whole page
 import './sections/loader/loader.js';
 import './sections/hero/hero.js';
 import './sections/nav/nav.js';

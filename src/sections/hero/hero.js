@@ -1,4 +1,5 @@
 import { Spring, tick, springEasing, supportsLinear, project, rubberband } from '../../core/spring.js';
+import { scrollToY } from '../../core/smooth.js';
 import { loaderDone } from '../loader/loader.js';
 import { play as sfx } from '../../core/sound.js';
 import { revealWords } from '../../core/reveal.js';
@@ -498,8 +499,7 @@ $('.btn-work', back).addEventListener('click', (e) => {
   closeEnvelope();
   // Wait a frame so the page is unlocked before it scrolls.
   requestAnimationFrame(() => {
-    const top = $('#work').getBoundingClientRect().top + scrollY;
-    scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    scrollToY($('#work').getBoundingClientRect().top + scrollY);
   });
 });
 scrim.addEventListener('click', () => opened && closeEnvelope());
