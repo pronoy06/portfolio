@@ -277,8 +277,8 @@
   .wcard-open:focus-visible .wcard-pill {
     opacity: 1;
   }
-  .wcard:has(.wcard-open) {
-    cursor: none;
+  .wcard.is-top {
+    cursor: none; /* the "View case study" pill takes the cursor's place */
   }
 }
 
