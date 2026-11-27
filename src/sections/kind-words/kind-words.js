@@ -1,10 +1,11 @@
 /* ---------- Kind words: a stack of testimonial cards (Figma 279:14529) ----------
  *
  * Three paper cards lie on top of each other at slight angles. "real full" flips
- * the top card over to its cream back, where the rest of the note is. Throw the
- * top card aside (drag, or swipe on a phone) and it slips to the bottom of the
- * pile; tapping a card peeking out underneath brings it to the top. The arrow
- * keys do the same, and Esc turns a card back over.
+ * the top card over to its cream back, where the rest of the note is. Tap a card and
+ * the pile is shuffled like a bundle of letters: the top card slides out, tucks in at
+ * the back, and the next one comes to the front (1, 2, 3, then 1 again). Throwing the
+ * top card aside (drag, or swipe on a phone) does the same. The arrow keys move
+ * through the pile, and Esc turns a card back over.
  */
 import { KIND_WORDS } from './kind-words-data.js';
 import { Spring, tick } from '../../core/spring.js';
@@ -69,7 +70,6 @@ section.innerHTML = `
       ${KIND_WORDS.map(face).join('')}
     </div>
     </div>
-    <p class="kw-hint" aria-live="polite"><span class="kw-count">1 / ${KIND_WORDS.length}</span> · <span class="kw-how">throw the card to see the next one</span></p>
   </div>
   <div class="kw-scraps" aria-hidden="true">
     <span style="--c:#ffffff;--x:-4%;--y:30%;--w:24%;--r:4deg"></span>
@@ -95,7 +95,6 @@ function fit() {
   k = Math.max(0.5, k);
 }
 new ResizeObserver(fit).observe(fitBox);
-const count = section.querySelector('.kw-count');
 const cards = [...section.querySelectorAll('.kw-card')].map((el) => ({
   el,
   x: new Spring(0, { damping: 0.82, response: 0.55 }),
@@ -133,7 +132,6 @@ function settle() {
     c.el.classList.toggle('is-top', depth === 0);
     c.el.querySelectorAll('button').forEach((b) => (b.tabIndex = depth === 0 ? 0 : -1));
   });
-  count.textContent = `${order[0] + 1} / ${cards.length}`;
   showFront(cards[order[0]]);
   go();
 }
@@ -186,8 +184,31 @@ function cycle(dir = 1, fromX = 0) {
   settle();
 }
 
+/* Tap: the top card slides down out of the pile, then tucks in behind the others
+   while the next card moves up to the front. */
+let shuffling = false;
+function shuffle() {
+  if (shuffling) return;
+  const top = cards[order[0]];
+  top.flip.target = 0;
+  order = [...order.slice(1), order[0]];
+  play('whoosh', { gain: 0.45 });
+  if (reduce.matches) return settle();
+  shuffling = true;
+  top.x.target = 34;
+  top.y.target = top.el.offsetHeight * 0.58;
+  top.r.target = 5;
+  go();
+  setTimeout(() => {
+    top.el.style.zIndex = '0'; // it passes behind the others on the way back in
+    settle();
+    shuffling = false;
+  }, 280);
+}
+
 /* ---------- Dragging the top card ---------- */
 let drag = null;
+let dragged = false; // a drag ends with a click event; don't count it as a tap
 pile.addEventListener('pointerdown', (e) => {
   const el = e.target.closest('.kw-card');
   if (!el || e.target.closest('button') || e.button > 0) return;
@@ -214,6 +235,7 @@ const endDrag = (e) => {
   if (!drag) return;
   const { c, moved, hist } = drag;
   drag = null;
+  dragged = moved;
   c.el.classList.remove('dragging');
   if (!moved) return;
   const h0 = hist[0];
@@ -239,16 +261,13 @@ pile.addEventListener('click', (e) => {
   const c = cards[+el.dataset.i];
   if (more) return setFlip(c, true);
   if (turn) return setFlip(c, false);
-  // a card peeking out underneath: bring it to the top
-  const depth = order.indexOf(+el.dataset.i);
-  if (depth > 0) {
-    order = [+el.dataset.i, ...order.filter((i) => i !== +el.dataset.i)];
-    play('slide');
-    settle();
-  }
+  if (dragged) return void (dragged = false);
+  // a turned-over card is being read: only its turn button acts
+  if (cards[order[0]].flip.target > 90) return;
+  shuffle();
 });
 pile.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') (e.preventDefault(), cycle(1));
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') (e.preventDefault(), shuffle());
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') (e.preventDefault(), cycle(-1));
   else if (e.key === 'Escape') setFlip(cards[order[0]], false);
 });

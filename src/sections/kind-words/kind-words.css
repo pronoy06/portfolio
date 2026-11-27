@@ -44,9 +44,8 @@
 .kw-stage {
   min-height: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
   justify-items: center;
-  gap: 6px;
   padding: clamp(16px, 3.5svh, 48px) 0 8px;
 }
 .kw-fit {
@@ -84,13 +83,10 @@
   position: absolute;
   inset: 0;
   perspective: 1800px;
-  cursor: grab;
+  cursor: pointer;
   will-change: transform;
   user-select: none;
   -webkit-user-select: none;
-}
-.kw-card:not(.is-top) {
-  cursor: pointer;
 }
 .kw-card.dragging {
   cursor: grabbing;
@@ -242,12 +238,6 @@
   transform: rotate(-20deg);
 }
 
-.kw-hint {
-  font-family: var(--font-hand);
-  font-size: var(--fs-body-sm);
-  color: var(--ink-muted);
-}
-
 /* Torn paper scraps along the bottom of the section, cut off by its edge */
 .kw-scraps {
   position: relative;
@@ -371,8 +361,5 @@
     top: 16px;
     width: 32px;
     height: 32px;
-  }
-  .kw-hint {
-    font-size: var(--fs-body-sm);
   }
 }
