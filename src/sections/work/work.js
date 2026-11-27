@@ -144,7 +144,9 @@ function layout() {
   let need = max;
   cards.forEach(({ el }) => {
     el.style.height = 'auto';
+    el.classList.add('measuring'); // the phone card counts its picture at Figma's height
     need = Math.max(need, el.offsetHeight);
+    el.classList.remove('measuring');
     el.style.height = '';
   });
   cardH = Math.max(320, Math.min(need, vh - navRoom - stack - 32));
