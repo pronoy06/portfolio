@@ -234,6 +234,48 @@
   text-align: center;
 }
 
+/* The last row: © in the middle, "Back to top" on the right (the dock is hidden down here) */
+.ft-bottom {
+  position: relative;
+  padding: 0 24px;
+}
+.ft-top {
+  position: absolute;
+  right: 24px;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 var(--fs-body-sm)/1.18 var(--font-ui);
+  letter-spacing: -0.4px;
+  color: var(--ink-heading);
+  text-decoration: none;
+}
+.ft-top svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 260ms var(--spring-bouncy);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ft-top:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ft-top:hover svg {
+    translate: 0 -3px;
+  }
+}
+.ft-top:focus-visible {
+  outline: 2px dashed var(--ink-orange);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 /* Tablet (Figma 283:15076): 52px headings, 24px line, 32px buttons */
 @media (max-width: 1279px) {
   .site-footer {
@@ -297,5 +339,15 @@
   }
   .ft-copy {
     font-size: var(--fs-body-sm);
+  }
+  /* Phones: © on the left, Back to top on the right, so they never overlap */
+  .ft-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 16px;
+  }
+  .ft-top {
+    position: static;
   }
 }
