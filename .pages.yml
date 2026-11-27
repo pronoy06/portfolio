@@ -45,6 +45,14 @@ content:
           media: work
           path: public/uploads/work/logos
 
+      - name: partner_logo
+        label: Partner logo
+        type: image
+        description: Optional. A second logo after an "x", for work done for a client's client (e.g. Google). Ignored for personal projects.
+        options:
+          media: work
+          path: public/uploads/work/logos
+
       - name: summary
         label: Short description
         type: text
@@ -55,21 +63,19 @@ content:
         label: Tags
         type: string
         list: true
-        description: Short labels, shown in capitals. Three fit nicely.
+        description: Short labels, shown in capitals. Up to six fit in two rows.
 
       - name: colour
         label: Card colour
         type: select
         options:
           values:
-            - name: '#5ba5ff'
-              label: Sky blue
-            - name: '#529e0b'
-              label: Leaf green
-            - name: '#ff5b5b'
-              label: Coral red
-            - name: '#122872'
-              label: Midnight navy
+            - name: green
+              label: Green
+            - name: blue
+              label: Blue
+            - name: teal
+              label: Teal
 
       - name: media
         label: Card image or video

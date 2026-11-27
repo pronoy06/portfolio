@@ -1,23 +1,22 @@
-/* ---------- Work: a stack of case-study cards (Figma 279:14662) ---------- */
+/* ---------- Work: a stack of case-study cards (Figma 295:15507) ---------- */
 
 .work {
   --card-w: min(1072px, calc(100vw - 64px));
-  --card-max: 536px;
-  --card-top: 36px; /* gap between the heading and the top card */
-  --peek-room: 72px; /* room under the stack for the cards peeking out */
+  --card-max: 573px;
+  --card-h: 573px; /* set by work.js to fit the screen */
+  --card-top: 125px; /* gap between the heading and the top card in the first frame */
   --nav-room: 0px; /* the tablet/phone top bar sits over the top of the screen */
   position: relative;
   color: var(--ink-dark);
 }
-/* One screen: heading and stack together. It stays pinned while the cards flip. */
+/* One screen, pinned while the heading leaves and the cards flip. work.js moves the heading
+   and the deck; the deck's top edge is the top card's top edge. */
 .work-pin {
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100svh;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  padding-top: calc(var(--nav-room) + clamp(16px, 4.5svh, 50px));
+  padding-top: calc(var(--nav-room) + clamp(16px, 5svh, 50px));
 }
 
 /* Heading: "selected work" handwritten over "things I have shipped" */
@@ -30,6 +29,7 @@
   justify-items: center;
   gap: 3px;
   text-align: center;
+  will-change: transform, opacity;
 }
 .work-kicker {
   font-family: var(--font-hand);
@@ -60,27 +60,26 @@
   height: 127px;
 }
 
-/* The deck fills the rest of the screen. Leaving cards are clipped at its top edge,
-   so they slip away under the heading instead of flying over it. */
+/* The deck: a strip the height of a card, moved into place by work.js. */
 .deck {
-  position: relative;
-  min-height: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--card-h);
+  will-change: transform;
 }
 .deck-stage {
   position: relative;
   height: 100%;
   perspective: 1600px;
-  perspective-origin: 50% 0%;
-  overflow: clip;
-  /* a soft edge where the leaving card slips out of sight */
-  -webkit-mask-image: linear-gradient(transparent 0, #000 calc(var(--card-top) + 4px));
-  mask-image: linear-gradient(transparent 0, #000 calc(var(--card-top) + 4px));
+  perspective-origin: 50% 30%;
 }
 /* Little burst of lines at the stack's top-left corner */
 .work-lines {
   position: absolute;
-  left: calc(50% - var(--card-w) / 2 - 122px);
-  top: calc(var(--card-top) - 75px);
+  left: calc(50% - var(--card-w) / 2 - 113px);
+  top: -71px;
   z-index: 0;
   width: 197px;
   height: 175px;
@@ -92,20 +91,19 @@
 
 /* ---------- A card ---------- */
 .wcard {
-  --card-h: min(var(--card-max), calc(100% - var(--card-top) - var(--peek-room)));
   position: absolute;
   left: 50%;
-  top: var(--card-top);
+  top: 0;
   width: var(--card-w);
   height: var(--card-h);
-  max-height: var(--card-max);
   margin-left: calc(var(--card-w) / -2);
-  padding: 28.5px;
+  padding: 33px; /* Figma: 9px edge + 24px padding */
   display: grid;
-  grid-template-columns: minmax(0, 358px) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  column-gap: 28px;
-  row-gap: 35.5px;
+  grid-template-columns: minmax(0, 358px) minmax(0, 648px);
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-content: space-between;
+  column-gap: 24px;
+  row-gap: 35px;
   color: #fff;
   transform-origin: 50% 100%;
   will-change: transform, opacity;
@@ -119,16 +117,8 @@
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  background: var(--c);
-  filter: url(#paper) drop-shadow(0 22px 30px rgba(52, 28, 12, 0.22));
-}
-.wcard-shade {
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  background: #1b0e06;
-  opacity: 0;
-  pointer-events: none;
+  background: linear-gradient(var(--c), var(--c2));
+  filter: url(#paper);
 }
 
 .wcard-head {
@@ -146,7 +136,7 @@
   gap: 6px;
   height: 44px;
   padding: 0 14.7px;
-  font: 600 var(--fs-body-sm)/18.26px 'Urbanist', var(--font-ui);
+  font: 600 15.24px/18.26px 'Urbanist', var(--font-ui);
   color: var(--ink-dark);
   isolation: isolate;
 }
@@ -162,14 +152,24 @@
   width: 19.3px;
   height: 19.4px;
 }
+/* "BrandContext x Google" */
+.wchip-x {
+  margin: 0 6px 0 4px;
+  font: 600 19px/0.74 var(--font-ui);
+  letter-spacing: -0.19px;
+  color: #477af1;
+}
+.wchip-partner {
+  width: auto;
+  height: 16px;
+}
 .wcard-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--fs-title);
-  line-height: 0.96;
-  letter-spacing: -1.04px;
-  font-variation-settings: 'wdth' 100;
-  text-wrap: balance;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: 1.09;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
 }
 
 .wcard-body {
@@ -181,15 +181,14 @@
   min-height: 0;
 }
 .wcard-sum {
-  font: 500 var(--fs-body)/normal var(--font-copy);
-  letter-spacing: -0.19px;
+  font: 500 18px/1.366 var(--font-copy);
+  letter-spacing: -0.18px;
   text-wrap: pretty;
 }
 .wcard-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 11px 14px;
-  max-width: 300px;
+  gap: 11px 12px;
   list-style: none;
 }
 .wcard-tags li {
@@ -199,8 +198,7 @@
   padding: 0 12px;
   border-radius: 4px;
   background: #fff;
-  font: 500 var(--fs-body-sm)/10px var(--font-copy);
-  letter-spacing: 2px;
+  font: 500 10px/10px var(--font-ui);
   text-transform: uppercase;
   color: #71768b;
   white-space: nowrap;
@@ -311,6 +309,10 @@
   height: auto;
   display: block;
 }
+.deck.is-static {
+  position: static;
+  height: auto;
+}
 .deck.is-static .deck-stage {
   position: static;
   height: auto;
@@ -346,8 +348,7 @@
   .work {
     --card-w: calc(100vw - 32px);
     --card-max: 613px;
-    --card-top: 20px;
-    --peek-room: 46px;
+    --card-top: 72px;
     --nav-room: 64px;
   }
   .work-kicker {
@@ -371,23 +372,20 @@
     display: none;
   }
   .wcard {
-    padding: 33px;
+    padding: 24px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr);
     row-gap: 22px;
   }
   .wchip {
     height: 41px;
-    font-size: var(--fs-body-sm);
     padding: 0 13.7px;
   }
   .wcard-title {
-    font-size: var(--fs-title);
-    letter-spacing: -0.56px;
+    font-size: 26px;
   }
   .wcard-sum {
-    font-size: var(--fs-body);
-    letter-spacing: -0.18px;
+    font-size: 16px;
   }
   .wcard-body {
     justify-content: flex-start;

@@ -17,6 +17,13 @@ const RESOLVED = '\0virtual:work';
 const VIDEO = /\.(mp4|webm|mov)$/i;
 const RASTER = /\.(jpe?g|png)$/i;
 const MAX_VIDEO_MB = 10;
+/* Card colours (Figma 293:15281, 295:15422, 237:10835): a top-to-bottom gradient. */
+const COLOURS = {
+  green: ['#79b012', '#898b01'],
+  blue: ['#3a7cec', '#0b46a9'],
+  teal: ['#47a1c9', '#1a7aa4'],
+};
+const colourOf = (v) => COLOURS[v] || (/^#[0-9a-f]{3,8}$/i.test(v || '') ? [v, v] : COLOURS.green);
 
 export default function workCards() {
   let root = process.cwd();
@@ -53,8 +60,9 @@ export default function workCards() {
           summary: String(d.summary || ''),
           label: String(d.client || 'Personal Project'),
           logo: d.client && d.client_logo ? opt(d.client_logo) : null,
+          partner: d.client && d.partner_logo ? opt(d.partner_logo) : null,
           tags: (Array.isArray(d.tags) ? d.tags : []).filter(Boolean).map(String),
-          colour: String(d.colour || '#5ba5ff'),
+          colour: colourOf(d.colour ? String(d.colour) : ''),
           media: opt(media),
           mediaKind: media ? (VIDEO.test(media) ? 'video' : 'image') : null,
           mediaAlt: String(d.media_alt || ''),

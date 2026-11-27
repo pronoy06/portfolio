@@ -1,12 +1,12 @@
 /* ---------- Work: a stack of case-study postcards ----------
  *
- * The cards sit in a deck, the next ones peeking out underneath. As you scroll,
- * the top card tips back and lifts away, and the one below rises into its place,
- * like flipping through a stack of postcards. The motion is tied 1:1 to scroll,
- * so it can be scrubbed both ways. Reduced motion shows a plain list instead.
+ * Figma 295:15507, three frames tied to scroll (all of it can be scrubbed both ways):
+ *   normal       the heading sits on top, the deck just under it, the next cards peeking out below
+ *   first scroll the heading slides up out of sight and the deck rises to the middle of the screen
+ *   card scroll  each further step lifts the top card up and away, and the one below takes its place
+ * Reduced motion shows a plain list instead.
  *
- * Content lives in case-studies/*.md (edited with Pages CMS, read by scripts/vite-work.mjs).
- * Card look: Figma Final Design (279:14662).
+ * Content lives in case-studies/*.yml (edited with Pages CMS, read by scripts/vite-work.mjs).
  */
 import { WORK } from 'virtual:work';
 import { Spring, tick } from '../../core/spring.js';
@@ -18,10 +18,11 @@ const section = document.getElementById('work');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
-const DEPTH = 3; // how many cards peek out behind the top one
-const PEEK = 14; // px of each card's edge showing below the one in front
-const SHRINK = 0.045; // each card further back is this much smaller
+const DEPTH = 2; // how many cards peek out behind the top one
 const STEP = 0.8; // scroll distance per card, in viewport heights
+const INTRO = 0.5; // scroll distance for the heading to leave and the deck to centre, in viewport heights
+const phone = matchMedia('(max-width: 760px)');
+const peek = () => (phone.matches ? 16 : 25); // px of each card's edge showing below the one in front (Figma: 24-27)
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -37,11 +38,15 @@ function media(p) {
 
 function card(p, i) {
   const logo = p.logo ? `<img class="wchip-logo" src="${esc(p.logo)}" alt="" width="20" height="20" />` : '';
+  const partner = p.partner
+    ? `<span class="wchip-x" aria-label="with">x</span><img class="wchip-partner" src="${esc(p.partner)}" alt="" height="16" />`
+    : '';
+  const [c1, c2] = p.colour;
   return `
-    <article class="wcard" style="--c:${esc(p.colour)};z-index:${WORK.length - i}" aria-labelledby="wc${i}">
+    <article class="wcard" style="--c:${esc(c1)};--c2:${esc(c2)};z-index:${WORK.length - i}" aria-labelledby="wc${i}">
       <span class="wcard-paper" aria-hidden="true"></span>
       <div class="wcard-head">
-        <span class="wchip">${logo}<span>${esc(p.label)}</span></span>
+        <span class="wchip">${logo}<span>${esc(p.label)}</span>${partner}</span>
         <h3 class="wcard-title" id="wc${i}">${esc(p.title)}</h3>
       </div>
       <div class="wcard-body">
@@ -55,7 +60,6 @@ function card(p, i) {
       <span class="wcard-cta" aria-hidden="true">View case study <span>→</span></span>`
           : ''
       }
-      <span class="wcard-shade" aria-hidden="true"></span>
     </article>`;
 }
 
@@ -75,10 +79,11 @@ section.innerHTML = `
   </div>
   </div>`;
 
+const pin = section.querySelector('.work-pin');
+const head = section.querySelector('.work-head');
 const deck = section.querySelector('.deck');
 const cards = [...section.querySelectorAll('.wcard')].map((el) => ({
   el,
-  shade: el.querySelector('.wcard-shade'),
   cta: el.querySelector('.wcard-cta'),
   video: el.querySelector('.wcard-shot video'),
   text: [el.querySelector('.wcard-title'), el.querySelector('.wcard-sum')],
@@ -119,50 +124,72 @@ onFirstView(section.querySelector('.deck'), () => {
 /* ---------- Scroll-driven deck ---------- */
 
 let vh = innerHeight;
-let cardH = 600;
+let cardH = 573;
+let restY = 0; // deck top in the "normal" frame: just under the heading
+let midY = 0; // deck top once centred
+let headLift = 0; // how far the heading travels to leave the screen
 let top = -1;
 let frame = 0;
 let userScrolled = false;
 
 function layout() {
-  vh = innerHeight;
-  cardH = cards[0]?.el.offsetHeight || 600;
-  // The track: one screen to arrive, then one step of scroll per card, plus a short rest at the end.
-  section.style.height = reduceMotion.matches ? '' : `${vh + (n - 1) * vh * STEP + vh * 0.25}px`;
+  vh = pin.clientHeight || innerHeight;
+  const cs = getComputedStyle(section);
+  const navRoom = parseFloat(cs.getPropertyValue('--nav-room')) || 0;
+  const gap = parseFloat(cs.getPropertyValue('--card-top')) || 0;
+  const max = parseFloat(cs.getPropertyValue('--card-max')) || 573;
+  const stack = (n > 1 ? Math.min(n - 1, DEPTH) : 0) * peek();
+  // The card is sized to sit centred with its peeking cards; in the first frame it may run off the bottom.
+  cardH = Math.max(320, Math.min(max, vh - navRoom - stack - 32));
+  section.style.setProperty('--card-h', `${cardH}px`);
+  const headBottom = head.offsetTop + head.offsetHeight;
+  restY = headBottom + gap;
+  midY = navRoom + Math.max(16, (vh - navRoom - cardH - stack) / 2);
+  headLift = headBottom + 40;
+  // The track: the intro, then one step of scroll per card, plus a short rest at the end.
+  section.style.height = reduceMotion.matches ? '' : `${vh + vh * INTRO + (n - 1) * vh * STEP + vh * 0.25}px`;
   update();
 }
+
+const ease = (t) => t * t * (3 - 2 * t);
 
 function update() {
   frame = 0;
   if (reduceMotion.matches) return;
-  const p = Math.min(n - 1, Math.max(0, -section.getBoundingClientRect().top / (vh * STEP)));
-  const lift = (cardH * SHRINK) / 2 + PEEK; // the drop that leaves PEEK px showing after shrinking
+  const s = -section.getBoundingClientRect().top;
+  const intro = ease(Math.min(1, Math.max(0, s / (vh * INTRO))));
+  const p = Math.min(n - 1, Math.max(0, (s - vh * INTRO) / (vh * STEP)));
 
-  cards.forEach(({ el, shade }, i) => {
+  // Frame 1 → 2: the heading slides up and away, the deck rises to the middle.
+  head.style.transform = `translate3d(0, ${(-intro * headLift).toFixed(1)}px, 0)`;
+  head.style.opacity = (1 - Math.max(0, intro - 0.5) / 0.5).toFixed(3);
+  const base = restY + (midY - restY) * intro;
+  deck.style.transform = `translate3d(0, ${base.toFixed(1)}px, 0)`;
+
+  const pk = peek();
+  cards.forEach(({ el }, i) => {
     const d = i - p; // 0 = top of the stack, 1 = next one down, -0.5 = halfway gone
     let y = 0;
     let tilt = 0;
     let scale = 1;
     let opacity = 1;
-    let dim = 0;
+    let blur = 0;
     if (d >= 0) {
-      const k = Math.min(d, DEPTH);
-      y = k * lift;
-      scale = 1 - k * SHRINK;
-      dim = k * 0.14;
-      opacity = d > DEPTH ? 0 : 1;
+      y = Math.min(d, DEPTH) * pk;
+      opacity = d > DEPTH ? Math.max(0, 1 - (d - DEPTH)) : 1; // the next card back fades in as a slot opens
     } else {
+      // Frame 3: the top card lifts up towards you and away, softening as it goes.
       const t = Math.min(-d, 1);
-      // Tips back and slides up under the heading (the stage clips it there), fading as it goes.
-      y = -t * (cardH * 0.9);
-      tilt = t * 32;
-      scale = 1 - t * 0.06;
-      opacity = t < 0.55 ? 1 : 1 - (t - 0.55) / 0.45;
+      y = -t * (cardH * 0.55 + base);
+      tilt = -t * 12;
+      scale = 1 + t * 0.07;
+      opacity = t < 0.35 ? 1 : Math.max(0, 1 - (t - 0.35) / 0.55);
+      blur = t * 6;
     }
     el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotateX(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
     el.style.opacity = opacity.toFixed(3);
+    el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : '';
     el.style.visibility = opacity < 0.01 ? 'hidden' : '';
-    shade.style.opacity = dim.toFixed(3);
   });
 
   // Only the card on top takes the pointer; a soft paper flick each time a new one arrives.
@@ -188,13 +215,15 @@ addEventListener(
   { passive: true }
 );
 addEventListener('resize', () => requestAnimationFrame(layout));
+document.fonts?.ready.then(layout);
 
 function setMode() {
   deck.classList.toggle('is-static', reduceMotion.matches);
   section.classList.toggle('is-static', reduceMotion.matches);
   if (reduceMotion.matches) {
-    cards.forEach(({ el, shade }) => {
-      el.style.transform = el.style.opacity = el.style.visibility = shade.style.opacity = '';
+    head.style.transform = head.style.opacity = deck.style.transform = '';
+    cards.forEach(({ el }) => {
+      el.style.transform = el.style.opacity = el.style.visibility = el.style.filter = '';
       el.classList.add('is-top');
     });
     top = -1;

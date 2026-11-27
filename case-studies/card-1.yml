@@ -1,13 +1,17 @@
 # Work card 1. Edit in Pages CMS, or here by hand.
-title: Making Lenskart’s wallet explain itself
-client: BrandContext
-client_logo: /uploads/work/logos/brandcontext.svg
-summary: Cut overdue tasks by 45% and pushed task completion rates to 85% through a research-led task management system built for enterprise scale.
+title: Turning confusing medical reports into clear answers. Built solo, research to code.
+client:
+client_logo:
+partner_logo:
+summary: "Patients get lab reports full of numbers and jargon they can't read. I'm building the whole fix myself: user research, UX flows, the design system, the UI, and the frontend and backend code behind it. No handoff and no dev team. Every pixel and every line of code is mine."
 tags:
-  - Enterprise SaaS
-  - Enterprise SaaS
-  - Enterprise SaaS
-colour: '#5ba5ff'
+  - Healthcare
+  - Design → Code
+  - Full-Stack
+  - Product Design
+  - 0→1
+  - Solo Build
+colour: green
 media:
 media_alt:
 link:

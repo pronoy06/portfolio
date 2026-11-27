@@ -1,13 +1,16 @@
 # Work card 2. Edit in Pages CMS, or here by hand.
-title: Making Lenskart’s wallet explain itself
-client:
-client_logo:
-summary: Cut overdue tasks by 45% and pushed task completion rates to 85% through a research-led task management system built for enterprise scale.
+title: AI SalesCoach for Google Pixel Retail
+client: BrandContext
+client_logo: /uploads/work/logos/brandcontext.svg
+partner_logo: /uploads/work/logos/google.svg
+summary: An AI coach inside Google's OneHub retail app. Reps generate tailored pitches, rehearse live voice and video role-plays with AI customers, get scored feedback, and build product knowledge through quizzes, flashcards and audio briefings.
 tags:
-  - Enterprise SaaS
-  - Enterprise SaaS
-  - Enterprise SaaS
-colour: '#529e0b'
+  - AI / GenAI UX
+  - Conversational UI
+  - Enterprise
+  - Product Design
+  - 0→1
+colour: blue
 media:
 media_alt:
 link:

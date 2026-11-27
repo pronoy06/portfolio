@@ -60,12 +60,12 @@ saves the change to GitHub, the host rebuilds, and the site updates in about a m
 
 | On the card | Field |
 | --- | --- |
-| Paper label | **Client name** (empty = "Personal Project") and **Client logo** |
+| Paper label | **Client name** (empty = "Personal Project"), **Client logo**, and an optional **Partner logo** shown after an "x" (e.g. BrandContext x Google) |
 | Big line | **Heading** |
 | Small text | **Short description** |
 | Labels | **Tags** |
 | Picture | **Card image or video**: a screenshot, or a short MP4 that plays muted on a loop |
-| Colour | **Card colour** (the four Figma card colours) |
+| Colour | **Card colour**: Green, Blue or Teal (the Figma gradients) |
 | Where it goes | **Link** (your case study on Notion, Behance, a PDF…; empty = not clickable) |
 | Place in the stack | **Position in the stack** (1 = top) |
 | Hide it | **Draft** |
