@@ -35,9 +35,6 @@ if (!reduce.matches) {
     [{ opacity: 0, transform: 'translateY(-70px) rotate(-9deg) scale(1.04)' }, { opacity: 1, transform: 'rotate(-2.5deg)' }],
     { duration: settle.duration, easing: settle.easing, delay: 250, fill: 'backwards' }
   );
-  $('.ab-polaroid-back').animate([{ opacity: 0, transform: 'translate(-30px, 30px) rotate(-6deg)' }, { opacity: 1, transform: 'none' }], {
-    duration: settle.duration, easing: settle.easing, delay: 450, fill: 'backwards',
-  });
   $('.ab-burst').animate([{ opacity: 0, transform: 'scale(0.4) rotate(-20deg)' }, { opacity: 1, transform: 'none' }], {
     duration: bounce.duration, easing: bounce.easing, delay: 1250, fill: 'backwards',
   });
