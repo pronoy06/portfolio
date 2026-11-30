@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>About · Pronoy Sharma · Product Designer</title>
+    <meta name="description" content="Pronoy Sharma is a product designer from Siliguri, India, designing AI-powered enterprise and retail products at Brand Context. Open to full-time roles." />
+    <meta name="theme-color" content="#f3e7d9" />
+    <link rel="canonical" href="https://pronoyux.in/about/" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%23d56837' transform='rotate(-6 16 16)'/%3E%3C/svg%3E" />
+
+    <link rel="preload" href="/assets/fonts/superbusy-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/grift-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/bg-stamp.webp" as="image" />
+
+    <!-- The nav rail sits where it does on the home page (same 1440 × 840 frame maths). -->
+    <script>
+      (function () {
+        var m = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+        var t = !m && matchMedia('(max-width: 1279px)').matches;
+        var w = m ? 390 : t ? 1194 : 1440, h = 840;
+        var d = document.documentElement;
+        d.style.setProperty('--stage-scale', Math.min(d.clientWidth / w, d.clientHeight / h, m ? 1.4 : 1));
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/about.css" />
+    <!-- @partial stats -->
+  </head>
+  <body class="about-page">
+    <!-- @partial defs -->
+
+    <main id="main">
+      <!-- ========== 1. Hello ========== -->
+      <section class="ab-hello" id="top" aria-labelledby="abTitle">
+        <div class="ab-wrap ab-hello-grid">
+          <div class="ab-hello-text">
+            <p class="ab-kicker k-orange" data-reveal>about me</p>
+            <h1 class="ab-title" id="abTitle" data-reveal="150">hi, I'm Pronoy</h1>
+            <p class="ab-lede" data-reveal="380">I'm a product designer based in Siliguri, India. At Brand Context I design AI-powered enterprise products and retail experiences, for clients like Google, Sony and HTC VIVE.</p>
+            <p class="ab-copy" data-reveal="560">I enjoy simplifying complicated systems and asking the right questions, so the product feels easy for the people using it. Right now I'm looking for a full-time product design role.</p>
+            <div class="ab-actions ab-appear" style="--d: 700ms">
+              <a class="ft-btn ft-write" href="#note" data-open-note>Write me <img src="/assets/fd/icon-arrow-up-right.svg" alt="" width="20" height="19" /></a>
+              <a class="ft-btn ft-resume" href="/resume.pdf" download>Download resume <svg viewBox="0 0 26 25" aria-hidden="true"><path d="M13 3v13m0 0-5-5m5 5 5-5M3 17v2.5A2.5 2.5 0 0 0 5.5 22h15a2.5 2.5 0 0 0 2.5-2.5V17" /></svg></a>
+            </div>
+          </div>
+
+          <!-- A traveller's ID card: the quick facts a recruiter looks for, with the drawing of Pronoy. -->
+          <div class="ab-card-stage" id="cardStage">
+            <figure class="ab-polaroid ab-polaroid-back" aria-hidden="true">
+              <img src="/assets/photo-2.webp" alt="" width="320" height="427" decoding="async" />
+            </figure>
+            <img class="ab-burst" src="/assets/fd/doodle-burst.webp" alt="" aria-hidden="true" width="102" height="95" />
+            <article class="ab-id" id="idCard" aria-label="Quick facts">
+              <div class="ab-id-paper"></div>
+              <header class="ab-id-band"><span>traveller card</span><span class="ab-id-no">PS · 2025</span></header>
+              <div class="ab-id-body">
+                <button class="ab-me" id="me" type="button" aria-label="Say hi to Pronoy">
+                  <span class="ab-me-frame">
+                    <img class="me-body" src="/assets/fd/avatar/body.webp" alt="" />
+                    <img class="me-head me-blink" src="/assets/fd/avatar/head-blink.webp" alt="" />
+                    <img class="me-head me-laugh" src="/assets/fd/avatar/head-laugh.webp" alt="" />
+                  </span>
+                  <img class="me-hi" src="/assets/fd/avatar/hi.webp" alt="" />
+                </button>
+                <dl class="ab-facts">
+                  <div><dt>Name</dt><dd>Pronoy Sharma</dd></div>
+                  <div><dt>Role</dt><dd>Product Design Consultant</dd></div>
+                  <div><dt>Team</dt><dd>Brand Context</dd></div>
+                  <div><dt>Based in</dt><dd>Siliguri, India · remote</dd></div>
+                  <div><dt>Speaks</dt><dd>English, Hindi, Bengali</dd></div>
+                  <div class="ab-wide"><dt>Looking for</dt><dd>A full-time product design or UX role</dd></div>
+                </dl>
+              </div>
+              <img class="ab-id-stamp" id="idStamp" src="/assets/fd/stamp-open-green.webp" alt="Open to work" width="240" height="74" />
+            </article>
+          </div>
+        </div>
+        <a class="ab-scroll" href="#process"><span>how I work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" /></svg></a>
+      </section>
+
+      <!-- ========== 2. How I work: the steps slide past while the section holds still ========== -->
+      <section class="ab-process" id="process" aria-labelledby="processTitle">
+        <div class="ab-pin">
+          <div class="ab-wrap ab-head">
+            <p class="ab-kicker k-blue" data-reveal>how I work</p>
+            <h2 class="ab-title" id="processTitle" data-reveal="150">how a project usually goes</h2>
+          </div>
+          <div class="ab-track-view">
+            <ol class="ab-track" id="track">
+              <li class="ab-step" style="--c: #f56f3c">
+                <span class="ab-step-no">01</span>
+                <svg class="ab-step-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12" /><path d="m30 30 10 10M16 21a5 5 0 0 1 5-5" /></svg>
+                <h3>understand the problem</h3>
+                <p>I like to understand the problem properly before I start on screens. So I ask about the users, and about what the business and the tech can actually support.</p>
+              </li>
+              <li class="ab-step" style="--c: #638d44">
+                <span class="ab-step-no">02</span>
+                <svg class="ab-step-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="13" height="10" rx="2" /><rect x="30" y="8" width="13" height="10" rx="2" /><rect x="17.5" y="31" width="13" height="10" rx="2" /><path d="M18 13h12M11.5 18v8.5H24V31M36.5 18v8.5H24" /></svg>
+                <h3>map the flows</h3>
+                <p>Then I map out how people move through it, step by step, before I worry about how anything looks. Most of the tricky cases show up here.</p>
+              </li>
+              <li class="ab-step" style="--c: #3a86c8">
+                <span class="ab-step-no">03</span>
+                <svg class="ab-step-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="12" height="28" rx="2.5" /><rect x="18" y="6" width="12" height="28" rx="2.5" /><rect x="32" y="12" width="12" height="28" rx="2.5" /><path d="M7.5 16h5M21.5 12h5M35.5 18h5" /></svg>
+                <h3>try a few directions</h3>
+                <p>I sketch more than one way of solving it instead of falling for the first idea, and show the team early so we can pick together.</p>
+              </li>
+              <li class="ab-step" style="--c: #5a4bd8">
+                <span class="ab-step-no">04</span>
+                <svg class="ab-step-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h22a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H15l-6 5v-5H6a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3Z" /><path d="M35 18h7a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-2v5l-6-5h-9a3 3 0 0 1-3-3v-2" /></svg>
+                <h3>talk it through</h3>
+                <p>When I disagree, I explain what the user needs and what could go wrong with each option. Sometimes the PM or engineer knows something I don't, and we go with their idea.</p>
+              </li>
+              <li class="ab-step" style="--c: #c78317">
+                <span class="ab-step-no">05</span>
+                <svg class="ab-step-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="17" width="40" height="14" rx="2.5" transform="rotate(-18 24 24)" /><path d="m13.3 22.8 1.6 4.6M19 20.9l1 3M24.7 19.1l1.6 4.6M30.4 17.2l1 3M36.1 15.4l1.6 4.6" /></svg>
+                <h3>sweat the small stuff</h3>
+                <p>Spacing, empty states, the words on a button. I care about these, without losing sight of what the product needs as a whole.</p>
+              </li>
+            </ol>
+          </div>
+          <div class="ab-wrap ab-progress" aria-hidden="true">
+            <span class="ab-progress-line"><i id="progressFill"></i></span>
+            <span class="ab-progress-dots" id="progressDots"><b></b><b></b><b></b><b></b><b></b></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 3. Career path: a trail that draws itself as you scroll ========== -->
+      <section class="ab-path" id="path" aria-labelledby="pathTitle">
+        <div class="ab-wrap ab-head">
+          <p class="ab-kicker k-gold" data-reveal>career path</p>
+          <h2 class="ab-title" id="pathTitle" data-reveal="150">how I got here</h2>
+        </div>
+        <div class="ab-wrap ab-trail" id="trail">
+          <svg class="ab-trail-svg" id="trailSvg" aria-hidden="true">
+            <path class="ab-trail-base" id="trailBase" />
+            <path class="ab-trail-ink" id="trailInk" />
+          </svg>
+          <span class="ab-walker" id="walker" aria-hidden="true"><img src="/assets/fd/wave-hand.svg" alt="" width="42" height="36" /></span>
+          <ol class="ab-stops">
+            <li class="ab-stop">
+              <span class="ab-pin-dot" aria-hidden="true"></span>
+              <div class="ab-stop-card" style="--c: #f56f3c">
+                <span class="ab-chip">college</span>
+                <h3>engineering, and a lot of posters</h3>
+                <p>I was studying engineering and making posters and graphics for the clubs and societies I was part of. A senior noticed and told me to look into UX.</p>
+              </div>
+            </li>
+            <li class="ab-stop">
+              <span class="ab-pin-dot" aria-hidden="true"></span>
+              <div class="ab-stop-card" style="--c: #638d44">
+                <span class="ab-chip">self-taught</span>
+                <h3>teaching myself UX</h3>
+                <p>It mixed the creative work I liked with the tech I was studying, so I started learning it on my own, mostly by doing real projects.</p>
+              </div>
+            </li>
+            <li class="ab-stop">
+              <span class="ab-pin-dot" aria-hidden="true"></span>
+              <div class="ab-stop-card" style="--c: #3a86c8">
+                <span class="ab-chip">first real work</span>
+                <h3>TEDx and college societies</h3>
+                <p>I designed for TEDx and a few college societies. As a founding member of one society, I led its UX and design team.</p>
+              </div>
+            </li>
+            <li class="ab-stop">
+              <span class="ab-pin-dot" aria-hidden="true"></span>
+              <div class="ab-stop-card" style="--c: #5a4bd8">
+                <span class="ab-chip">Sept 2025</span>
+                <h3>design intern at Brand Context</h3>
+                <p>My first product team. I worked alongside PMs and engineers who taught me a lot about how real products get made.</p>
+              </div>
+            </li>
+            <li class="ab-stop">
+              <span class="ab-pin-dot" aria-hidden="true"></span>
+              <div class="ab-stop-card" style="--c: #591f03">
+                <span class="ab-chip">now</span>
+                <h3>Product Design Consultant</h3>
+                <p>Designing AI-powered enterprise products and retail experiences for clients. On the side I build my own projects, from research all the way to code.</p>
+                <ul class="ab-logos" aria-label="Clients">
+                  <li><img src="/assets/fd/logo-google.svg" alt="Google" height="18" /></li>
+                  <li><img src="/assets/fd/logo-sony.svg" alt="Sony" height="14" /></li>
+                  <li><img src="/assets/fd/logo-vive.svg" alt="HTC VIVE" height="16" /></li>
+                </ul>
+              </div>
+            </li>
+            <li class="ab-stop ab-stop-next">
+              <span class="ab-pin-dot" aria-hidden="true"></span>
+              <div class="ab-stop-card" style="--c: #980d19">
+                <span class="ab-chip">next</span>
+                <h3>a full-time product design role</h3>
+                <p>If your team is hiring, I'd like to hear about it.</p>
+                <a class="ab-link" href="#note" data-open-note>Write me <img src="/assets/fd/icon-arrow-up-right.svg" alt="" width="14" height="13" /></a>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========== 4. Away from the screen ========== -->
+      <section class="ab-off" id="off" aria-labelledby="offTitle">
+        <div class="ab-wrap ab-off-grid">
+          <div class="ab-off-text">
+            <p class="ab-kicker k-green" data-reveal>away from the screen</p>
+            <h2 class="ab-title" id="offTitle" data-reveal="150">I'd rather be in the hills</h2>
+            <p class="ab-copy" data-reveal="380">Siliguri sits right at the foot of the hills, so trekking and mountain towns have always been close. You'll probably find me exploring new places, taking photographs, or trying out ideas in Figma before they ever become products.</p>
+            <p class="ab-copy" data-reveal="520">The postcards on this site come from the same place. I miss the slower way of sending things, where a letter takes a while to arrive and you have to open it to see what's inside. The street at the bottom of this page is made up from the hill towns I love.</p>
+          </div>
+          <div class="ab-off-art" id="offArt">
+            <img class="ab-mountains" src="/assets/mountains.webp" alt="" aria-hidden="true" width="1024" height="512" loading="lazy" data-drift="-0.06" />
+            <figure class="ab-polaroid p1" data-drift="0.1">
+              <img src="/assets/photo-1.webp" alt="A road winding through tall pine trees" width="320" height="427" loading="lazy" />
+              <figcaption>taking the scenic route, always.</figcaption>
+            </figure>
+            <figure class="ab-polaroid p2" data-drift="-0.04">
+              <img src="/assets/photo-2.webp" alt="Pronoy beside a tree on a green hillside" width="320" height="427" loading="lazy" />
+              <figcaption>where curiosity takes me.</figcaption>
+            </figure>
+            <img class="ab-chai" src="/assets/chai.webp" alt="" aria-hidden="true" width="600" height="567" loading="lazy" data-drift="0.16" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- @partial footer -->
+    <!-- @partial nav -->
+    <!-- @partial note -->
+
+    <script type="module" src="/src/pages/about/about.js"></script>
+  </body>
+</html>

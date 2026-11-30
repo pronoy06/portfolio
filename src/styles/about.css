@@ -1,0 +1,7 @@
+/* The About page (about/index.html). Shares the base, nav, postcard sheet and footer with the
+   home page, then adds its own sections. Vite bundles the imports. */
+@import './base.css';
+@import '../sections/nav/nav.css';
+@import '../sections/note/note.css';
+@import '../sections/footer/footer.css';
+@import '../pages/about/about.css';

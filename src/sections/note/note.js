@@ -39,8 +39,9 @@ const errorEl = $('#noteError');
 const countEl = $('#noteCount');
 const sendBtn = $('#noteSend');
 const saveBtn = $('#noteSave');
-const postbox = $('#postboxBtn'); // the hero's post box
 const postboxFooter = $('#ftPostbox'); // the same post box, at the foot of the street
+// The hero's post box. Pages without the hero (About) use the footer one for everything.
+const postbox = $('#postboxBtn') || postboxFooter;
 let activeBox = postbox; // whichever post box the note was opened from
 
 photoBox.insertBefore(photoImg, removeBtn);
@@ -110,7 +111,7 @@ function finishClose() {
   lastFocus?.focus?.({ preventScroll: true });
 }
 
-postbox.addEventListener('click', () => openSheet(postbox));
+if (postbox !== postboxFooter) postbox.addEventListener('click', () => openSheet(postbox));
 postboxFooter.addEventListener('click', () => openSheet(postboxFooter));
 document.addEventListener('click', (e) => {
   const opener = e.target.closest('[data-open-note]');

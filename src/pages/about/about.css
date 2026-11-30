@@ -1,0 +1,753 @@
+/* ---------- About page ----------
+ * 1. Hello: intro and a traveller's ID card with the drawing of Pronoy
+ * 2. How I work: five step cards that slide past while the section holds still
+ * 3. Career path: a trail that draws itself down the page as you scroll
+ * 4. Away from the screen: the hills, polaroids and chai, drifting at different speeds
+ * Then the shared footer street.
+ *
+ * Sizes follow the site's type scale (--fs-title, --fs-body, --fs-ctl in base.css).
+ * Breakpoints are the site's: tablet ≤ 1279px, phone ≤ 760px, plus large ≥ 1680px.
+ */
+
+.about-page {
+  --gut: 128px; /* clears the nav rail on the left */
+  --max: 1120px;
+  --ab-copy: #6b3a22;
+  --topbar-room: 0px;
+  overflow-x: clip;
+}
+@media (min-width: 1680px) {
+  .about-page { --max: 1260px; }
+}
+@media (max-width: 1279px) {
+  .about-page { --gut: 40px; --topbar-room: 76px; }
+}
+@media (max-width: 760px) {
+  .about-page { --gut: 20px; --topbar-room: 70px; }
+}
+
+.ab-wrap {
+  width: min(var(--max), 100% - 2 * var(--gut));
+  margin-inline: auto;
+}
+@media (min-width: 1280px) {
+  /* The rail is on the left, so keep the content centred in what's left beside it. */
+  .ab-wrap { width: min(var(--max), 100% - var(--gut) - 64px); margin-left: max(var(--gut), (100% - var(--max)) / 2); }
+}
+
+/* ---------- Shared type ---------- */
+.ab-kicker {
+  display: inline-block;
+  padding: 10px 0 14px;
+  font-family: var(--font-hand);
+  font-size: var(--fs-title);
+  line-height: 0.843;
+  letter-spacing: -1.44px;
+  rotate: -2.42deg;
+  transform-origin: 0 100%;
+}
+.k-orange { color: #e0662f; }
+.k-blue { color: #5699b8; }
+.k-gold { color: #c78317; }
+.k-green { color: #6d9450; }
+.ab-title {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: var(--fs-title);
+  line-height: 1.02;
+  letter-spacing: -1.44px;
+  color: var(--ink-heading);
+  text-wrap: balance;
+}
+h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
+.ab-lede,
+.ab-copy {
+  font: 500 var(--fs-body) / 1.5 var(--font-copy);
+  letter-spacing: -0.2px;
+  color: var(--ab-copy);
+  text-wrap: pretty;
+}
+.ab-lede {
+  font-size: calc(var(--fs-body) + 2px);
+  color: var(--ink-heading);
+}
+.ab-head {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+/* Things that rise in once they scroll into view (buttons, cards). */
+.ab-appear {
+  transition: opacity 700ms var(--ease-out) var(--d, 0ms), translate 900ms var(--ease-out) var(--d, 0ms);
+}
+.js .ab-appear:not(.is-in) {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+/* ================= 1. Hello ================= */
+.ab-hello {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: calc(var(--topbar-room) + 48px) 0 96px;
+}
+.ab-hello-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+}
+.ab-hello-text {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+.ab-hello-text .ab-title { margin-bottom: 6px; }
+.ab-hello-text .ab-copy { max-width: 34em; }
+.ab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* --- The ID card --- */
+.ab-card-stage {
+  position: relative;
+  justify-self: center;
+  width: min(460px, 100%);
+  aspect-ratio: 460 / 330;
+  perspective: 1100px;
+}
+.ab-id {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-2.5deg);
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease-out);
+  filter: drop-shadow(10px 16px 16px rgba(60, 25, 5, 0.22));
+}
+.ab-id.is-tilting { transition-duration: 120ms; }
+.ab-id-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--letter-bg);
+  border-radius: 6px;
+  filter: url(#paper);
+}
+.ab-id-band {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 14px 0;
+  padding: 9px 16px 7px;
+  background: var(--ink-heading);
+  color: var(--cream-text);
+  border-radius: 4px;
+  filter: url(#grain);
+}
+.ab-id-band span:first-child {
+  font: 400 26px/1 var(--font-hand);
+  letter-spacing: -0.5px;
+}
+.ab-id-no {
+  font: 600 12px/1 var(--font-ui);
+  letter-spacing: 0.14em;
+  opacity: 0.8;
+}
+.ab-id-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px 22px 18px;
+}
+.ab-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  align-content: start;
+}
+.ab-facts div { min-width: 0; }
+.ab-facts .ab-wide { grid-column: 1 / -1; }
+.ab-facts dt {
+  font: 600 11px/1.2 var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a05530;
+}
+.ab-facts dd {
+  margin: 3px 0 0;
+  font: 600 15px/1.25 var(--font-ui);
+  letter-spacing: -0.2px;
+  color: var(--ink-heading);
+}
+.ab-id-stamp {
+  position: absolute;
+  right: 18px;
+  bottom: -14px;
+  width: 150px;
+  height: auto;
+  rotate: -9deg;
+  transform: translateZ(30px);
+}
+.ab-polaroid-back {
+  position: absolute;
+  right: -26px;
+  top: -42px;
+  width: 132px;
+  rotate: 9deg;
+}
+.ab-burst {
+  position: absolute;
+  left: -54px;
+  top: -62px;
+  width: 92px;
+  height: auto;
+  rotate: -6deg;
+  z-index: 2;
+}
+
+/* --- The drawing of Pronoy (same pieces as the letter on the home page) --- */
+.ab-me {
+  --k: 1.1;
+  position: relative;
+  align-self: start;
+  border-radius: 6px;
+}
+.ab-me-frame {
+  position: relative;
+  display: block;
+  width: calc(138.7px * var(--k));
+  height: calc(150px * var(--k));
+  overflow: hidden;
+  background: #f1dcc5;
+  border-radius: 4px;
+  outline: 1.5px dashed rgba(89, 31, 3, 0.35);
+  outline-offset: 4px;
+}
+.ab-me img { position: absolute; max-width: none; }
+.ab-me .me-body {
+  left: 0;
+  bottom: 0;
+  width: calc(138.7px * var(--k));
+  height: calc(133.2px * var(--k));
+}
+.ab-me .me-head {
+  left: calc(39.2px * var(--k));
+  top: calc((4.6px + 16.8px) * var(--k));
+  width: calc(61.5px * var(--k));
+  height: calc(72.5px * var(--k));
+  opacity: 0;
+}
+.ab-me.blink .me-blink,
+.ab-me.laugh .me-laugh { opacity: 1; }
+.ab-me .me-hi {
+  left: -30px;
+  top: -24px;
+  width: 50px;
+  height: 40px;
+  opacity: 0;
+  transform: scale(0.4) rotate(-12deg);
+  transform-origin: 100% 100%;
+  transition: opacity 160ms var(--ease-out), transform 200ms var(--ease-out);
+}
+.ab-me.laugh .me-hi {
+  opacity: 1;
+  transform: scale(1) rotate(-6deg);
+  transition: opacity 140ms var(--ease-out), transform 420ms var(--spring-bouncy);
+}
+
+/* The scroll hint at the bottom of the first screen */
+.ab-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font: 400 24px/1 var(--font-hand);
+  color: #a05530;
+  text-decoration: none;
+}
+.ab-scroll svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: ab-nudge 1.8s var(--ease-out) infinite;
+}
+@keyframes ab-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ================= 2. How I work ================= */
+.ab-process {
+  position: relative;
+  /* The JS sets the height so the track has room to slide; this is the fallback. */
+  height: var(--pin-h, auto);
+}
+.ab-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the wide track must not stretch the column */
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(16px, 3svh, 36px);
+  padding: calc(var(--topbar-room) + clamp(32px, 7svh, 80px)) 0 clamp(28px, 6svh, 64px);
+  overflow: hidden;
+}
+.ab-track-view {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+@media (min-width: 1280px) {
+  /* Cards fade out just before they slide under the nav rail. */
+  .ab-track-view {
+    -webkit-mask-image: linear-gradient(to right, transparent calc(50vw - 640px * var(--stage-scale, 1)), #000 calc(50vw - 560px * var(--stage-scale, 1)));
+    mask-image: linear-gradient(to right, transparent calc(50vw - 640px * var(--stage-scale, 1)), #000 calc(50vw - 560px * var(--stage-scale, 1)));
+  }
+}
+.ab-track {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  gap: 32px;
+  padding-left: max(var(--gut), (100vw - var(--max)) / 2);
+  padding-right: 12vw;
+  will-change: transform;
+}
+@media (min-width: 1280px) {
+  .ab-track { padding-left: max(var(--gut), (100vw - var(--max)) / 2); }
+}
+.ab-step {
+  position: relative;
+  flex: none;
+  isolation: isolate;
+  width: clamp(300px, 27vw, 380px);
+  height: clamp(340px, 52svh, 440px);
+  display: flex;
+  flex-direction: column;
+  padding: 30px 30px 32px;
+  color: var(--cream-text);
+  transform: translateY(var(--ty, 0px)) rotate(var(--rot, 0deg));
+}
+.ab-step::before {
+  /* the torn coloured paper */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c);
+  border-radius: 6px;
+  filter: url(#paper) drop-shadow(8px 12px 12px rgba(40, 15, 0, 0.22));
+}
+.ab-step-no {
+  font: 800 64px/0.9 var(--font-ui);
+  letter-spacing: -2px;
+  opacity: 0.45;
+}
+.ab-step-ico {
+  position: absolute;
+  right: 26px;
+  top: 30px;
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ab-step h3 {
+  margin-top: auto;
+  font: 800 30px/1.02 var(--font-ui);
+  letter-spacing: -1px;
+}
+.ab-step p {
+  margin-top: 12px;
+  font: 500 var(--fs-body-sm) / 1.45 var(--font-copy);
+  letter-spacing: -0.1px;
+  text-wrap: pretty;
+}
+.ab-progress {
+  display: grid;
+  gap: 10px;
+}
+.ab-progress-line {
+  position: relative;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(89, 31, 3, 0.14);
+  overflow: hidden;
+}
+.ab-progress-line i {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-heading);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+.ab-progress-dots {
+  display: flex;
+  justify-content: space-between;
+}
+.ab-progress-dots b {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f3e2d1;
+  box-shadow: inset 0 0 0 2px rgba(89, 31, 3, 0.3);
+  transition: background-color 250ms var(--ease-out), box-shadow 250ms var(--ease-out), scale 400ms var(--spring-bouncy);
+}
+.ab-progress-dots b.on {
+  background: var(--ink-heading);
+  box-shadow: none;
+  scale: 1.2;
+}
+
+/* Phones, and anyone who prefers less motion: the steps simply stack. */
+@media (max-width: 760px) {
+  .ab-process { height: auto; }
+  .ab-pin { position: static; height: auto; overflow: visible; padding-top: 72px; }
+  .ab-track { flex-direction: column; padding: 0 var(--gut); gap: 20px; transform: none !important; }
+  .ab-step { width: 100%; height: auto; min-height: 260px; transform: none; }
+  .ab-step h3 { margin-top: 28px; font-size: 26px; }
+  .ab-progress { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-process { height: auto; }
+  .ab-pin { position: static; height: auto; overflow: visible; }
+  .ab-track { flex-wrap: wrap; padding: 0 var(--gut); transform: none !important; }
+  .ab-step { transform: none; }
+  .ab-progress { display: none; }
+}
+
+/* ================= 3. Career path ================= */
+.ab-path {
+  padding: clamp(80px, 14svh, 160px) 0 clamp(60px, 10svh, 120px);
+}
+.ab-path .ab-head {
+  justify-items: center;
+  text-align: center;
+  margin-bottom: clamp(40px, 7svh, 80px);
+}
+.ab-path .ab-kicker { transform-origin: 50% 100%; }
+.ab-trail {
+  position: relative;
+  --side: 64px; /* gap between the trail and a card */
+}
+.ab-trail-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.ab-trail-base,
+.ab-trail-ink {
+  fill: none;
+  stroke-linecap: round;
+}
+.ab-trail-base {
+  stroke: rgba(89, 31, 3, 0.2);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 10;
+}
+.ab-trail-ink {
+  stroke: var(--ink-heading);
+  stroke-width: 3.5;
+}
+.ab-walker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: var(--ink-letter);
+  box-shadow: 0 0 0 5px rgba(245, 111, 60, 0.22);
+  will-change: transform;
+  z-index: 3;
+}
+.ab-walker img { display: none; }
+.ab-walker::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 111, 60, 0.5);
+  animation: ab-ping 2s var(--ease-out) infinite;
+}
+@keyframes ab-ping {
+  from { transform: scale(0.8); opacity: 1; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+.ab-stops {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(28px, 6svh, 64px);
+}
+.ab-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.ab-pin-dot {
+  position: absolute;
+  left: calc(50% + var(--wob, 0px));
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #f3e2d1;
+  box-shadow: inset 0 0 0 3px rgba(89, 31, 3, 0.35);
+  z-index: 2;
+  transition: background-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out), scale 500ms var(--spring-bouncy);
+}
+.ab-stop.is-on .ab-pin-dot {
+  background: var(--c-dot, var(--ink-heading));
+  box-shadow: 0 0 0 5px rgba(89, 31, 3, 0.12);
+  scale: 1.15;
+}
+.ab-stop-card {
+  position: relative;
+  isolation: isolate;
+  grid-column: 1;
+  justify-self: end;
+  width: min(440px, 100% - var(--side));
+  margin-right: var(--side);
+  padding: 22px 26px 24px;
+  color: var(--cream-text);
+  rotate: -1.2deg;
+  transition: opacity 600ms var(--ease-out), transform 800ms var(--spring-bouncy), filter 600ms var(--ease-out);
+}
+.ab-stop:nth-child(even) .ab-stop-card {
+  grid-column: 2;
+  justify-self: start;
+  margin: 0 0 0 var(--side);
+  rotate: 1.4deg;
+}
+.ab-stop-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c);
+  border-radius: 6px;
+  filter: url(#paper) drop-shadow(8px 12px 12px rgba(40, 15, 0, 0.2));
+}
+.js .ab-stop:not(.is-on) .ab-stop-card {
+  opacity: 0;
+  transform: translateX(calc(var(--from, -1) * 40px)) scale(0.96);
+  filter: blur(4px);
+}
+.ab-stop:nth-child(even) { --from: 1; }
+.ab-chip {
+  display: inline-block;
+  padding: 5px 11px 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  font: 600 13px/1.2 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ab-stop-card h3 {
+  margin-top: 12px;
+  font: 800 26px/1.05 var(--font-ui);
+  letter-spacing: -0.8px;
+  text-wrap: balance;
+}
+.ab-stop-card p {
+  margin-top: 8px;
+  font: 500 var(--fs-body-sm) / 1.45 var(--font-copy);
+  text-wrap: pretty;
+}
+.ab-logos {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--letter-bg);
+  border-radius: 6px;
+  width: fit-content;
+}
+.ab-logos img { width: auto; }
+.ab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: var(--letter-bg);
+  color: var(--ink-red);
+  font: 600 var(--fs-ctl) / 1 var(--font-ui);
+  letter-spacing: -0.4px;
+  text-decoration: none;
+  transition: translate 300ms var(--spring);
+}
+.ab-link img { filter: invert(14%) sepia(71%) saturate(4200%) hue-rotate(345deg) brightness(78%); transition: transform 300ms var(--spring-bouncy); }
+@media (hover: hover) and (pointer: fine) {
+  .ab-link:hover { translate: 0 -2px; }
+  .ab-link:hover img { transform: translate(2px, -2px); }
+}
+
+/* Phone: the trail runs down the left edge, every card on the right of it. */
+@media (max-width: 760px) {
+  .ab-path .ab-head { justify-items: start; text-align: left; }
+  .ab-path .ab-kicker { transform-origin: 0 100%; }
+  .ab-trail { --side: 0px; padding-left: 40px; }
+  .ab-stop { grid-template-columns: 1fr; }
+  .ab-pin-dot { left: calc(-40px + 14px + var(--wob, 0px)); }
+  .ab-stop-card,
+  .ab-stop:nth-child(even) .ab-stop-card {
+    grid-column: 1;
+    justify-self: stretch;
+    width: auto;
+    margin: 0;
+    padding: 20px 20px 22px;
+  }
+  .ab-stop { --from: 1; }
+  .ab-stop-card h3 { font-size: 23px; }
+}
+
+/* ================= 4. Away from the screen ================= */
+.ab-off {
+  padding: clamp(60px, 10svh, 120px) 0 clamp(80px, 14svh, 160px);
+  overflow: clip;
+}
+.ab-off-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+}
+.ab-off-text {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+.ab-off-text .ab-title { margin-bottom: 8px; }
+.ab-off-art {
+  position: relative;
+  aspect-ratio: 1 / 0.86;
+}
+.ab-off-art > * {
+  position: absolute;
+  transform: translateY(var(--drift, 0px));
+  will-change: transform;
+}
+.ab-mountains {
+  left: -6%;
+  right: -6%;
+  bottom: 8%;
+  width: 112%;
+  height: auto;
+  opacity: 0.32;
+}
+.ab-polaroid {
+  margin: 0;
+  padding: 10px 10px 0;
+  background: #fffdf8;
+  box-shadow: 0 16px 30px -14px rgba(60, 25, 5, 0.5), 0 1px 2px rgba(60, 25, 5, 0.2);
+  transition: rotate 500ms var(--spring-bouncy), scale 500ms var(--spring-bouncy), box-shadow 400ms var(--ease-out);
+}
+.ab-polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.ab-polaroid figcaption {
+  padding: 10px 4px 14px;
+  text-align: center;
+  font: 400 20px/1.05 var(--font-hand);
+  color: var(--ink-heading);
+}
+.ab-polaroid-back { padding: 7px 7px 26px; }
+.ab-off-art .p1 { left: 4%; top: 4%; width: 44%; rotate: -7deg; z-index: 1; }
+.ab-off-art .p2 { right: 4%; top: 16%; width: 42%; rotate: 6deg; z-index: 2; }
+.ab-chai { left: 34%; bottom: -2%; width: 30%; height: auto; z-index: 3; filter: drop-shadow(0 10px 12px rgba(60, 25, 5, 0.25)); }
+@media (hover: hover) and (pointer: fine) {
+  .ab-off-art .ab-polaroid:hover {
+    rotate: 0deg;
+    scale: 1.04;
+    z-index: 4;
+    box-shadow: 0 26px 40px -16px rgba(60, 25, 5, 0.55), 0 1px 2px rgba(60, 25, 5, 0.2);
+  }
+}
+
+/* ================= Tablet ================= */
+@media (max-width: 1279px) {
+  h1.ab-title { font-size: calc(var(--fs-title) * 1.18); }
+  .ab-hello-grid { gap: 48px; }
+  .ab-card-stage { width: min(420px, 100%); }
+  .ab-facts dd { font-size: 14px; }
+  .ab-me { --k: 0.96; }
+}
+/* Tall tablets: the intro sits near the top instead of floating in the middle of a tall screen */
+@media (max-width: 1279px) and (orientation: portrait) {
+  .ab-hello { min-height: 0; padding-top: calc(var(--topbar-room) + 72px); padding-bottom: 120px; }
+}
+/* Tablet portrait: one column, the card under the words */
+@media (max-width: 1023px) {
+  .ab-hello { min-height: 0; padding-bottom: 120px; }
+  .ab-hello-grid,
+  .ab-off-grid { grid-template-columns: 1fr; }
+  .ab-card-stage { width: min(460px, 100%); margin-top: 24px; }
+  .ab-off-art { width: min(560px, 100%); justify-self: center; }
+}
+
+/* ================= Phone ================= */
+@media (max-width: 760px) {
+  .ab-hello { padding: calc(var(--topbar-room) + 24px) 0 96px; }
+  .ab-hello-text { gap: 14px; }
+  .ab-actions { width: 100%; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .ab-actions .ft-btn { width: 100%; }
+  .ab-card-stage { width: 100%; aspect-ratio: auto; margin-top: 36px; }
+  .ab-id { position: relative; inset: auto; }
+  .ab-id-body { grid-template-columns: 1fr; justify-items: start; gap: 18px; padding: 18px 18px 30px; }
+  .ab-me { --k: 0.9; }
+  .ab-facts { gap: 12px 14px; }
+  .ab-id-stamp { width: 124px; right: 12px; bottom: -12px; }
+  .ab-polaroid-back { width: 96px; right: -6px; top: -30px; }
+  .ab-burst { left: -12px; top: -46px; width: 64px; }
+  .ab-scroll { display: none; }
+  .ab-off-art { aspect-ratio: 1 / 1.02; }
+  .ab-polaroid figcaption { font-size: 16px; }
+}
+/* Very narrow phones: facts in one column */
+@media (max-width: 360px) {
+  .ab-facts { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-scroll svg, .ab-walker::after { animation: none; }
+  .ab-id, .ab-stop-card, .ab-appear { transition: none; }
+  .js .ab-stop:not(.is-on) .ab-stop-card { opacity: 1; transform: none; filter: none; }
+  .ab-off-art > * { transform: none; }
+}

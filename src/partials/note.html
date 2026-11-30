@@ -1,0 +1,54 @@
+    <!-- Note sheet: write Pronoy a postcard -->
+    <dialog class="note-sheet" id="noteSheet" aria-labelledby="noteTitle">
+      <form class="ns" id="noteForm" novalidate>
+        <span class="ns-grab" aria-hidden="true"></span>
+        <header class="ns-head">
+          <div>
+            <h2 id="noteTitle">Send me a postcard</h2>
+            <p class="ns-sub">A photo, a hello, an idea, whatever you like.</p>
+          </div>
+          <button type="button" class="ns-close" data-close aria-label="Close">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+          </button>
+        </header>
+
+        <div class="pc" id="pc">
+          <div class="pc-card">
+            <div class="pc-photo" id="pcPhoto">
+              <label class="pc-pick" for="pcFile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8A1.5 1.5 0 0 1 10.5 3.5h3a1.5 1.5 0 0 1 1.2.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" /><circle cx="12" cy="12.5" r="3.4" /></svg>
+                <span class="pc-pick-t">Add a photo</span>
+                <span class="pc-pick-s">take one or choose from your library</span>
+              </label>
+              <input type="file" id="pcFile" accept="image/*" class="sr-only" />
+              <button type="button" class="pc-remove" id="pcRemove" hidden>Remove photo</button>
+            </div>
+            <div class="pc-write">
+              <svg class="pc-mark" viewBox="0 0 100 100" aria-hidden="true">
+                <defs><path id="pmArc" d="M18 50a32 32 0 1 1 64 0a32 32 0 1 1 -64 0" /></defs>
+                <circle cx="50" cy="50" r="44" /><circle cx="50" cy="50" r="26" />
+                <text><textPath href="#pmArc">PRONOY’S POSTBOX · SAY HELLO ·</textPath></text>
+                <text class="pm-date" x="50" y="54" text-anchor="middle" id="pmDate"></text>
+              </svg>
+              <label class="sr-only" for="pcMsg">Your note</label>
+              <textarea id="pcMsg" name="message" maxlength="400" rows="5" placeholder="Dear Pronoy,"></textarea>
+              <div class="pc-field">
+                <label for="pcName">from</label>
+                <input id="pcName" name="name" autocomplete="name" placeholder="your name" maxlength="60" />
+              </div>
+              <div class="pc-field">
+                <label for="pcEmail">reply to</label>
+                <input id="pcEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="email (optional)" maxlength="120" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="ns-error" id="noteError" role="alert" hidden></p>
+        <footer class="ns-foot">
+          <span class="ns-count" id="noteCount" aria-live="polite">0 / 400</span>
+          <button type="button" class="ns-btn ns-ghost" id="noteSave">Save a copy</button>
+          <button type="submit" class="ns-btn" id="noteSend">Post it</button>
+        </footer>
+      </form>
+    </dialog>

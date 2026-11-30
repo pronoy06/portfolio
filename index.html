@@ -33,64 +33,10 @@
       })();
     </script>
     <link rel="stylesheet" href="/src/styles/index.css" />
-    <!-- Visitor stats, only on the real site (not on this Mac or Vercel preview links).
-         Vercel Web Analytics: page views, no cookies. Microsoft Clarity: scroll, clicks,
-         recordings, with typed text and the postcard sheet masked in Clarity's settings. -->
-    <script>
-      (function () {
-        if (!/(^|\.)pronoyux\.in$/.test(location.hostname)) return;
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-        var v = document.createElement('script'); v.defer = true; v.src = '/_vercel/insights/script.js';
-        document.head.appendChild(v);
-        (function (c, l, a, r, i, t, y) {
-          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, 'clarity', 'script', 'zjkz9zj58k');
-      })();
-    </script>
+    <!-- @partial stats -->
   </head>
   <body>
-    <!-- Shared SVG filters. "rough" tears the edge of a box like hand-cut paper (Figma's texture effect). -->
-    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
-      <filter id="rough" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.24" numOctaves="3" seed="8718" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-      <!-- "paper": the torn edge plus Figma's fine cream speckle (card texture, 246:23946). -->
-      <filter id="paper" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.24" numOctaves="3" seed="8718" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.4167" numOctaves="3" seed="5238" stitchTiles="stitch" result="noise" />
-        <feColorMatrix in="noise" type="luminanceToAlpha" result="lum" />
-        <feComponentTransfer in="lum" result="speck"><feFuncA type="discrete" tableValues="1 0" /></feComponentTransfer>
-        <feComposite operator="in" in="speck" in2="shape" result="specks" />
-        <feFlood flood-color="#fffde7" flood-opacity="0.1" />
-        <feComposite operator="in" in2="specks" result="tint" />
-        <feMerge><feMergeNode in="shape" /><feMergeNode in="tint" /></feMerge>
-      </filter>
-      <!-- "grain": the buttons' texture (Figma CTA 283:15061): a fine rough edge on the stroke plus speckle in the fill. -->
-      <filter id="grain" x="-4%" y="-14%" width="108%" height="128%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="21" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="shape" />
-        <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="1" seed="7" result="noise" />
-        <feColorMatrix in="noise" type="saturate" values="0" result="mono" />
-        <feComponentTransfer in="mono" result="speck">
-          <feFuncR type="linear" slope="3" intercept="-1" />
-          <feFuncG type="linear" slope="3" intercept="-1" />
-          <feFuncB type="linear" slope="3" intercept="-1" />
-          <feFuncA type="linear" slope="0" intercept="1" />
-        </feComponentTransfer>
-        <feComposite operator="in" in="speck" in2="shape" result="specks" />
-        <!-- shape + small zero-centred noise: grain without darkening the colour -->
-        <feComposite operator="arithmetic" in="shape" in2="specks" k1="0" k2="1" k3="0.11" k4="-0.055" result="grained" />
-        <feComposite operator="in" in="grained" in2="shape" />
-      </filter>
-      <filter id="rough-lg" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="3274" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </svg>
+    <!-- @partial defs -->
 
     <!-- Loader: "namaste" over the mountains (Figma 237:10957). Plays once per visit; Esc, click or tap skips it. -->
     <div class="loader" id="loader" role="status" aria-label="Loading">
@@ -295,140 +241,11 @@
     <!-- Kind words: testimonial cards (src/sections/kind-words) -->
     <section class="kind-words" id="kind-words" aria-labelledby="kwTitle"></section>
 
-    <!-- Footer: an illustrated hill-town street (src/sections/footer) -->
-    <footer class="site-footer" id="footer">
-      <!-- Before you go (Figma 283:15056) -->
-      <div class="ft-cta" id="contact">
-        <p class="ft-kicker" data-reveal>before you go...</p>
-        <h2 class="ft-title" data-reveal="150">let's make something good together<img class="ft-zigzag" src="/assets/fd/doodle-zigzag.webp" alt="" aria-hidden="true" width="82" height="63" /></h2>
-        <p class="ft-sub" data-reveal="400">Have an idea, an opportunity, or just want to chat? My inbox is open.</p>
-        <div class="ft-actions">
-          <a class="ft-btn ft-write" href="#note" data-open-note>Write me <img src="/assets/fd/icon-arrow-up-right.svg" alt="" width="20" height="19" /></a>
-          <a class="ft-btn ft-resume" href="/resume.pdf" download>Download resume <svg viewBox="0 0 26 25" aria-hidden="true"><path d="M13 3v13m0 0-5-5m5 5 5-5M3 17v2.5A2.5 2.5 0 0 0 5.5 22h15a2.5 2.5 0 0 0 2.5-2.5V17" /></svg></a>
-          <a class="ft-btn ft-linkedin" href="https://www.linkedin.com/in/pronoysharma/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" /><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16" /></svg></a>
-        </div>
-      </div>
-      <div class="ft-scroll">
-        <div class="ft-frame">
-          <div class="ft-scene" id="ftScene">
-            <img
-              class="ft-base"
-              src="/assets/footer/street.webp"
-              width="2172"
-              height="724"
-              loading="lazy"
-              decoding="async"
-              alt="A quiet Himalayan hill-town street: a monastery on the rocks, a traveller with a camera, a deodar tree, a dog asleep under a bench, a chai seller at his stall, a two-storey house, the Hill Store with a scooter outside, and a temple bell in a stone arch. Sparrows and two monkeys sit on the telephone wires above, under a string of prayer flags, and pigeons peck at grain on the pavement."
-            />
-            <!-- The post box: opens the same note sheet as the hero's (src/sections/note) -->
-            <button class="postbox ft-postbox" id="ftPostbox" type="button" aria-label="Send Pronoy a note" aria-haspopup="dialog" aria-controls="noteSheet">
-              <span class="pb-art">
-                <img class="pb-img" src="/assets/postbox.webp" alt="" width="175" height="194" decoding="async" />
-                <span class="pb-slot" aria-hidden="true"><span class="pb-letter"></span></span>
-              </span>
-              <span class="pb-thanks" aria-hidden="true">thank you!</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="ft-bottom">
-        <p class="ft-copy">© 2026 Pronoy Sharma</p>
-        <a class="ft-top" href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" /></svg></a>
-      </div>
-    </footer>
+    <!-- @partial footer -->
 
-    <!-- Navigation (Figma 237:7985 desktop rail, 245:20002 / 237:8887 top bar) -->
-    <nav class="rail" id="rail" aria-label="Main">
-      <a class="tile" href="#top"><img src="/assets/fd/icon-home.svg" alt="" width="24" height="24" /><span class="tip">Home</span></a>
-      <a class="tile" href="#work"><img src="/assets/fd/icon-files.svg" alt="" width="24" height="24" /><span class="tip">Work</span></a>
-      <a class="tile" href="#kind-words"><img src="/assets/fd/icon-chat.svg" alt="" width="24" height="24" /><span class="tip">Kind words</span></a>
-      <a class="tile" href="#contact"><img src="/assets/fd/icon-mail.svg" alt="" width="24" height="24" /><span class="tip">Email</span></a>
-      <button class="tile sound-toggle" type="button" aria-pressed="true" aria-label="Sound">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="spk" d="M3.5 9.2c0-.7.5-1.2 1.2-1.2h2.6l4.1-3.4c.8-.6 1.9-.1 1.9.9v13c0 1-1.1 1.5-1.9.9l-4.1-3.4H4.7c-.7 0-1.2-.5-1.2-1.2z"/>
-              <g class="waves"><path d="M16.2 9.1a4.2 4.2 0 0 1 0 5.8"/><path d="M18.6 6.6a7.7 7.7 0 0 1 0 10.8"/></g>
-              <g class="mute"><path d="m16.5 9.5 5 5"/><path d="m21.5 9.5-5 5"/></g>
-            </svg>
-        <span class="tip">Sound on</span>
-      </button>
-    </nav>
+    <!-- @partial nav -->
 
-    <header class="topbar" aria-label="Site">
-      <button class="tile sound-toggle" type="button" aria-pressed="true" aria-label="Sound">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="spk" d="M3.5 9.2c0-.7.5-1.2 1.2-1.2h2.6l4.1-3.4c.8-.6 1.9-.1 1.9.9v13c0 1-1.1 1.5-1.9.9l-4.1-3.4H4.7c-.7 0-1.2-.5-1.2-1.2z"/>
-              <g class="waves"><path d="M16.2 9.1a4.2 4.2 0 0 1 0 5.8"/><path d="M18.6 6.6a7.7 7.7 0 0 1 0 10.8"/></g>
-              <g class="mute"><path d="m16.5 9.5 5 5"/><path d="m21.5 9.5-5 5"/></g>
-            </svg>
-      </button>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="Menu">
-        <img src="/assets/fd/icon-menu.svg" alt="" width="40" height="40" />
-      </button>
-    </header>
-    <div class="menu-sheet" id="menuSheet" hidden>
-      <nav aria-label="Menu">
-        <a href="#top">Home</a>
-        <a href="#work">Work</a>
-        <a href="#kind-words">Kind words</a>
-        <a href="#contact">Say hello</a>
-        <a href="/resume.pdf" download>Resume</a>
-      </nav>
-    </div>
-
-    <!-- Note sheet: write Pronoy a postcard -->
-    <dialog class="note-sheet" id="noteSheet" aria-labelledby="noteTitle">
-      <form class="ns" id="noteForm" novalidate>
-        <span class="ns-grab" aria-hidden="true"></span>
-        <header class="ns-head">
-          <div>
-            <h2 id="noteTitle">Send me a postcard</h2>
-            <p class="ns-sub">A photo, a hello, an idea, whatever you like.</p>
-          </div>
-          <button type="button" class="ns-close" data-close aria-label="Close">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
-          </button>
-        </header>
-
-        <div class="pc" id="pc">
-          <div class="pc-card">
-            <div class="pc-photo" id="pcPhoto">
-              <label class="pc-pick" for="pcFile">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8A1.5 1.5 0 0 1 10.5 3.5h3a1.5 1.5 0 0 1 1.2.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" /><circle cx="12" cy="12.5" r="3.4" /></svg>
-                <span class="pc-pick-t">Add a photo</span>
-                <span class="pc-pick-s">take one or choose from your library</span>
-              </label>
-              <input type="file" id="pcFile" accept="image/*" class="sr-only" />
-              <button type="button" class="pc-remove" id="pcRemove" hidden>Remove photo</button>
-            </div>
-            <div class="pc-write">
-              <svg class="pc-mark" viewBox="0 0 100 100" aria-hidden="true">
-                <defs><path id="pmArc" d="M18 50a32 32 0 1 1 64 0a32 32 0 1 1 -64 0" /></defs>
-                <circle cx="50" cy="50" r="44" /><circle cx="50" cy="50" r="26" />
-                <text><textPath href="#pmArc">PRONOY’S POSTBOX · SAY HELLO ·</textPath></text>
-                <text class="pm-date" x="50" y="54" text-anchor="middle" id="pmDate"></text>
-              </svg>
-              <label class="sr-only" for="pcMsg">Your note</label>
-              <textarea id="pcMsg" name="message" maxlength="400" rows="5" placeholder="Dear Pronoy,"></textarea>
-              <div class="pc-field">
-                <label for="pcName">from</label>
-                <input id="pcName" name="name" autocomplete="name" placeholder="your name" maxlength="60" />
-              </div>
-              <div class="pc-field">
-                <label for="pcEmail">reply to</label>
-                <input id="pcEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="email (optional)" maxlength="120" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p class="ns-error" id="noteError" role="alert" hidden></p>
-        <footer class="ns-foot">
-          <span class="ns-count" id="noteCount" aria-live="polite">0 / 400</span>
-          <button type="button" class="ns-btn ns-ghost" id="noteSave">Save a copy</button>
-          <button type="submit" class="ns-btn" id="noteSend">Post it</button>
-        </footer>
-      </form>
-    </dialog>
+    <!-- @partial note -->
 
     <script type="module" src="/src/main.js"></script>
   </body>
