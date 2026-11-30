@@ -14,6 +14,12 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const root = document.documentElement;
 let lenis = null;
 
+/* Things that move with the scroll can run in the same frame Lenis moves the page. */
+const scrollSubs = new Set();
+export function onSmoothScroll(fn) {
+  scrollSubs.add(fn);
+}
+
 function start() {
   if (lenis || reduce.matches) return;
   lenis = new Lenis({
@@ -24,6 +30,7 @@ function start() {
     allowNestedScroll: true, // a scrollable box (the postcard sheet) scrolls itself
     autoRaf: true,
   });
+  lenis.on('scroll', () => scrollSubs.forEach((fn) => fn()));
   hold();
 }
 function end() {

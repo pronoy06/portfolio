@@ -13,6 +13,7 @@ import { Spring, tick } from '../../core/spring.js';
 import { play } from '../../core/sound.js';
 import { hideLines, revealLines, onFirstView } from '../../core/reveal.js';
 import { loaderDone } from '../loader/loader.js';
+import { onSmoothScroll } from '../../core/smooth.js';
 
 const section = document.getElementById('work');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -184,22 +185,20 @@ function update() {
     let tilt = 0;
     let scale = 1;
     let opacity = 1;
-    let blur = 0;
     if (d >= 0) {
       y = Math.min(d, DEPTH) * pk;
       opacity = d > DEPTH ? Math.max(0, 1 - (d - DEPTH)) : 1; // the next card back fades in as a slot opens
     } else {
-      // Frame 3: the top card lifts up towards you and away, softening as it goes.
+      // Frame 3: the top card lifts up towards you and away, fading as it goes.
+      // (No blur: blurring a whole card every frame made phones repaint it, torn edges and all.)
       const t = Math.min(-d, 1);
       y = -t * (cardH * 0.55 + base);
       tilt = -t * 12;
       scale = 1 + t * 0.07;
       opacity = t < 0.35 ? 1 : Math.max(0, 1 - (t - 0.35) / 0.55);
-      blur = t * 6;
     }
     el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotateX(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
     el.style.opacity = opacity.toFixed(3);
-    el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : '';
     el.style.visibility = opacity < 0.01 ? 'hidden' : '';
   });
 
@@ -225,7 +224,23 @@ addEventListener(
   },
   { passive: true }
 );
-addEventListener('resize', () => requestAnimationFrame(layout));
+/* With smooth wheel scrolling, move the cards in the same frame as the scroll itself, so they
+   never trail a frame behind the pinned deck. */
+onSmoothScroll(() => {
+  userScrolled = true;
+  if (frame) cancelAnimationFrame(frame);
+  update();
+});
+/* Phones resize every time the address bar slides in or out. Re-measuring then made the cards
+   jump mid-scroll, so only a real change (width, rotation, a big height change) re-lays them out. */
+let lastW = innerWidth;
+let lastH = innerHeight;
+addEventListener('resize', () => {
+  if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
+  lastW = innerWidth;
+  lastH = innerHeight;
+  requestAnimationFrame(layout);
+});
 document.fonts?.ready.then(layout);
 
 function setMode() {

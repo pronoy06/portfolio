@@ -738,10 +738,22 @@ addEventListener('keydown', (e) => e.key === 'Escape' && setFolder(false));
 
 fitStage();
 let resizeRaf = 0;
+/* Phones fire "resize" each time the address bar slides in or out while you scroll. Rescaling
+   the whole postcard scene then meant redrawing all of it mid-scroll, so a height-only change
+   that small is ignored. A new width, a rotation or a real height change still refits it. */
+let lastW = innerWidth;
+let lastH = innerHeight;
 addEventListener('resize', () => {
+  if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
+  lastW = innerWidth;
+  lastH = innerHeight;
   cancelAnimationFrame(resizeRaf);
   resizeRaf = requestAnimationFrame(fitStage);
 });
+
+/* The chai steam and the prayer flags loop forever. Pause them once the postcard has scrolled
+   away, so the phone isn't redrawing them behind the rest of the page. */
+new IntersectionObserver(([en]) => $('#top').classList.toggle('away', !en.isIntersecting)).observe($('#top'));
 
 const ready = Promise.all([
   reduceMotion.matches ? Promise.resolve() : inlinePattern(),

@@ -8,8 +8,11 @@
  */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const FROM = { opacity: 0, filter: 'blur(4px)', transform: 'translateY(16px)' };
-const TO = { opacity: 1, filter: 'blur(0px)', transform: 'none' };
+// Touch screens skip the blur: dozens of words blurring at once while the page scrolls is heavy
+// for a phone, and the rise and fade still read the same.
+const soft = !matchMedia('(hover: none)').matches;
+const FROM = soft ? { opacity: 0, filter: 'blur(4px)', transform: 'translateY(16px)' } : { opacity: 0, transform: 'translateY(16px)' };
+const TO = soft ? { opacity: 1, filter: 'blur(0px)', transform: 'none' } : { opacity: 1, transform: 'none' };
 const EASE = 'cubic-bezier(0.12, 0.23, 0.5, 1)';
 const SKIP = new Set(['IMG', 'BR', 'SVG', 'PICTURE', 'VIDEO', 'CANVAS']);
 

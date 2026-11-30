@@ -214,6 +214,15 @@
 @media (max-width: 760px) and (orientation: portrait) {
   .topbar { padding-left: 20px; padding-right: 20px; }
 }
+/* On touch screens the bar sits over a page that's scrolling, and blurring what's behind it
+   every frame is heavy for a phone. A near-solid paper colour looks the same and costs nothing. */
+@media (hover: none) {
+  .topbar.scrolled {
+    background: rgba(248, 234, 221, 0.97);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .menu-sheet { animation: none; }

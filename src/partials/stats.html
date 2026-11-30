@@ -1,6 +1,8 @@
     <!-- Visitor stats, only on the real site (not on this Mac or Vercel preview links).
          Vercel Web Analytics: page views, no cookies. Microsoft Clarity: scroll, clicks,
-         recordings, with typed text and the postcard sheet masked in Clarity's settings. -->
+         recordings, with typed text and the postcard sheet masked in Clarity's settings.
+         Clarity waits until the page has loaded and the browser is idle, so its ~150 ms of
+         start-up work never competes with the postcard's entrance. -->
     <script>
       (function () {
         if (!/(^|\.)pronoyux\.in$/.test(location.hostname)) return;
@@ -9,8 +11,13 @@
         document.head.appendChild(v);
         (function (c, l, a, r, i, t, y) {
           c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          var go = function () {
+            t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          };
+          var later = function () { (c.requestIdleCallback || function (f) { setTimeout(f, 1500); })(go, { timeout: 4000 }); };
+          if (l.readyState === 'complete') setTimeout(later, 2000);
+          else c.addEventListener('load', function () { setTimeout(later, 2000); });
         })(window, document, 'clarity', 'script', 'zjkz9zj58k');
       })();
     </script>
