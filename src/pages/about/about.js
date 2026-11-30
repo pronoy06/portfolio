@@ -195,11 +195,12 @@ function drawTrail() {
   ink.style.strokeDashoffset = `${total - s.l}`;
   walker.style.transform = `translate(${s.x}px, ${s.y}px)`;
   walker.style.opacity = s.l > 2 && s.l < total - 2 ? 1 : 0;
+  // A stop lights up when the line reaches it and goes out again when you scroll back past it.
   stops.forEach((st, i) => {
-    if (!st.classList.contains('is-on') && dotY[i] <= s.y + 4) {
-      st.classList.add('is-on');
-      play('flick', { gain: 0.6 });
-    }
+    const on = dotY[i] <= s.y + 4;
+    if (on === st.classList.contains('is-on')) return;
+    st.classList.toggle('is-on', on);
+    if (on) play('flick', { gain: 0.6 });
   });
 }
 

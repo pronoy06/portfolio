@@ -10,17 +10,20 @@
  */
 
 .about-page {
-  --gut: 128px; /* clears the nav rail on the left */
-  --max: 1120px;
+  --gut: 40px;
+  /* The content column is 1072px wide, as in the Figma frame. */
+  --max: 1072px;
   --ab-copy: #6b3a22;
   --topbar-room: 0px;
   overflow-x: clip;
 }
-@media (min-width: 1680px) {
-  .about-page { --max: 1260px; }
+@media (min-width: 1280px) {
+  /* The rail moves in on short screens (it scales with --stage-scale). Its right edge is at
+     50vw - 635px * scale, so the column narrows only when it would come within 32px of it. */
+  .about-page { --max: min(1072px, 1270px * var(--stage-scale, 1) - 64px); }
 }
 @media (max-width: 1279px) {
-  .about-page { --gut: 40px; --topbar-room: 76px; }
+  .about-page { --topbar-room: 76px; }
 }
 @media (max-width: 760px) {
   .about-page { --gut: 20px; --topbar-room: 70px; }
@@ -29,10 +32,6 @@
 .ab-wrap {
   width: min(var(--max), 100% - 2 * var(--gut));
   margin-inline: auto;
-}
-@media (min-width: 1280px) {
-  /* The rail is on the left, so keep the content centred in what's left beside it. */
-  .ab-wrap { width: min(var(--max), 100% - var(--gut) - 64px); margin-left: max(var(--gut), (100% - var(--max)) / 2); }
 }
 
 /* ---------- Shared type ---------- */
@@ -315,24 +314,22 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   display: flex;
   align-items: center;
 }
-@media (min-width: 1280px) {
-  /* Cards fade out just before they slide under the nav rail. */
-  .ab-track-view {
-    -webkit-mask-image: linear-gradient(to right, transparent calc(50vw - 640px * var(--stage-scale, 1)), #000 calc(50vw - 560px * var(--stage-scale, 1)));
-    mask-image: linear-gradient(to right, transparent calc(50vw - 640px * var(--stage-scale, 1)), #000 calc(50vw - 560px * var(--stage-scale, 1)));
-  }
+/* The cards live inside the content column: they fade in at its right edge and fade out at its
+   left edge the same way, so they never reach the nav rail. */
+.ab-track-view {
+  --edge: max(var(--gut), (100% - var(--max)) / 2);
+  --fade: min(40px, var(--edge) - 8px);
+  -webkit-mask-image: linear-gradient(to right, transparent calc(var(--edge) - var(--fade)), #000 var(--edge), #000 calc(100% - var(--edge)), transparent calc(100% - var(--edge) + var(--fade)));
+  mask-image: linear-gradient(to right, transparent calc(var(--edge) - var(--fade)), #000 var(--edge), #000 calc(100% - var(--edge)), transparent calc(100% - var(--edge) + var(--fade)));
 }
 .ab-track {
   list-style: none;
   margin: 0;
   display: flex;
   gap: 32px;
-  padding-left: max(var(--gut), (100vw - var(--max)) / 2);
-  padding-right: 12vw;
+  /* Same inset both sides, so the first card starts and the last card ends on the column edges. */
+  padding-inline: max(var(--gut), (100vw - var(--max)) / 2);
   will-change: transform;
-}
-@media (min-width: 1280px) {
-  .ab-track { padding-left: max(var(--gut), (100vw - var(--max)) / 2); }
 }
 .ab-step {
   position: relative;
@@ -424,6 +421,7 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
 @media (max-width: 760px) {
   .ab-process { height: auto; }
   .ab-pin { position: static; height: auto; overflow: visible; padding-top: 72px; }
+  .ab-track-view { -webkit-mask-image: none; mask-image: none; }
   .ab-track { flex-direction: column; padding: 0 var(--gut); gap: 20px; transform: none !important; }
   .ab-step { width: 100%; height: auto; min-height: 260px; transform: none; }
   .ab-step h3 { margin-top: 28px; font-size: 26px; }
@@ -432,7 +430,8 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
 @media (prefers-reduced-motion: reduce) {
   .ab-process { height: auto; }
   .ab-pin { position: static; height: auto; overflow: visible; }
-  .ab-track { flex-wrap: wrap; padding: 0 var(--gut); transform: none !important; }
+  .ab-track-view { -webkit-mask-image: none; mask-image: none; }
+  .ab-track { flex-wrap: wrap; padding: 0 max(var(--gut), (100vw - var(--max)) / 2); transform: none !important; }
   .ab-step { transform: none; }
   .ab-progress { display: none; }
 }
@@ -559,6 +558,9 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   filter: url(#paper) drop-shadow(8px 12px 12px rgba(40, 15, 0, 0.2));
 }
 .js .ab-stop:not(.is-on) .ab-stop-card {
+  /* Going back up, the card slips away a little quicker than it arrived. */
+  transition-duration: 380ms, 420ms, 380ms;
+  transition-timing-function: var(--ease-out);
   opacity: 0;
   transform: translateX(calc(var(--from, -1) * 40px)) scale(0.96);
   filter: blur(4px);
