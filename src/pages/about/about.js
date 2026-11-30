@@ -15,6 +15,19 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 document.documentElement.classList.add('js');
+
+/* Back: if you came here from the home page, go back to exactly where you were on it. */
+$('#abBack')?.addEventListener('click', (e) => {
+  let fromHome = false;
+  try {
+    const ref = new URL(document.referrer);
+    fromHome = ref.origin === location.origin && !ref.pathname.startsWith('/about');
+  } catch {}
+  if (fromHome && history.length > 1) {
+    e.preventDefault();
+    history.back();
+  }
+});
 watchReveals(Promise.resolve());
 
 const bounce = supportsLinear ? springEasing({ damping: 0.62, response: 0.55 }) : { easing: 'cubic-bezier(.34,1.4,.64,1)', duration: 700 };

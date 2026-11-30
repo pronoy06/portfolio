@@ -140,6 +140,7 @@ function intro() {
   play(o('postbox'), { opacity: 0, transform: 'translate(40px, 60px) rotate(8deg) scale(0.92)' }, { delay: 760, curve: 'bouncy' });
   play(o('flags'), { opacity: 0, transform: 'translate(-24px, -50px) rotate(-7deg)' }, { delay: 560, curve: 'bouncy' });
   play(o('strip'), { opacity: 0, transform: 'translateY(26px)', clipPath: 'inset(0 100% 0 0)' }, { delay: 660 });
+  play(o('social'), { opacity: 0, transform: 'translateY(14px)' }, { delay: 1100, curve: 'soft' });
   play(o('resume'), { opacity: 0, transform: 'translateY(20px) rotate(8deg) scale(0.8)' }, { delay: 900, curve: 'bouncy' });
   play(o('folder'), { opacity: 0, transform: 'scale(0.55) rotate(-12deg)' }, { delay: 860, curve: 'bouncy' });
   // Handwriting: wipe the hint on left→right, then draw the arrow from its tail to its head.

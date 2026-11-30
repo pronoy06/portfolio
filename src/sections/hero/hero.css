@@ -65,6 +65,7 @@
 #folder { --cx: 1174.22; --cy: 367.18; }
 #folder .rot { --r: 15.79deg; }
 #strip { --cx: 711; --cy: 597.5; }
+#social { --cx: 720.5; --cy: 669; } /* Figma 339:174: centred, 25px under the strip */
 #chai { --cx: 1087; --cy: 594; }
 #flags { --cx: 384.45; --cy: 296.31; }
 #flags .rot { --r: -19.64deg; }
@@ -82,11 +83,49 @@
 #tap { z-index: 5; }
 #folder { z-index: 6; }
 #strip { z-index: 7; }
+#social { z-index: 7; }
 #chai { z-index: 8; }
 #flags { z-index: 9; }
 #arrow { z-index: 11; }
 #resume { z-index: 7; }
 #postbox { z-index: 8; }
+
+/* ---------- github · linkedIn (Figma 339:174; the footer uses the same row) ---------- */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 24px/0.843 var(--font-ui);
+  letter-spacing: -0.48px;
+  color: var(--ink-red);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: translate 300ms var(--spring-bouncy);
+}
+.social img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  transition: rotate 300ms var(--spring-bouncy);
+}
+.social a:focus-visible {
+  outline: 2px solid var(--ink-red);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .social a:hover {
+    translate: 0 -2px;
+  }
+  .social a:hover img {
+    rotate: -8deg;
+  }
+}
 
 /* ---------- Polaroids ---------- */
 
@@ -443,9 +482,9 @@ span.pattern svg {
 }
 .letter {
   /* Figma "inside letter" (283:15159): 571 × 446, centred over the 615px envelope */
-  /* The content (drawing at 26px down to the buttons at 348px) is moved down by this much so
-     the space above and below it is even (62px each). The close button stays put. */
-  --letter-drop: 36px;
+  /* The content (drawing at 26px down to the buttons at 372px) is moved down by this much so
+     the space above and below it is even (50px each). The close button stays put. */
+  --letter-drop: 24px;
   position: absolute;
   left: 22px;
   top: 1600px; /* = the clip's offset above, so the letter starts at the envelope's top */
@@ -512,6 +551,39 @@ span.pattern svg {
 .letter-body p + p {
   margin-top: 13px;
 }
+/* "Read more about me →": a plain text link under the paragraphs, to the About page */
+.letter-body .letter-more {
+  margin-top: 14px;
+}
+.letter-more a {
+  /* The fade-in wraps each word in its own box, which breaks a text underline into pieces,
+     so the line is a border under the whole link. */
+  display: inline-block;
+  line-height: 1.15;
+  padding-bottom: 1px;
+  border-bottom: 1px solid currentColor;
+  color: var(--ink-red);
+  font-weight: 600;
+  text-decoration: none;
+  transition: padding-bottom 200ms var(--ease-out);
+}
+.letter-more a span {
+  display: inline-block;
+  transition: translate 300ms var(--spring-bouncy);
+}
+@media (hover: hover) and (pointer: fine) {
+  .letter-more a:hover {
+    padding-bottom: 4px;
+  }
+  .letter-more a:hover span {
+    translate: 3px 0;
+  }
+}
+.letter-more a:focus-visible {
+  outline: 2px solid var(--ink-red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
 /* The little drawing of Pronoy: blinks now and then; hover (or tap) the drawing itself and
    he laughs and says "Hi!". */
@@ -576,7 +648,7 @@ span.pattern svg {
 .letter-actions {
   position: absolute;
   left: 30px;
-  top: calc(322px + var(--letter-drop));
+  top: calc(346px + var(--letter-drop)); /* under "Read more about me" */
   display: flex;
   align-items: flex-end;
   gap: 9.5px;
@@ -621,21 +693,6 @@ span.pattern svg {
 .btn-hello img {
   width: 11px;
   height: 11px;
-}
-.btn-linkedin {
-  color: var(--ink-red);
-}
-.btn-linkedin svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.btn-linkedin:hover {
-  --btn-bg: rgba(152, 13, 25, 0.06);
 }
 .letter-btn:hover {
   translate: 0 -2px;
@@ -753,19 +810,23 @@ span.pattern svg {
 .letter-phone .letter-body p + p {
   margin-top: calc(12 * var(--u));
 }
+.letter-phone .letter-body .letter-more {
+  margin-top: calc(14 * var(--u));
+}
+.letter-phone .letter-more a {
+  padding-bottom: calc(1 * var(--u));
+  border-bottom-width: calc(1 * var(--u));
+}
 .letter-phone .letter-actions {
   position: relative;
   left: auto;
   top: auto;
-  /* View my work across the top, Say hello and LinkedIn side by side under it */
+  /* View my work and Say hello side by side, the same width */
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-self: stretch;
   margin-top: calc(24 * var(--u));
   gap: calc(10 * var(--u));
-}
-.letter-phone .btn-work {
-  grid-column: 1 / -1;
 }
 .letter-phone .letter-btn {
   justify-content: center;
@@ -1345,6 +1406,7 @@ span.pattern svg {
   #tap { --cx: 992.6; --cy: 252.4; }
   #folder { --cx: 1053.2; --cy: 371.2; }
   #strip { --cx: 597; --cy: 601.5; }
+  #social { --cx: 606.5; --cy: 673; }
   #chai { --cx: 944.5; --cy: 588; --s: 0.883; }
   #flags { --cx: 263.4; --cy: 300.3; }
   #arrow { --cx: 940.2; --cy: 239; }
@@ -1368,6 +1430,23 @@ span.pattern svg {
   #chai { --cx: 346.5; --cy: 636.5; --s: 0.488; }
   #postbox { --cx: 67.9; --cy: 639.9; --s: 0.451; }
   #strip { --cx: 195.5; --cy: 744.3; }
+  /* No room under the taller phone strip: just the two icons, side by side, in the gap
+     between the post box and the chai. The words stay for screen readers. */
+  #social { --cx: 197; --cy: 648; }
+  .hero-social {
+    gap: 20px;
+  }
+  .hero-social a {
+    padding: 6px; /* a comfortable tap target around each icon */
+  }
+  .hero-social .social-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   /* Not part of the phone composition */
   #folder,
   #photo1,

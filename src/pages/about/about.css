@@ -751,3 +751,61 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   .js .ab-stop:not(.is-on) .ab-stop-card { opacity: 1; transform: none; filter: none; }
   .ab-off-art > * { transform: none; }
 }
+
+/* ---------- Back button, top left ---------- */
+/* A paper tile like the nav's. Desktop: in line with the rail, near the top of the screen.
+   Tablet and phone: the top bar's left corner (the sound button moves one place right). */
+.ab-back {
+  position: fixed;
+  z-index: 41; /* over the top bar */
+  left: calc(50vw + (45px - 720px) * var(--stage-scale, 1));
+  top: calc(30px * var(--stage-scale, 1) + env(safe-area-inset-top));
+  transform: scale(var(--stage-scale, 1));
+  transform-origin: 0 0;
+  transition: opacity 300ms var(--ease-out), transform 380ms var(--spring-bouncy);
+}
+.ab-back svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 300ms var(--spring-bouncy);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ab-back:hover {
+    transform: scale(var(--stage-scale, 1)) rotate(-4deg);
+  }
+  .ab-back:hover svg {
+    translate: -3px -0.5px;
+  }
+}
+.ab-back:focus-visible {
+  outline: 2px solid var(--ink-red);
+  outline-offset: 4px;
+}
+/* Over the footer street the navigation steps aside, and so does this. */
+.nav-away .ab-back {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 1279px) {
+  .ab-back {
+    left: 31px;
+    transform: none;
+  }
+  .ab-back:hover {
+    transform: none;
+  }
+  .about-page .topbar {
+    padding-left: calc(31px + 40px + 14px);
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .ab-back {
+    left: 20px;
+  }
+  .about-page .topbar {
+    padding-left: calc(20px + 40px + 14px);
+  }
+}

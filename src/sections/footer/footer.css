@@ -197,8 +197,7 @@
   height: 20px;
   transition: transform 300ms var(--spring-bouncy);
 }
-.ft-resume,
-.ft-linkedin {
+.ft-resume {
   --btn-bg: #f9ebdd;
   color: var(--ink-red);
 }
@@ -218,11 +217,18 @@
   .ft-write:hover { --btn-bg: #ad1420; }
   .ft-write:hover img { transform: translate(2px, -2px); }
   .ft-resume:hover svg { transform: translateY(2px); }
-  .ft-linkedin:hover svg { transform: rotate(-8deg) scale(1.08); }
 }
 .ft-btn:active {
   translate: 0 0;
   transition-duration: 80ms;
+}
+/* github · linkedIn under the buttons (Figma 339:214); the row itself is styled in hero.css */
+.ft-social {
+  /* The street below is pulled up into this space; keep the links above it so they can be clicked */
+  position: relative;
+  z-index: 2;
+  justify-content: center;
+  margin-top: clamp(24px, 5svh, 58px);
 }
 .ft-btn:focus-visible {
   outline: 2px solid var(--ink-red);
@@ -328,6 +334,14 @@
     max-width: 372px;
     font-size: var(--fs-ctl);
     letter-spacing: -0.24px;
+  }
+  .ft-social a {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .ft-social img {
+    width: 28px;
+    height: 28px;
   }
   .ft-actions {
     /* Stacked, all the same width */
