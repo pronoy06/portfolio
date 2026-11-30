@@ -92,7 +92,7 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   min-height: 100svh;
   display: grid;
   align-items: center;
-  padding: calc(var(--topbar-room) + 48px) 0 96px;
+  padding: calc(var(--topbar-room) + 64px) 0 140px; /* room for the scroll hint under the buttons */
 }
 .ab-hello-grid {
   display: grid;
