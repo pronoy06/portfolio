@@ -165,6 +165,7 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   grid-template-columns: auto minmax(0, 1fr);
   gap: 20px;
   padding: 20px 22px 18px;
+  transform-style: preserve-3d;
 }
 .ab-facts {
   margin: 0;
@@ -187,12 +188,17 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   letter-spacing: -0.2px;
   color: var(--ink-heading);
 }
+.ab-id-body > .ab-me { grid-column: 1; grid-row: 1; }
+.ab-id-body > .ab-facts { grid-column: 2; grid-row: 1 / span 2; }
+/* The stamp sits under the drawing of Pronoy, at the same angle. */
 .ab-id-stamp {
-  position: absolute;
-  right: 18px;
-  bottom: -14px;
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: center;
+  position: relative;
   width: 150px;
   height: auto;
+  margin-top: 6px;
   rotate: -9deg;
   transform: translateZ(30px);
 }
@@ -735,7 +741,8 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   .ab-id-body { grid-template-columns: 1fr; justify-items: start; gap: 18px; padding: 18px 18px 30px; }
   .ab-me { --k: 0.9; }
   .ab-facts { gap: 12px 14px; }
-  .ab-id-stamp { width: 124px; right: 12px; bottom: -12px; }
+  .ab-id-body > .ab-facts { grid-column: 1; grid-row: 3; }
+  .ab-id-stamp { width: 124px; justify-self: start; margin: 2px 0 4px 6px; }
   .ab-polaroid-back { width: 96px; right: -6px; top: -30px; }
   .ab-burst { left: -12px; top: -46px; width: 64px; }
   .ab-scroll { display: none; }
