@@ -428,10 +428,23 @@
 .note-toast::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
   z-index: -1;
   background: var(--letter-bg);
-  filter: url(#rough) drop-shadow(0 10px 18px rgba(60, 30, 10, 0.22));
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}
+.note-toast::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  box-shadow: 0 10px 18px rgba(60, 30, 10, 0.22);
+  pointer-events: none;
 }
 .note-toast.show {
   translate: -50% 0;

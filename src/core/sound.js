@@ -38,9 +38,12 @@ function audio() {
   return ctx;
 }
 
-// Browsers only allow audio after the visitor interacts, so wake it on the first touch or key.
+// Browsers only allow audio after the visitor interacts, so wake it on the first tap, click or key.
+// Not on pointerdown: a finger that starts a scroll fires that too, and starting the audio system
+// mid-scroll froze Safari (and so every iPad) for whole seconds. A scroll ends in pointercancel,
+// so pointerup only comes from a real tap.
 const unlock = () => enabled && audio();
-addEventListener('pointerdown', unlock, { capture: true, passive: true });
+addEventListener('pointerup', unlock, { capture: true, passive: true });
 addEventListener('keydown', unlock, { capture: true });
 
 /* ---------- Building blocks ---------- */
@@ -214,7 +217,9 @@ const recipes = {
 /* ---------- API ---------- */
 
 export function play(name, { delay = 0, gain } = {}) {
-  if (!enabled || !recipes[name]) return;
+  // Until the visitor has tapped or pressed a key there is no audio yet, and sounds that come
+  // from scrolling (the work cards' flick) must not start it: they'd be silent anyway.
+  if (!enabled || !recipes[name] || !ctx) return;
   if (!audio()) return;
   const go = () => recipes[name](ctx.currentTime + 0.005 + delay / 1000, gain);
   // The very first sound can arrive while the context is still waking up.

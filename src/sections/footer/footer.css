@@ -178,11 +178,18 @@
 .ft-btn::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear-fine) * -1);
   z-index: -1;
   background: var(--btn-bg);
-  border: 1.4px solid var(--ink-red);
-  filter: url(#grain);
+  background-image: var(--grain);
+  background-size: var(--grain-tile);
+  border: calc(1.4px + var(--tear-fine) * 1.25) solid var(--ink-red);
+  -webkit-mask: var(--torn-fine);
+  mask: var(--torn-fine);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
   transition: background-color 200ms var(--ease-out);
 }
 .ft-write {

@@ -119,10 +119,15 @@
 /* The coloured paper, torn at the edges. Kept on its own layer so the text stays sharp. */
 .wcard-paper {
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
   border-radius: 16px;
   background: linear-gradient(var(--c), var(--c2));
-  filter: url(#rough); /* torn edge only, no speckle */
+  -webkit-mask: var(--torn);
+  mask: var(--torn); /* torn edge only, no speckle (see Paper in base.css) */
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
 }
 
 .wcard-head {
@@ -147,10 +152,15 @@
 .wchip::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
   z-index: -1;
   background: #fff;
-  filter: url(#rough);
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
 }
 .wchip-logo {
   width: 19.3px;
@@ -220,10 +230,15 @@
 .wcard-shot::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
   z-index: -1;
   background: #fffdfb;
-  filter: url(#rough);
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
 }
 .wcard-shot img,
 .wcard-shot video {
@@ -259,7 +274,12 @@
   z-index: -1;
   border: 3px solid currentColor;
   border-radius: 6px;
-  filter: url(#rough);
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
 }
 .wcard-soon::before {
   inset: 0;

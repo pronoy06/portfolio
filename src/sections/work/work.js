@@ -197,7 +197,12 @@ function update() {
       scale = 1 + t * 0.07;
       opacity = t < 0.35 ? 1 : Math.max(0, 1 - (t - 0.35) / 0.55);
     }
-    el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotateX(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+    // A card resting in the stack stays flat: Safari draws a card in 3D slightly differently, and
+    // left a faint ghost around the torn paper. Only a card on its way out tilts and grows.
+    el.style.transform =
+      d < 0
+        ? `translate3d(0, ${y.toFixed(1)}px, 0) rotateX(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`
+        : `translate3d(0, ${y.toFixed(1)}px, 0)`;
     el.style.opacity = opacity.toFixed(3);
     el.style.visibility = opacity < 0.01 ? 'hidden' : '';
   });

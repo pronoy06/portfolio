@@ -117,18 +117,32 @@
 /* The torn paper behind each face; the filter stays off the text. */
 .kw-paper {
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
   z-index: -1;
-  background: var(--c);
-  /* Figma card effects: torn edge, cream speckle, shadow 13.6 / 14.7 / 14 at 25% */
-  filter: url(#paper) drop-shadow(13.6px 14.7px 14px rgba(0, 0, 0, 0.25));
+  background: var(--speck) 0 0 / var(--tile), var(--c);
+  /* Figma card effects: torn edge, cream speckle (see Paper in base.css)… */
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
 }
 .kw-face {
   isolation: isolate;
 }
+/* …and the shadow, 13.6 / 14.7 / 14 at 25%, under the paper (the mask would clip it) */
+.kw-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  box-shadow: 13.6px 14.7px 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
 .kw-back .kw-paper {
-  background: var(--letter-bg);
-  border: 11.3px solid var(--c);
+  background: var(--speck) 0 0 / var(--tile), var(--letter-bg);
+  border: calc(11.3px + var(--tear)) solid var(--c);
 }
 
 /* Front: who said it, then the start of the note */
@@ -250,6 +264,8 @@
 .kw-scraps {
   position: relative;
   margin: 0 -16px;
+  /* one shadow for the whole row of scraps (each scrap is masked, so it can't carry its own) */
+  filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.14));
 }
 .kw-scraps span {
   position: absolute;
@@ -258,9 +274,14 @@
   z-index: var(--z, 0);
   width: var(--w);
   height: calc(var(--scrap-h) * 2);
-  background: var(--c);
+  background: var(--speck) 0 0 / var(--tile), var(--c);
   rotate: var(--r);
-  filter: url(#paper) drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.14));
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
 }
 
 /* ---------- Tablet ---------- */

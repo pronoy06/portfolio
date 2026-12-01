@@ -505,11 +505,25 @@ span.pattern svg {
 /* Cream card with a torn orange edge. The filter sits on its own layer so the text stays sharp. */
 .letter-paper {
   position: absolute;
-  inset: 0;
-  border: 8px solid var(--ink-letter);
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
+  border: calc(8px + var(--tear)) solid var(--ink-letter);
   border-radius: 22px;
-  background: var(--letter-bg);
-  filter: url(#paper) drop-shadow(-4px 10px 4.65px rgba(0, 0, 0, 0.25));
+  background: var(--speck) 0 0 / var(--tile), var(--letter-bg);
+  -webkit-mask: var(--torn);
+  mask: var(--torn); /* torn edge and speckle: see Paper in base.css */
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}
+/* The letter's shadow, under the paper (the paper's mask would clip it) */
+.letter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  box-shadow: -4px 10px 4.65px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
 }
 .letter-hi {
   position: absolute;
@@ -677,11 +691,20 @@ span.pattern svg {
 .letter-btn::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear-fine) * -1);
   z-index: -1;
   background: var(--btn-bg, transparent);
-  border: 0.8px solid var(--ink-red);
-  filter: url(#grain);
+  border: calc(0.8px + var(--tear-fine) * 1.25) solid var(--ink-red);
+  -webkit-mask: var(--torn-fine);
+  mask: var(--torn-fine);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}
+.btn-work::before {
+  background-image: var(--grain);
+  background-size: var(--grain-tile);
 }
 .btn-work {
   --btn-bg: var(--ink-red);
@@ -854,7 +877,10 @@ span.pattern svg {
   height: calc(14 * var(--u));
 }
 .letter-phone .letter-paper {
-  border-width: calc(5 * var(--u));
+  border-width: calc(5 * var(--u) + var(--tear));
+  border-radius: calc(14 * var(--u));
+}
+.letter-phone .letter::before {
   border-radius: calc(14 * var(--u));
 }
 

@@ -133,10 +133,15 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
 .ab-id.is-tilting { transition-duration: 120ms; }
 .ab-id-paper {
   position: absolute;
-  inset: 0;
-  background: var(--letter-bg);
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
+  background: var(--speck) 0 0 / var(--tile), var(--letter-bg);
   border-radius: 6px;
-  filter: url(#paper);
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
 }
 .ab-id-band {
   position: relative;
@@ -145,10 +150,15 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   align-items: center;
   margin: 14px 14px 0;
   padding: 9px 16px 7px;
-  background: var(--ink-heading);
+  background: var(--grain) 0 0 / var(--grain-tile), var(--ink-heading);
   color: var(--cream-text);
   border-radius: 4px;
-  filter: url(#grain);
+  -webkit-mask: var(--torn-fine);
+  mask: var(--torn-fine);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
 }
 .ab-id-band span:first-child {
   font: 400 26px/1 var(--font-hand);
@@ -346,11 +356,25 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   /* the torn coloured paper */
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
   z-index: -1;
-  background: var(--c);
+  background: var(--speck) 0 0 / var(--tile), var(--c);
   border-radius: 6px;
-  filter: url(#paper) drop-shadow(8px 12px 12px rgba(40, 15, 0, 0.22));
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}
+.ab-step::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 6px;
+  box-shadow: 8px 12px 12px rgba(40, 15, 0, 0.22);
+  pointer-events: none;
 }
 .ab-step-no {
   font: 800 64px/0.9 var(--font-ui);
@@ -550,11 +574,25 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
 .ab-stop-card::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
   z-index: -1;
-  background: var(--c);
+  background: var(--speck) 0 0 / var(--tile), var(--c);
   border-radius: 6px;
-  filter: url(#paper) drop-shadow(8px 12px 12px rgba(40, 15, 0, 0.2));
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}
+.ab-stop-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 6px;
+  box-shadow: 8px 12px 12px rgba(40, 15, 0, 0.2);
+  pointer-events: none;
 }
 .js .ab-stop:not(.is-on) .ab-stop-card {
   /* Going back up, the card slips away a little quicker than it arrived. */

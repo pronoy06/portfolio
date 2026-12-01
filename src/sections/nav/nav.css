@@ -170,10 +170,23 @@
   /* torn paper behind the links */
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--tear) * -1); /* the tear straddles the edge, as the filter's did */
   background: #fffaf3;
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}
+/* its shadow, under the paper (the mask would clip it) */
+.menu-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   box-shadow: 0 18px 40px -12px rgba(60, 25, 5, 0.35);
-  filter: url(#rough);
+  pointer-events: none;
 }
 .menu-sheet nav {
   position: relative;

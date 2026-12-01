@@ -169,11 +169,53 @@ figure {
 }
 
 
-/* Rough paper edge: the same displacement Figma's "texture" effect uses on the
-   cards, letter and paper scraps. Apply with filter: url(#rough). The <svg> with
-   the filter definitions lives at the top of index.html. */
+/* ---------- Paper: torn edges, speckle and grain, baked into images ----------
+   These used to be live SVG filters (#rough, #paper, #grain in src/partials/defs.html).
+   Safari, and every iPad and iPhone browser (they all run Safari's engine), works such a
+   filter out on the CPU, pixel by pixel, each time the element is drawn again. On a tablet
+   the cards are big and drawn at 2x, so scrolling the work deck or reaching the kind words
+   froze the page for whole seconds.
+   The same filters are now rendered once into small images (public/assets/paper, made by
+   scripts/bake-paper.mjs). The torn edge is a mask with one image per side, a tear that repeats
+   every 128px, so the tear is the same size on a chip and on a card.
+   Rounded corners come from the element's own border-radius. The torn line sits --tear
+   inside the mask's edge, so a paper reaches out by --tear and the tear straddles its edge.
+     -webkit-mask: var(--torn); mask: var(--torn);             edge of #rough
+     -webkit-mask: var(--torn-fine); mask: var(--torn-fine);   edge of #grain (buttons)
+       then: -webkit-mask-composite: source-in; mask-composite: intersect;
+             -webkit-mask-clip: no-clip; mask-clip: no-clip;
+     background-image: var(--speck);   cream speckle of #paper (background-size: var(--tile))
+     background-image: var(--grain);   light and dark grain of #grain (background-size: var(--grain-tile))
+   A mask also clips the element's own shadow, so shadows sit on a sibling or pseudo-element. */
+:root {
+  /* Each side's image is the torn edge followed by solid paper, so it covers the whole box; the four are
+     intersected: a pixel stays only where every edge keeps it, and the corners tear as the filter's did.
+     They reach 1px past the box and aren't clipped to it, so a box sitting between two pixels doesn't
+     leave a faint hairline in Safari (it only combines layers inside the area each one draws). */
+  --torn:
+    url(/assets/paper/torn-top.png) 0 -1px / 128px 2400px repeat-x,
+    url(/assets/paper/torn-bottom.png) 0 calc(100% + 1px) / 128px 2400px repeat-x,
+    url(/assets/paper/torn-left.png) -1px 0 / 2400px 128px repeat-y,
+    url(/assets/paper/torn-right.png) calc(100% + 1px) 0 / 2400px 128px repeat-y;
+  --torn-fine:
+    url(/assets/paper/fine-top.png) 0 -1px / 128px 2400px repeat-x,
+    url(/assets/paper/fine-bottom.png) 0 calc(100% + 1px) / 128px 2400px repeat-x,
+    url(/assets/paper/fine-left.png) -1px 0 / 2400px 128px repeat-y,
+    url(/assets/paper/fine-right.png) calc(100% + 1px) 0 / 2400px 128px repeat-y;
+  --tear: 3px; /* how far the torn line sits inside the mask's edge: papers reach out this far */
+  --tear-fine: 1.5px;
+  --speck: url(/assets/paper/speck.webp);
+  --tile: 128px 128px;
+  --grain: url(/assets/paper/grain.webp);
+  --grain-tile: 64px 64px;
+}
 .rough {
-  filter: url(#rough);
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
 }
 
 /* Tablet: page title 44px, body 18px, secondary and controls 16px. */
