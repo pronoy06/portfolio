@@ -82,6 +82,8 @@ section.innerHTML = `
 
 const pile = section.querySelector('.kw-pile');
 const fitBox = section.querySelector('.kw-fit');
+const head = section.querySelector('.kw-head');
+const scraps = section.querySelector('.kw-scraps');
 
 /* On tablets and desktops the section is exactly one screen: the pile keeps its Figma size
    (850 × 480) and is scaled down only when the screen is too short for it. On a phone the
@@ -95,9 +97,19 @@ function fit() {
   } else {
     const w = pile.offsetWidth;
     const h = pile.offsetHeight;
-    // fitBox's height includes the room the scaled pile already takes, so measure the track.
-    const room = fitBox.parentElement.clientHeight - parseFloat(getComputedStyle(fitBox.parentElement).paddingTop) - parseFloat(getComputedStyle(fitBox.parentElement).paddingBottom);
-    k = Math.max(0.5, Math.min(1, (room - 24) / (h + 24), (fitBox.clientWidth - 8) / (w + 30)));
+    // The room the pile may take: the screen less the bar, the heading, the gaps around the pile
+    // and the scraps, with a little left over above the heading.
+    const cs = getComputedStyle(section);
+    const stage = getComputedStyle(fitBox.parentElement);
+    const room =
+      section.clientHeight -
+      parseFloat(cs.paddingTop) -
+      head.offsetHeight -
+      parseFloat(stage.paddingTop) -
+      parseFloat(stage.paddingBottom) -
+      scraps.offsetHeight -
+      16;
+    k = Math.max(0.5, Math.min(1, room / (h + 24), (fitBox.clientWidth - 8) / (w + 30)));
   }
   section.style.setProperty('--kw-k', k.toFixed(4));
 }

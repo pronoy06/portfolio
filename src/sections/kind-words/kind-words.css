@@ -5,18 +5,23 @@
   --kw-h: 480px;
   --nav-room: 0px;
   --scrap-h: clamp(80px, 12svh, 140px);
+  --kw-gap: clamp(64px, 9svh, 88px); /* heading to the pile (its back cards poke ~30px above it) */
+  --kw-end: clamp(28px, 5svh, 56px); /* cards to scraps */
   position: relative;
-  /* One screen: heading, the pile, and the paper scraps along the bottom edge. */
+  /* One screen: heading, the pile, and the paper scraps along the bottom edge. The heading and pile
+     sit together in the middle of the room above the scraps (the 1fr rows share what's left), and
+     the pile is scaled in kind-words.js so the gaps around it are kept. */
   height: 100vh;
   height: 100svh;
   min-height: 560px;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) var(--scrap-h);
-  padding: calc(var(--nav-room) + clamp(16px, 4.5svh, 50px)) 16px 0;
+  grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr) var(--scrap-h);
+  padding: calc(var(--nav-room) + 16px) 16px 0;
   overflow: hidden;
 }
 
 .kw-head {
+  grid-row: 2;
   display: grid;
   justify-items: center;
   gap: 3px;
@@ -42,11 +47,11 @@
 }
 
 .kw-stage {
+  grid-row: 3;
   min-height: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
   justify-items: center;
-  padding: clamp(16px, 3.5svh, 48px) 0 8px;
+  padding: var(--kw-gap) 0 var(--kw-end);
 }
 .kw-fit {
   width: 100%;
@@ -262,6 +267,7 @@
 
 /* Torn paper scraps along the bottom of the section, cut off by its edge */
 .kw-scraps {
+  grid-row: 5;
   position: relative;
   margin: 0 -16px;
   /* one shadow for the whole row of scraps (each scrap is masked, so it can't carry its own) */
@@ -315,8 +321,9 @@
     letter-spacing: -0.72px;
     max-width: 320px;
   }
-  .kw-stage {
-    padding-top: 30px;
+  .kind-words {
+    --kw-gap: 64px;
+    --kw-end: 32px;
   }
   .kw-pile {
     width: min(var(--kw-w), calc(100vw - 32px));
