@@ -245,3 +245,46 @@ figure {
 .lines-wait {
   opacity: 0;
 }
+
+/* ---------- github · linkedIn links (Figma 339:174): hero, and the footer on every page ---------- */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 24px/0.843 var(--font-ui);
+  letter-spacing: -0.48px;
+  color: var(--ink-red);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: translate 300ms var(--spring-bouncy);
+}
+/* Figma: a 0.4px stroke in the text colour with a dynamic (wobbly) edge */
+.social-label {
+  display: inline-block;
+  -webkit-text-stroke: 0.4px currentColor;
+  filter: url(#ink);
+}
+.social img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  transition: rotate 300ms var(--spring-bouncy);
+}
+.social a:focus-visible {
+  outline: 2px solid var(--ink-red);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .social a:hover {
+    translate: 0 -2px;
+  }
+  .social a:hover img {
+    rotate: -8deg;
+  }
+}

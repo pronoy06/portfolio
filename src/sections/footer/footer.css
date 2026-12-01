@@ -1,17 +1,17 @@
 /* ---------- Footer: a Himalayan hill-town street ----------
    The scene is laid out at the artwork's own size (2172×724) and scaled to fit by --k (set in footer.js).
+   The footer is the same on every page and keeps its proportions at every size: the invitation has fixed
+   spacing and the street spans the width. (It used to fill exactly one screen, so its look changed with
+   the screen's shape: big gaps on a tall iPad, a squeezed street on a short one.)
    The still street is an <img>; everything that moves is drawn on the canvas above it.
    Figma frame: 1440×543, the street sits 63px below the top edge. */
 
 .site-footer {
-  /* One screen: the invitation on top, the street along the bottom, © under it. */
-  --cta-room: 330px; /* height the invitation needs above the street (desktop) */
+  /* The invitation on top, the street along the bottom, © under it. */
+  --ft-gap: 48px; /* space between the invitation's parts (smaller on tablet and phone) */
   position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 600px;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto auto;
   padding: 0 0 10px;
   overflow: hidden;
 }
@@ -22,8 +22,8 @@
 
 .ft-frame {
   position: relative;
-  /* full width, unless the screen is too short to show the street and the invitation together */
-  width: min(100%, 1920px, calc((100svh - var(--cta-room)) * 3));
+  /* full width (up to the artwork's 1920px), whatever the screen's height */
+  width: min(100%, 1920px);
   margin-inline: auto;
   aspect-ratio: 2172 / 724;
 }
@@ -95,7 +95,7 @@
     display: none;
   }
   .ft-frame {
-    width: calc(min(300px, 36svh) * 2172 / 724);
+    width: calc(300px * 2172 / 724); /* always 300px tall */
     max-width: none;
   }
 }
@@ -114,7 +114,7 @@
   display: grid;
   justify-items: center;
   gap: 11px;
-  padding: clamp(16px, 4svh, 48px) 16px 0;
+  padding: var(--ft-gap) 16px 0;
   text-align: center;
 }
 .ft-kicker {
@@ -157,7 +157,7 @@
   grid-auto-columns: 1fr;
   justify-content: center;
   gap: 16px;
-  margin-top: clamp(20px, 4svh, 47px);
+  margin-top: calc(var(--ft-gap) - 8px);
 }
 .ft-btn {
   display: inline-flex;
@@ -229,13 +229,13 @@
   translate: 0 0;
   transition-duration: 80ms;
 }
-/* github · linkedIn under the buttons (Figma 339:214); the row itself is styled in hero.css */
+/* github · linkedIn under the buttons (Figma 339:214); the row itself is styled in base.css */
 .ft-social {
   /* The street below is pulled up into this space; keep the links above it so they can be clicked */
   position: relative;
   z-index: 2;
   justify-content: center;
-  margin-top: clamp(24px, 5svh, 58px);
+  margin-top: var(--ft-gap);
 }
 .ft-btn:focus-visible {
   outline: 2px solid var(--ink-red);
@@ -298,7 +298,7 @@
 /* Tablet (Figma 283:15076): 52px headings, 24px line, 32px buttons */
 @media (max-width: 1279px) {
   .site-footer {
-    --cta-room: 300px;
+    --ft-gap: 40px;
   }
   .ft-kicker,
   .ft-title {
@@ -315,8 +315,11 @@
 }
 @media (max-width: 760px) {
   /* Phone (Figma 283:15016): kicker 40px, title 36px, line 24px, buttons 24px */
+  .site-footer {
+    --ft-gap: 32px;
+  }
   .ft-cta {
-    padding-top: clamp(16px, 4svh, 40px);
+    padding-top: var(--ft-gap);
     gap: 8px;
   }
   .ft-kicker {
@@ -358,7 +361,7 @@
     width: min(100%, 300px);
     margin-inline: auto;
     gap: 14px;
-    margin-top: clamp(16px, 3.5svh, 47px);
+    margin-top: calc(var(--ft-gap) - 8px);
   }
   .ft-btn {
     font-size: var(--fs-body);

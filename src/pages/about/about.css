@@ -13,6 +13,8 @@
   --gut: 40px;
   /* The content column is 1072px wide, as in the Figma frame. */
   --max: 1072px;
+  /* The intro (long text + the ID card) gets a little more: the text needs the room. */
+  --hello-max: 1200px;
   --ab-copy: #6b3a22;
   --topbar-room: 0px;
   overflow-x: clip;
@@ -20,7 +22,10 @@
 @media (min-width: 1280px) {
   /* The rail moves in on short screens (it scales with --stage-scale). Its right edge is at
      50vw - 635px * scale, so the column narrows only when it would come within 32px of it. */
-  .about-page { --max: min(1072px, 1270px * var(--stage-scale, 1) - 64px); }
+  .about-page {
+    --max: min(1072px, 1270px * var(--stage-scale, 1) - 64px);
+    --hello-max: min(1200px, 1270px * var(--stage-scale, 1) - 64px);
+  }
 }
 @media (max-width: 1279px) {
   .about-page { --topbar-room: 76px; }
@@ -95,10 +100,12 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   padding: calc(var(--topbar-room) + 64px) 0 140px; /* room for the scroll hint under the buttons */
 }
 .ab-hello-grid {
+  /* The text takes all the room the card doesn't: its column is exactly the card's width. */
+  width: min(var(--hello-max), 100% - 2 * var(--gut));
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(40px, 6vw, 96px);
+  gap: clamp(32px, 3.5vw, 56px);
 }
 .ab-hello-text {
   display: grid;
@@ -106,7 +113,7 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   gap: 18px;
 }
 .ab-hello-text .ab-title { margin-bottom: 6px; }
-.ab-hello-text .ab-copy { max-width: 34em; }
+.ab-hello-text .ab-copy { max-width: 46em; }
 .ab-actions {
   display: flex;
   flex-wrap: wrap;
@@ -118,13 +125,14 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
 .ab-card-stage {
   position: relative;
   justify-self: center;
-  width: min(460px, 100%);
+  width: 460px;
+  /* At least the card's shape, and taller if its text needs it (the card is in the flow, so it counts) */
   aspect-ratio: 460 / 330;
+  display: grid;
   perspective: 1100px;
 }
 .ab-id {
-  position: absolute;
-  inset: 0;
+  position: relative;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-2.5deg);
   transform-style: preserve-3d;
   transition: transform 500ms var(--ease-out);
@@ -322,6 +330,9 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   min-height: 0;
   display: flex;
   align-items: center;
+  /* The cards are sized from the room this row has (cqh), not from the screen, so on a shorter iPad
+     they shrink instead of running past the bottom of the row. */
+  container-type: size;
 }
 /* The cards live inside the content column: they fade in at its right edge and fade out at its
    left edge the same way, so they never reach the nav rail. */
@@ -330,6 +341,16 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   --fade: min(40px, var(--edge) - 8px);
   -webkit-mask-image: linear-gradient(to right, transparent calc(var(--edge) - var(--fade)), #000 var(--edge), #000 calc(100% - var(--edge)), transparent calc(100% - var(--edge) + var(--fade)));
   mask-image: linear-gradient(to right, transparent calc(var(--edge) - var(--fade)), #000 var(--edge), #000 calc(100% - var(--edge)), transparent calc(100% - var(--edge) + var(--fade)));
+  /* The fade is only left and right: a card tilting as it rides past mustn't lose its corners. */
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}
+/* Tablets have no rail to keep clear of: the cards just slide off the screen's edges. */
+@media (max-width: 1279px) {
+  .ab-track-view {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 .ab-track {
   list-style: none;
@@ -345,7 +366,8 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   flex: none;
   isolation: isolate;
   width: clamp(300px, 27vw, 380px);
-  height: clamp(340px, 52svh, 440px);
+  /* Room for the dip and tilt as it rides past (up to 34px down, a few px for the corners) */
+  height: clamp(300px, min(52svh, 100cqh - 64px), 440px);
   display: flex;
   flex-direction: column;
   padding: 30px 30px 32px;
@@ -742,8 +764,8 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
 /* ================= Tablet ================= */
 @media (max-width: 1279px) {
   h1.ab-title { font-size: calc(var(--fs-title) * 1.18); }
-  .ab-hello-grid { gap: 48px; }
-  .ab-card-stage { width: min(420px, 100%); }
+  .ab-hello-grid { gap: 36px; }
+  .ab-card-stage { width: 420px; }
   .ab-facts dd { font-size: 14px; }
   .ab-me { --k: 0.96; }
 }
@@ -837,6 +859,14 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
   }
   .about-page .topbar {
     padding-left: calc(31px + 40px + 14px);
+  }
+  /* The bar tucks up once you scroll (nav.css, .topbar.scrolled): the back button goes with it,
+     so it stays level with the sound button. */
+  .ab-back {
+    transition: opacity 300ms var(--ease-out), top 300ms var(--ease-out);
+  }
+  .about-page:has(.topbar.scrolled) .ab-back {
+    top: calc(12px + env(safe-area-inset-top));
   }
 }
 @media (max-width: 760px) and (orientation: portrait) {
