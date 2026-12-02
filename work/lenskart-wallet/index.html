@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lenskart wallet case study · Pronoy Sharma · Product Designer</title>
+    <meta name="description" content="A self-initiated redesign of Lenskart's app wallet. I traced a silent Unlock button to its real cause in Lenskart's own terms and redesigned four connected states so every tap gets an answer." />
+    <meta name="theme-color" content="#f3e7d9" />
+    <link rel="canonical" href="https://pronoyux.in/work/lenskart-wallet/" />
+    <meta property="og:title" content="Making Lenskart's wallet explain itself · Pronoy Sharma" />
+    <meta property="og:description" content="I tapped Unlock on ₹483 of my own cashback and nothing happened. So I traced the silence to its cause and redesigned the flow." />
+    <meta property="og:image" content="https://pronoyux.in/assets/case/lenskart/after-unlock.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href="/assets/fonts/superbusy-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/grift-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/bg-stamp.webp" as="image" />
+
+    <!-- The nav rail sits where it does on the home page (same 1440 × 840 frame maths). -->
+    <script>
+      (function () {
+        var m = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+        var t = !m && matchMedia('(max-width: 1279px)').matches;
+        var w = m ? 390 : t ? 1194 : 1440, h = 840;
+        var d = document.documentElement;
+        d.style.setProperty('--stage-scale', Math.min(d.clientWidth / w, d.clientHeight / h, m ? 1.4 : 1));
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/case-study.css" />
+    <!-- @partial stats -->
+  </head>
+  <body class="about-page cs-page">
+    <!-- @partial defs -->
+
+    <a class="tile ab-back" id="abBack" href="/#work" aria-label="Back to my work">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" /></svg>
+      <span class="tip">Back</span>
+    </a>
+
+    <main id="main">
+      <!-- ========== Hero: the outcome, the facts, the way in ========== -->
+      <header class="cs-hero" id="top">
+        <div class="ab-wrap cs-hero-grid">
+          <div class="cs-hero-text">
+            <p class="ab-kicker k-orange" data-reveal>case study</p>
+            <h1 class="ab-title" data-reveal="150">making Lenskart's wallet explain itself</h1>
+            <p class="ab-lede" data-reveal="380">I tapped "Unlock Now" on ₹483 of my own cashback and nothing happened. So I traced the silence back to its cause and redesigned the wallet so every tap gets an answer.</p>
+            <ul class="cs-tags ab-appear" style="--d: 500ms" aria-label="Kind of work">
+              <li>UX audit</li><li>Product design</li><li>Interaction design</li><li>Android app</li>
+            </ul>
+            <div class="ab-actions ab-appear" style="--d: 650ms">
+              <a class="ft-btn ft-write" href="https://www.figma.com/proto/LJ8dELjQkUGjM6ys1ubc65/Doc--resume--cover-letter-etc?node-id=648-2400&amp;viewport=2639%2C1163%2C0.11&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=648%3A2360&amp;show-proto-sidebar=1&amp;page-id=313%3A1156" target="_blank" rel="noopener">Try the prototype <img src="/assets/fd/icon-arrow-up-right.svg" alt="" width="20" height="19" /></a>
+              <a class="ft-btn ft-resume" href="#screens">See the final screens <svg viewBox="0 0 26 25" aria-hidden="true"><path d="M13 3v16m0 0-6-6m6 6 6-6" /></svg></a>
+            </div>
+          </div>
+          <figure class="cs-hero-art ab-appear" style="--d: 300ms">
+            <div class="cs-phone cs-tilt-l"><img src="/assets/case/lenskart/before-unlock.webp" alt="The Lenskart wallet today: a total balance of ₹0 and a tiny Unlock Now link next to ₹483" width="720" height="1534" /></div>
+            <div class="cs-phone cs-tilt-r"><img src="/assets/case/lenskart/after-pending.webp" alt="The redesigned wallet: a ₹483 pending tag on the balance and the date it will be credited" width="720" height="1559" /></div>
+            <figcaption><span>the app today</span><span>my redesign</span></figcaption>
+          </figure>
+        </div>
+
+        <dl class="ab-wrap cs-meta ab-appear" style="--d: 800ms">
+          <div><dt>Role</dt><dd>Product designer</dd></div>
+          <div><dt>Project</dt><dd>Self-initiated, solo</dd></div>
+          <div><dt>Time</dt><dd>3 weeks</dd></div>
+          <div><dt>Platform</dt><dd>Lenskart Android app</dd></div>
+          <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
+        </dl>
+      </header>
+
+      <!-- ========== In short: readable in ten seconds ========== -->
+      <section class="cs-section cs-short" aria-labelledby="shortTitle">
+        <div class="ab-wrap">
+          <h2 class="cs-visually-hidden" id="shortTitle">In short</h2>
+          <ol class="cs-short-grid">
+            <li class="cs-paper ab-appear" style="--c: #f56f3c">
+              <span class="ab-chip">the problem</span>
+              <p>The wallet showed ₹0 while ₹483 sat one tap away, and the Unlock button gave no feedback at all.</p>
+            </li>
+            <li class="cs-paper ab-appear" style="--c: #3a86c8; --d: 120ms">
+              <span class="ab-chip">what I did</span>
+              <p>Audited the live app, read Lenskart's own terms to find out why, and redesigned four connected states: finding the money, unlocking it, waiting for it, and getting it.</p>
+            </li>
+            <li class="cs-paper ab-appear" style="--c: #638d44; --d: 240ms">
+              <span class="ab-chip">the result</span>
+              <p>A concept that hasn't shipped. I checked every claim here on the live app or in Lenskart's public terms, and I didn't invent any users or numbers.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========== Try it: the same tap, before and after ========== -->
+      <section class="cs-section cs-try" id="try" aria-labelledby="tryTitle">
+        <div class="ab-wrap cs-try-panel">
+          <div class="cs-try-intro">
+            <p class="ab-kicker k-blue" data-reveal>try it</p>
+            <h2 class="ab-title" id="tryTitle" data-reveal="150">find the ₹483 and claim it</h2>
+            <p class="ab-copy">Both phones start on the home screen with the same ₹483 waiting. On the left is the app as it is today, on the right is my redesign.</p>
+            <ol class="cs-try-steps">
+              <li><b>Start on the left phone</b> and try to find the money.</li>
+              <li><b>Follow the orange hints</b> until the ₹483 is credited. Then do the same on the right.</li>
+              <li><b>Compare.</b> Which one told you where the money was, and when it would arrive?</li>
+            </ol>
+            <button class="cs-link cs-try-reset" type="button" id="demoReset">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" /></svg>Start over
+            </button>
+          </div>
+          <div class="cs-try-grid">
+            <figure class="cs-demo" id="demoBefore" data-step="0" data-steps="5">
+              <span class="cs-demo-tag is-old">the app today</span>
+              <div class="cs-phone">
+                <img class="cs-shot is-on" data-for="0" src="/assets/case/lenskart/before-home.webp" alt="The Lenskart home screen today, full of offers and nothing about the wallet" width="720" height="1534" />
+                <img class="cs-shot" data-for="1" src="/assets/case/lenskart/before-profile.webp" alt="My Profile, with Wallet as the last of four look-alike icons" width="720" height="1600" loading="lazy" />
+                <img class="cs-shot" data-for="2" src="/assets/case/lenskart/before-unlock.webp" alt="The current wallet: a total balance of ₹0 and a small Unlock Now link next to ₹483" width="720" height="1534" loading="lazy" />
+                <img class="cs-shot" data-for="3" src="/assets/case/lenskart/before-pending.webp" alt="The current wallet after tapping: the link is gone and a small ₹483 Pending tag appeared" width="720" height="1600" loading="lazy" />
+                <img class="cs-shot" data-for="4" src="/assets/case/lenskart/before-credited.webp" alt="The current wallet once credited: the balance reads ₹483, with no message" width="396" height="857" loading="lazy" />
+                <button class="cs-hot cs-hot-top" type="button" style="--x: 0.03; --y: 0.014; --w: 0.1; --h: 0.052" data-show="0" data-go="1"><span class="cs-tap" aria-hidden="true">tap</span>Open your profile</button>
+                <button class="cs-hot" type="button" style="--x: 0.752; --y: 0.382; --w: 0.214; --h: 0.095" data-show="1" data-go="2" hidden><span class="cs-tap" aria-hidden="true">tap</span>Wallet</button>
+                <button class="cs-hot" type="button" style="--x: 0.83; --y: 0.545; --w: 0.16; --h: 0.045" data-show="2" data-go="3" hidden><span class="cs-tap" aria-hidden="true">tap</span>Unlock Now</button>
+              </div>
+              <div class="cs-demo-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <figcaption class="cs-demo-note" aria-live="polite">
+                <span data-for="0">Nothing on the home screen says ₹483 is waiting. The only way in is your profile picture, top left.</span>
+                <span data-for="1" hidden>Wallet is the last of four icons that all look the same. Tap it.</span>
+                <span data-for="2" hidden>The ₹483 is here, under a balance of ₹0. Tap the small "Unlock Now" link.</span>
+                <span data-for="3" hidden>Nothing tells you what happened. The link is gone and a small "₹483 Pending" tag showed up. <button class="cs-link" type="button" data-go="4">Skip to 27th August</button></span>
+                <span data-for="4" hidden>The balance just becomes ₹483. There's no message, so you only find out if you come back and check.</span>
+              </figcaption>
+            </figure>
+            <figure class="cs-demo" id="demoAfter" data-step="0" data-steps="5">
+              <span class="cs-demo-tag is-new">my redesign</span>
+              <div class="cs-phone">
+                <img class="cs-shot is-on" data-for="0" src="/assets/case/lenskart/after-home.webp" alt="The home screen with a green card: Don't miss your cashback" width="720" height="1559" />
+                <img class="cs-shot" data-for="1" src="/assets/case/lenskart/after-unlock.webp" alt="The redesigned wallet with a solid Unlock button and a deadline strip" width="720" height="1559" loading="lazy" />
+                <img class="cs-shot" data-for="2" src="/assets/case/lenskart/after-popup.webp" alt="A confirmation: Cashback unlocked, ₹483 will be credited by 27th August 2026" width="720" height="1559" loading="lazy" />
+                <img class="cs-shot" data-for="3" src="/assets/case/lenskart/after-pending.webp" alt="The wallet now shows ₹483 pending on the balance and the credit date on the row" width="720" height="1559" loading="lazy" />
+                <img class="cs-shot" data-for="4" src="/assets/case/lenskart/after-credited.webp" alt="Once credited, the balance reads ₹483 and the row shows a green +₹483" width="720" height="1559" loading="lazy" />
+                <button class="cs-hot" type="button" style="--x: 0.034; --y: 0.837; --w: 0.935; --h: 0.066" data-show="0" data-go="1"><span class="cs-tap" aria-hidden="true">tap</span>Don't miss your cashback</button>
+                <button class="cs-hot" type="button" style="--x: 0.74; --y: 0.296; --w: 0.19; --h: 0.046" data-show="1" data-go="2" hidden><span class="cs-tap" aria-hidden="true">tap</span>Unlock</button>
+                <button class="cs-hot" type="button" style="--x: 0.16; --y: 0.616; --w: 0.68; --h: 0.06" data-show="2" data-go="3" hidden><span class="cs-tap" aria-hidden="true">tap</span>Got it</button>
+              </div>
+              <div class="cs-demo-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <figcaption class="cs-demo-note" aria-live="polite">
+                <span data-for="0">The home screen now has a card that tells you your cashback is waiting. Tap it.</span>
+                <span data-for="1" hidden>The card takes you straight to the wallet. Tap "Unlock" next to ₹483.</span>
+                <span data-for="2" hidden>It says what happened and when the money lands. Tap "Got it".</span>
+                <span data-for="3" hidden>You can see the wait: "₹483 pending" on the balance and the date on the row. <button class="cs-link" type="button" data-go="4">Skip to 27th August</button></span>
+                <span data-for="4" hidden>Credited. The row turns green with a date, and the balance goes up.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Context ========== -->
+      <section class="cs-section" id="context" aria-labelledby="contextTitle">
+        <div class="ab-wrap cs-prose">
+          <div class="cs-side">
+            <p class="ab-kicker k-gold" data-reveal>context</p>
+            <h2 class="ab-title" id="contextTitle" data-reveal="150">an app you open once a year</h2>
+          </div>
+          <p class="ab-copy">Lenskart is one of India's biggest eyewear brands. Its app wallet holds a few kinds of credit, like Gold membership cashback, LK Cash+ vouchers and store credit, all behind one Wallet button.</p>
+          <p class="ab-copy">Most people buy glasses once every year or two. So whatever is in the wallet sits there for months, and by the time you come back you've forgotten how it works. So the wallet has to make sense from scratch every time you open it.</p>
+          <p class="ab-copy">I started this one because of my own ₹483 and a button that did nothing.</p>
+        </div>
+      </section>
+
+      <!-- ========== What I found ========== -->
+      <section class="cs-section" id="found" aria-labelledby="foundTitle">
+        <div class="ab-wrap cs-prose">
+          <div class="cs-side">
+            <p class="ab-kicker k-green" data-reveal>what I found</p>
+            <h2 class="ab-title" id="foundTitle" data-reveal="150">seven gaps in five screens</h2>
+          </div>
+          <p class="ab-copy">I went through the claim flow on the live Android app, screen by screen, and checked each problem against Lenskart's help pages and terms. The numbers on the screenshots match the list.</p>
+        </div>
+        <div class="ab-wrap cs-audit">
+          <figure class="cs-audit-shot">
+            <div class="cs-phone">
+              <img src="/assets/case/lenskart/before-home.webp" alt="The Lenskart home screen today, full of offers and nothing about the wallet" width="720" height="1534" loading="lazy" />
+              <span class="cs-pin" style="--x: 0.5; --y: 0.36">1</span>
+            </div>
+            <figcaption>home</figcaption>
+          </figure>
+          <figure class="cs-audit-shot">
+            <div class="cs-phone">
+              <img src="/assets/case/lenskart/before-unlock.webp" alt="The wallet today, before tapping Unlock Now" width="720" height="1534" loading="lazy" />
+              <span class="cs-pin" style="--x: 0.64; --y: 0.205">2</span>
+              <span class="cs-pin" style="--x: 0.5; --y: 0.335">3</span>
+              <span class="cs-pin" style="--x: 0.68; --y: 0.565">4</span>
+              <span class="cs-pin" style="--x: 0.6; --y: 0.62">5</span>
+            </div>
+            <figcaption>wallet, before the tap</figcaption>
+          </figure>
+          <figure class="cs-audit-shot">
+            <div class="cs-phone">
+              <img src="/assets/case/lenskart/before-pending.webp" alt="The wallet today, after tapping Unlock Now" width="720" height="1600" loading="lazy" />
+              <span class="cs-pin" style="--x: 0.7; --y: 0.275">6</span>
+              <span class="cs-pin" style="--x: 0.68; --y: 0.575">7</span>
+            </div>
+            <figcaption>wallet, after the tap</figcaption>
+          </figure>
+        </div>
+        <div class="ab-wrap">
+          <ol class="cs-findings">
+            <li><b>Nothing says money is waiting.</b> The home screen gives offers all the space. The only way into the wallet is buried inside Profile.</li>
+            <li><b>₹0 is the loudest thing on the screen.</b> "Total Balance ₹0" is the biggest number, even though ₹483 can be claimed right below it.</li>
+            <li><b>Two tabs, no explanation.</b> LK Cash+ and LK Cash sit side by side and nothing says how they differ.</li>
+            <li><b>A tiny button for a big action.</b> "Unlock Now" is small, low contrast text, for money with a deadline.</li>
+            <li><b>Dead credit looks alive.</b> An expired entry has the same weight as the live ₹483.</li>
+            <li><b>No feedback on tap.</b> There's no loader and no message. A small "+₹483 Pending" tag appears, if you happen to notice it.</li>
+            <li><b>The button just disappears.</b> It turns into plain text, and nothing tells you that's the result of your tap.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========== The real cause ========== -->
+      <section class="cs-section" id="cause" aria-labelledby="causeTitle">
+        <div class="ab-wrap cs-prose">
+          <div class="cs-side">
+            <p class="ab-kicker k-orange" data-reveal>the real cause</p>
+            <h2 class="ab-title" id="causeTitle" data-reveal="150">the button wasn't broken</h2>
+          </div>
+          <p class="ab-copy">My first guess was a missing loading state. Add a toast and move on. Then I read Lenskart's terms and conditions, and the wallet turned out to be three different things sharing one name.</p>
+        </div>
+        <div class="ab-wrap">
+          <ul class="cs-three">
+            <li class="cs-paper ab-appear" style="--c: #c78317">
+              <span class="ab-chip">Gold cashback</span>
+              <p>Applies on its own at checkout. Nothing to claim.</p>
+            </li>
+            <li class="cs-paper ab-appear" style="--c: #5a4bd8; --d: 120ms">
+              <span class="ab-chip">LK Cash+</span>
+              <p>A "discount eligibility voucher", in Lenskart's own words. You have to claim it by hand.</p>
+            </li>
+            <li class="cs-paper ab-appear" style="--c: #1f7570; --d: 240ms">
+              <span class="ab-chip">Cashback ledger</span>
+              <p>Has its own wait of 14 to 15 days before the money can be used.</p>
+            </li>
+          </ul>
+          <figure class="cs-quote ab-appear">
+            <span class="cs-quote-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote><p>The button was making a promise the backend could never keep instantly. A spinner wouldn't fix that. The screen had to stop promising things it can't confirm.</p></blockquote>
+            <figcaption>What the redesign is built on</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ========== Decisions ========== -->
+      <section class="cs-section" id="decisions" aria-labelledby="decTitle">
+        <div class="ab-wrap cs-prose">
+          <div class="cs-side">
+            <p class="ab-kicker k-blue" data-reveal>decisions</p>
+            <h2 class="ab-title" id="decTitle" data-reveal="150">three calls I had to make</h2>
+          </div>
+          <p class="ab-copy">None of these were free. Under each one I've written what I chose and what I had to let go of to get it.</p>
+        </div>
+
+        <article class="ab-wrap cs-decision">
+          <div class="cs-decision-text">
+            <span class="cs-no">01</span>
+            <h3>show the wait</h3>
+            <p class="ab-copy">The credit can't be instant, and I can't change Lenskart's backend. So instead of pretending, the wallet now says what happens next: a confirmation with the date, a "₹483 pending" tag on the balance, and the same date on the row itself.</p>
+            <p class="cs-gaveup"><b>The trade-off:</b> unlocking doesn't feel instant. I could have made it look instant in the mockup, but the real app would still make people wait, so I showed the wait.</p>
+          </div>
+          <div class="cs-decision-art">
+            <div class="cs-phone"><img src="/assets/case/lenskart/after-popup.webp" alt="Confirmation popup: Cashback unlocked, ₹483, credited by 27th August 2026" width="720" height="1559" loading="lazy" /></div>
+            <div class="cs-phone"><img src="/assets/case/lenskart/after-pending.webp" alt="Wallet showing ₹483 pending and the credit date" width="720" height="1559" loading="lazy" /></div>
+          </div>
+        </article>
+
+        <article class="ab-wrap cs-decision cs-flip">
+          <div class="cs-decision-text">
+            <span class="cs-no">02</span>
+            <h3>label each kind of credit</h3>
+            <p class="ab-copy">Amazon and Flipkart use your wallet money at checkout on their own, and I wanted to copy that everywhere. But Lenskart calls LK Cash+ a voucher, not stored money. That's very likely on purpose, because of how prepaid money is regulated in India.</p>
+            <p class="ab-copy">I can't ask their legal team, so I treated it as a rule to design around. Each kind of credit gets a clear label instead: applied on its own, claim to use, pending, credited.</p>
+            <p class="cs-gaveup"><b>The trade-off:</b> it isn't one tap for everything. You still have to claim some credit yourself, but each row now tells you whether you need to do anything, and why.</p>
+          </div>
+          <div class="cs-decision-art">
+            <div class="cs-phone"><img src="/assets/case/lenskart/after-unlock.webp" alt="Redesigned wallet: each transaction labelled, with a solid Unlock button on the claimable one" width="720" height="1559" loading="lazy" /></div>
+          </div>
+        </article>
+
+        <article class="ab-wrap cs-decision">
+          <div class="cs-decision-text">
+            <span class="cs-no">03</span>
+            <h3>calm most days, urgent near the deadline</h3>
+            <p class="ab-copy">For the home screen nudge I wrote a few versions. "Your cashback expires soon" was the strongest. But a warning every time you open the app gets ignored fast, and it isn't how Lenskart talks to people.</p>
+            <p class="ab-copy">So the card says "Don't miss your cashback" most of the time, and only turns red with "expires soon" when the deadline is close.</p>
+            <p class="cs-gaveup"><b>The trade-off:</b> on most days the card is gentler than it could be. I'd rather people still notice it a month later than learn to scroll past it in a week.</p>
+          </div>
+          <div class="cs-decision-art">
+            <div class="cs-phone"><img src="/assets/case/lenskart/after-home.webp" alt="Home screen with a green card: Don't miss your cashback" width="720" height="1559" loading="lazy" /></div>
+            <div class="cs-phone"><img src="/assets/case/lenskart/after-home-urgent.webp" alt="Home screen with a red card: Your cashback expires soon" width="720" height="1559" loading="lazy" /></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========== The redesign ========== -->
+      <section class="cs-section cs-screens" id="screens" aria-labelledby="screensTitle">
+        <div class="ab-wrap ab-head cs-center">
+          <p class="ab-kicker k-green" data-reveal>the redesign</p>
+          <h2 class="ab-title" id="screensTitle" data-reveal="150">four states, no silent gaps</h2>
+          <p class="ab-copy" data-reveal="300">Finding the money, unlocking it, waiting for it and getting it. Every step shows you what changed, from the home screen to the credited balance.</p>
+        </div>
+        <ol class="cs-reel" tabindex="0" aria-label="Final screens, scroll sideways">
+          <li><div class="cs-phone"><img src="/assets/case/lenskart/after-home.webp" alt="Home with the cashback card" width="720" height="1559" loading="lazy" /></div><p><b>Home.</b> A card, so you don't have to remember to check.</p></li>
+          <li><div class="cs-phone"><img src="/assets/case/lenskart/after-home-urgent.webp" alt="Home with the urgent cashback card" width="720" height="1559" loading="lazy" /></div><p><b>Near the deadline.</b> The same card, now urgent.</p></li>
+          <li><div class="cs-phone"><img src="/assets/case/lenskart/after-profile.webp" alt="Profile with a dot on the Wallet icon" width="720" height="1559" loading="lazy" /></div><p><b>Profile.</b> A dot on Wallet, the one icon with money in it.</p></li>
+          <li><div class="cs-phone"><img src="/assets/case/lenskart/after-unlock.webp" alt="Wallet with a solid Unlock button" width="720" height="1559" loading="lazy" /></div><p><b>Wallet.</b> A solid Unlock button and its own deadline strip.</p></li>
+          <li><div class="cs-phone"><img src="/assets/case/lenskart/after-popup.webp" alt="Cashback unlocked popup" width="720" height="1559" loading="lazy" /></div><p><b>Unlocked.</b> Says what happened and when the money lands.</p></li>
+          <li><div class="cs-phone"><img src="/assets/case/lenskart/after-pending.webp" alt="Wallet with ₹483 pending" width="720" height="1559" loading="lazy" /></div><p><b>Pending.</b> On the balance and on the row, with the date.</p></li>
+          <li><div class="cs-phone"><img src="/assets/case/lenskart/after-credited.webp" alt="Wallet with ₹483 credited" width="720" height="1559" loading="lazy" /></div><p><b>Credited.</b> The row turns green with a date, and the balance finally goes up.</p></li>
+        </ol>
+      </section>
+
+      <!-- ========== Shippable ========== -->
+      <section class="cs-section" id="ship" aria-labelledby="shipTitle">
+        <div class="ab-wrap cs-prose">
+          <div class="cs-side">
+            <p class="ab-kicker k-gold" data-reveal>making it shippable</p>
+            <h2 class="ab-title" id="shipTitle" data-reveal="150">small for a developer to build</h2>
+          </div>
+          <p class="ab-copy">I don't have Lenskart's code, so these are my best guesses, but I tried to keep the build work small.</p>
+        </div>
+        <div class="ab-wrap">
+          <ul class="cs-three">
+            <li class="cs-card ab-appear"><h3>probably no new data</h3><p>Every label (pending, credited, the expiry date) maps to something the wallet almost certainly returns already, so most of the work is moving things around on screen.</p></li>
+            <li class="cs-card ab-appear" style="--d: 120ms"><h3>a pattern the app already has</h3><p>The confirmation is the usual success popup, like "order placed" or "payment done", with new words and an icon.</p></li>
+            <li class="cs-card ab-appear" style="--d: 240ms"><h3>ships in pieces</h3><p>The home card doesn't depend on the wallet changes. It can go out on its own behind a flag and be A/B tested.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========== What's real ========== -->
+      <section class="cs-section" id="impact" aria-labelledby="impactTitle">
+        <div class="ab-wrap cs-prose">
+          <div class="cs-side">
+            <p class="ab-kicker k-green" data-reveal>what's real</p>
+            <h2 class="ab-title" id="impactTitle" data-reveal="150">there are no launch numbers</h2>
+          </div>
+          <p class="ab-copy">This is a self-initiated concept, so I have no before and after data. What I can count is the work itself.</p>
+        </div>
+        <div class="ab-wrap">
+          <dl class="cs-stats">
+            <div class="ab-appear"><dt>7</dt><dd>gaps found on the live app</dd></div>
+            <div class="ab-appear" style="--d: 100ms"><dt>3</dt><dd>kinds of credit behind one Wallet button</dd></div>
+            <div class="ab-appear" style="--d: 200ms"><dt>4</dt><dd>connected states, redesigned end to end</dd></div>
+          </dl>
+          <div class="cs-todo">
+            <h3>what I haven't designed yet</h3>
+            <ul>
+              <li>Unlock fails because of a network or server error. There's no error or retry state yet.</li>
+              <li>Several cashbacks pending at once. I haven't decided if the home card should show a count, the nearest deadline or the biggest amount.</li>
+              <li>Status leans on colour alone (red, grey). People who are colour-blind need an icon or a word as well.</li>
+              <li>A brand new user with an empty wallet, and a wallet with history but nothing to do right now.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Looking back ========== -->
+      <section class="cs-section" id="reflect" aria-labelledby="reflectTitle">
+        <div class="ab-wrap cs-prose">
+          <div class="cs-side">
+            <p class="ab-kicker k-blue" data-reveal>looking back</p>
+            <h2 class="ab-title" id="reflectTitle" data-reveal="150">what I'd do differently</h2>
+          </div>
+          <p class="ab-copy">I'd get three to five people to walk through it before calling it finished. On my own I can't tell whether someone reads "pending" the way I meant it.</p>
+          <p class="ab-copy">The habit I'm keeping is checking my own drafts as hard as I checked the original app.</p>
+        </div>
+      </section>
+
+      <!-- ========== Next ========== -->
+      <section class="cs-section cs-next" aria-labelledby="nextTitle">
+        <div class="ab-wrap ab-head cs-center">
+          <p class="ab-kicker k-orange" data-reveal>thanks for reading</p>
+          <h2 class="ab-title" id="nextTitle" data-reveal="150">see what else I've worked on</h2>
+        </div>
+        <!-- Filled from case-studies/*.yml by case-study.js: every card except this page's own -->
+        <ul class="ab-wrap cs-more" id="moreWork"></ul>
+      </section>
+    </main>
+
+    <!-- @partial footer -->
+    <!-- @partial nav -->
+    <!-- @partial note -->
+
+    <script type="module" src="/src/pages/case-study/case-study.js"></script>
+  </body>
+</html>

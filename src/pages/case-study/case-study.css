@@ -1,0 +1,803 @@
+/* ---------- Case study page ----------
+ * Built on the About page (shared type, column, kickers, back button, paper cards).
+ * Order follows docs/case-study-research.md: outcome and facts first, a ten-second summary,
+ * proof you can touch, then the reasoning (cause, decisions), the screens, honest results.
+ * Phones are real screenshots and Figma exports in a simple bezel.
+ */
+
+.cs-page { --phone-r: 30px; }
+:where(.cs-page main) ol { margin: 0; padding: 0; } /* low weight, so each list keeps its own spacing */
+
+.cs-section {
+  padding: clamp(64px, 11svh, 128px) 0 0;
+}
+.cs-center { text-align: center; justify-items: center; }
+.cs-center .ab-kicker { transform-origin: 50% 100%; }
+.cs-center-row { justify-content: center; }
+.cs-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A section's opening: label and heading on the left, the text in a reading column beside it,
+   so the page reads across its full width instead of leaving the right half empty.
+   Tablet and phone stack them. */
+.cs-prose {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+.cs-side { display: grid; justify-items: start; gap: 2px; }
+.cs-prose > :not(.cs-side) { max-width: 40em; }
+@media (min-width: 1024px) {
+  .cs-prose {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: clamp(40px, 5vw, 80px);
+    /* No row gap: the heading spans spare rows, and gaps between empty rows would add up */
+    row-gap: 0;
+    align-items: start;
+  }
+  .cs-side {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+    position: sticky;
+    top: calc(var(--topbar-room) + 48px);
+  }
+  .cs-side .ab-title { font-size: calc(var(--fs-title) * 0.84); }
+  .cs-prose > :not(.cs-side) { grid-column: 2; }
+  .cs-prose > :not(.cs-side) + :not(.cs-side) { margin-top: 18px; }
+  /* The text starts level with the heading, not with the label above it */
+  .cs-prose > .cs-side + * { margin-top: calc(var(--fs-title) * 0.66 + 26px); }
+}
+
+/* ---------- The phone ---------- */
+.cs-phone {
+  position: relative;
+  aspect-ratio: 9 / 19.5;
+  border-radius: var(--phone-r);
+  padding: 7px;
+  background: #1d1b1f;
+  box-shadow:
+    inset 0 0 0 1.5px #3a373d,
+    10px 18px 28px rgba(60, 25, 5, 0.22),
+    2px 4px 8px rgba(60, 25, 5, 0.16);
+}
+.cs-phone > img {
+  width: 100%;
+  height: 100%;
+  /* Screens are 9:19.2 to 9:20; filling the 9:19.5 bezel stretches them by at most 2.5%,
+     invisible, and keeps pin and hotspot positions exact fractions of the screenshot. */
+  object-fit: fill;
+  border-radius: calc(var(--phone-r) - 7px);
+  background: #fff;
+}
+
+/* ================= Hero ================= */
+.cs-hero {
+  padding: calc(var(--topbar-room) + clamp(56px, 10svh, 110px)) 0 0;
+}
+.cs-hero-grid {
+  width: min(var(--hello-max), 100% - 2 * var(--gut));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 4vw, 72px);
+}
+.cs-hero-text {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+.cs-hero-text .ab-lede { max-width: 34em; }
+.cs-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cs-tags li {
+  padding: 6px 12px 5px;
+  border-radius: 99px;
+  border: 1.2px solid rgba(89, 31, 3, 0.28);
+  font: 600 13px/1.2 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-heading);
+}
+.cs-hero-art {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, clamp(150px, 15vw, 220px));
+  gap: clamp(14px, 1.6vw, 26px);
+  padding-bottom: 36px;
+}
+.cs-tilt-l { rotate: -3deg; translate: 0 18px; }
+.cs-tilt-r { rotate: 2.5deg; }
+.cs-hero-art figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  font: 600 18px/1.2 var(--font-ui);
+  letter-spacing: -0.2px;
+  color: var(--ink-orange);
+}
+.cs-hero-art figcaption span:last-child { color: #3d7a2a; }
+
+/* Quick facts strip */
+.cs-meta {
+  width: min(var(--hello-max), 100% - 2 * var(--gut));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin-top: clamp(40px, 7svh, 72px);
+  border-block: 1.2px solid rgba(89, 31, 3, 0.18);
+}
+.cs-meta > div {
+  padding: 18px 16px 18px 0;
+}
+.cs-meta > div + div { padding-left: 16px; border-left: 1.2px solid rgba(89, 31, 3, 0.12); }
+.cs-meta dt {
+  font: 600 12px/1.2 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.cs-meta dd {
+  margin: 6px 0 0;
+  font: 600 var(--fs-body-sm)/1.3 var(--font-ui);
+  color: var(--ink-heading);
+}
+
+/* ================= Paper cards (in short, the three credit types) ================= */
+.cs-short { padding-top: clamp(40px, 7svh, 72px); }
+.cs-short-grid,
+.cs-three {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+}
+.cs-paper {
+  position: relative;
+  isolation: isolate;
+  padding: 22px 24px 26px;
+  color: var(--cream-text);
+}
+.cs-paper:nth-child(1) { rotate: -1deg; }
+.cs-paper:nth-child(2) { rotate: 0.8deg; }
+.cs-paper:nth-child(3) { rotate: -0.6deg; }
+.cs-paper::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--tear) * -1);
+  z-index: -1;
+  background: var(--speck) 0 0 / var(--tile), var(--c);
+  border-radius: 6px;
+  -webkit-mask: var(--torn);
+  mask: var(--torn);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}
+.cs-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 6px;
+  box-shadow: 8px 12px 12px rgba(40, 15, 0, 0.18);
+  pointer-events: none;
+}
+.cs-paper p {
+  margin-top: 12px;
+  font: 500 var(--fs-body-sm) / 1.45 var(--font-copy);
+  text-wrap: pretty;
+}
+
+/* ================= Try it: a guided panel ================= */
+/* Instructions on the left, the two phones side by side on the right, each with its own tag,
+   progress dots and a caption that changes with every tap. */
+.cs-try-panel {
+  width: min(var(--hello-max), 100% - 2 * var(--gut));
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: 28px;
+  background: rgba(255, 252, 248, 0.78);
+  box-shadow: 0 0 0 1.2px rgba(89, 31, 3, 0.1), 0 24px 50px rgba(60, 25, 5, 0.08);
+}
+.cs-try-intro {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.cs-try-intro .ab-title { font-size: calc(var(--fs-title) * 0.84); }
+.cs-try-steps {
+  list-style: none;
+  counter-reset: s;
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.cs-try-steps li {
+  counter-increment: s;
+  position: relative;
+  padding-left: 40px;
+  font: 500 var(--fs-body-sm) / 1.45 var(--font-copy);
+  color: var(--ab-copy);
+}
+.cs-try-steps li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: -1px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #3a86c8;
+  color: #fff;
+  font: 800 13px/1 var(--font-ui);
+}
+.cs-try-steps b { color: var(--ink-heading); font-weight: 700; }
+.cs-try-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.cs-try-reset svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cs-try-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 3.5vw, 56px);
+}
+.cs-demo {
+  /* Phone and caption fit on one screen */
+  width: clamp(200px, min(20vw, (100svh - 300px) * 9 / 19.5), 270px);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  align-content: start;
+}
+.cs-demo .cs-phone { width: 100%; }
+.cs-demo-tag {
+  padding: 6px 12px 5px;
+  border-radius: 99px;
+  font: 600 12px/1.2 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cs-demo-tag.is-old { background: rgba(152, 13, 25, 0.1); color: var(--ink-red); }
+.cs-demo-tag.is-new { background: rgba(61, 122, 42, 0.12); color: #2f6b20; }
+.cs-demo-progress { display: flex; gap: 6px; }
+.cs-demo-progress i {
+  width: 22px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(89, 31, 3, 0.14);
+  transition: background-color 300ms var(--ease-out);
+}
+.cs-demo-progress i.on { background: var(--ink-orange); }
+.is-done .cs-demo-progress i.on { background: #3d7a2a; }
+#demoBefore.is-done .cs-demo-progress i.on { background: var(--ink-red); }
+.cs-shot {
+  position: absolute;
+  inset: 7px;
+  width: calc(100% - 14px) !important;
+  height: calc(100% - 14px) !important;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+.cs-shot.is-on { opacity: 1; }
+.cs-hot {
+  position: absolute;
+  /* --x, --y, --w, --h are fractions of the screenshot, which sits 7px inside the bezel
+     (left/width % are of the phone's width, top/height % of its height) */
+  left: calc(7px + (100% - 14px) * var(--x));
+  top: calc(7px + (100% - 14px) * var(--y));
+  width: calc((100% - 14px) * var(--w));
+  height: calc((100% - 14px) * var(--h));
+  border-radius: 10px;
+  color: transparent;
+  font-size: 0;
+  outline-offset: 2px;
+  z-index: 2;
+}
+/* A soft ring pulses on the thing to tap, so it's obvious where to press. */
+.cs-hot::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink-orange);
+  animation: cs-ping 1.8s var(--ease-out) infinite;
+}
+@keyframes cs-ping {
+  0% { opacity: 0.95; scale: 0.92; }
+  70%, 100% { opacity: 0; scale: 1.18; }
+}
+.cs-hot[hidden] { display: none; }
+/* A small "tap" bubble above the target */
+.cs-tap {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  translate: -50% 0;
+  padding: 4px 8px 3px;
+  border-radius: 6px;
+  background: var(--ink-orange);
+  color: #fff;
+  font: 700 11px/1 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: cs-bob 1.8s var(--ease-out) infinite;
+}
+.cs-tap::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% -1px;
+  border: 5px solid transparent;
+  border-top-color: var(--ink-orange);
+}
+/* Targets at the very top of the screen get the bubble underneath, pointing up */
+.cs-hot-top .cs-tap { bottom: auto; top: calc(100% + 9px); }
+.cs-hot-top .cs-tap::after { top: auto; bottom: 100%; translate: -50% 1px; border-top-color: transparent; border-bottom-color: var(--ink-orange); }
+@keyframes cs-bob {
+  0%, 100% { translate: -50% 0; }
+  50% { translate: -50% -3px; }
+}
+.cs-demo-note {
+  min-height: 4.6em;
+  max-width: 28ch;
+  text-align: center;
+  font: 500 var(--fs-body-sm) / 1.45 var(--font-copy);
+  color: var(--ab-copy);
+  text-wrap: pretty;
+}
+.cs-link {
+  font: 600 var(--fs-body-sm) / 1.4 var(--font-ui);
+  color: var(--ink-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* ================= What I found ================= */
+.cs-audit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 64px);
+  margin-top: clamp(48px, 8svh, 88px);
+  padding-inline: clamp(0px, 3vw, 48px);
+}
+.cs-audit-shot { display: grid; gap: 14px; }
+.cs-audit-shot figcaption {
+  text-align: center;
+  font: 600 18px/1.2 var(--font-ui);
+  letter-spacing: -0.2px;
+  color: var(--ink-orange);
+}
+.cs-pin {
+  position: absolute;
+  left: calc(7px + (100% - 14px) * var(--x));
+  top: calc(7px + (100% - 14px) * var(--y));
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink-red);
+  color: #fff;
+  font: 800 15px/1 var(--font-ui);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(80, 10, 10, 0.35);
+}
+.cs-findings {
+  list-style: none;
+  counter-reset: f;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px clamp(24px, 4vw, 56px);
+  margin-top: clamp(56px, 9svh, 96px);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 22px;
+  background: rgba(255, 252, 248, 0.72);
+  box-shadow: 0 0 0 1.2px rgba(89, 31, 3, 0.1);
+}
+.cs-findings li {
+  counter-increment: f;
+  position: relative;
+  padding-left: 46px;
+  font: 500 var(--fs-body-sm) / 1.5 var(--font-copy);
+  color: var(--ab-copy);
+  text-wrap: pretty;
+}
+.cs-findings li::before {
+  content: counter(f);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink-red);
+  color: #fff;
+  font: 800 15px/1 var(--font-ui);
+}
+.cs-findings b,
+.cs-gaveup b { color: var(--ink-heading); font-weight: 700; }
+
+/* ================= The real cause ================= */
+#cause .cs-three { margin-top: clamp(28px, 5svh, 48px); }
+.cs-quote {
+  position: relative;
+  margin: clamp(44px, 8svh, 80px) 0 0;
+  padding: clamp(28px, 3vw, 40px) clamp(28px, 4vw, 56px) clamp(26px, 3vw, 36px) clamp(76px, 8vw, 120px);
+  border-radius: 24px;
+  background: rgba(255, 252, 248, 0.78);
+  box-shadow: 0 0 0 1.2px rgba(89, 31, 3, 0.1);
+}
+.cs-quote-mark {
+  position: absolute;
+  left: clamp(18px, 2.5vw, 34px);
+  top: clamp(6px, 1vw, 14px);
+  font: 700 clamp(110px, 11vw, 160px) / 1 Georgia, 'Times New Roman', serif;
+  color: var(--ink-orange);
+}
+.cs-quote blockquote { margin: 0; }
+.cs-quote blockquote p {
+  max-width: 30em;
+  font: italic 500 clamp(24px, 2.3vw, 31px) / 1.3 var(--font-copy);
+  letter-spacing: -0.4px;
+  color: var(--ink-heading);
+  text-wrap: pretty;
+}
+.cs-quote figcaption {
+  margin-top: 16px;
+  font: 600 12px/1.2 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ================= Decisions ================= */
+.cs-decision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(44px, 8svh, 88px);
+}
+.cs-flip .cs-decision-text { order: 2; }
+.cs-decision-text {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: 34em;
+}
+.cs-no {
+  font: 800 40px/1 var(--font-ui);
+  letter-spacing: -1px;
+  color: var(--ink-orange);
+}
+.cs-decision h3 {
+  font: 800 clamp(26px, 2.3vw, 32px) / 1.05 var(--font-ui);
+  letter-spacing: -0.8px;
+  color: var(--ink-heading);
+  text-wrap: balance;
+}
+.cs-gaveup {
+  margin-top: 4px;
+  padding: 12px 16px;
+  border: 1.2px dashed rgba(213, 104, 55, 0.55);
+  background: rgba(245, 111, 60, 0.07);
+  border-radius: 10px;
+  font: 500 var(--fs-body-sm) / 1.45 var(--font-copy);
+  color: var(--ab-copy);
+}
+.cs-decision-art {
+  display: flex;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.cs-decision-art .cs-phone { width: clamp(160px, 15vw, 220px); }
+.cs-decision-art .cs-phone:nth-child(2) { translate: 0 28px; }
+
+/* ================= The redesign: a sideways reel ================= */
+.cs-screens .ab-head,
+.cs-next .ab-head { margin-bottom: clamp(28px, 5svh, 48px); gap: 6px; }
+.cs-screens .ab-copy { max-width: 36em; }
+.cs-screens .ab-copy { max-width: 34em; }
+.cs-reel {
+  list-style: none;
+  display: flex;
+  gap: clamp(20px, 2.2vw, 32px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 10px max(var(--gut), (100vw - var(--max)) / 2) 36px;
+  scroll-padding-inline: max(var(--gut), (100vw - var(--max)) / 2);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(89, 31, 3, 0.3) transparent;
+}
+.cs-reel:focus-visible { outline-offset: -4px; }
+.cs-reel li {
+  flex: none;
+  width: clamp(200px, 18vw, 250px);
+  scroll-snap-align: start;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.cs-reel p {
+  font: 500 var(--fs-body-sm) / 1.45 var(--font-copy);
+  color: var(--ab-copy);
+  text-wrap: pretty;
+}
+.cs-reel b { color: var(--ink-heading); }
+
+/* Wide screens: no sideways scrolling with a mouse; the screens wrap, four then three. */
+@media (min-width: 1280px) {
+  .cs-reel {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    row-gap: 48px;
+    width: min(var(--max), 100% - 2 * var(--gut));
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+  .cs-reel li { width: calc((100% - 3 * 32px) / 4); }
+}
+
+/* ================= Shippable: plain cards ================= */
+#ship .cs-three { margin-top: clamp(28px, 5svh, 48px); }
+.cs-card {
+  padding: 22px 24px 24px;
+  border-radius: 14px;
+  background: rgba(255, 250, 244, 0.6);
+  box-shadow: 0 0 0 1.2px rgba(89, 31, 3, 0.12), 6px 10px 20px rgba(60, 25, 5, 0.08);
+}
+.cs-card h3 {
+  font: 800 22px/1.1 var(--font-ui);
+  letter-spacing: -0.5px;
+  color: var(--ink-heading);
+}
+.cs-card p {
+  margin-top: 10px;
+  font: 500 var(--fs-body-sm) / 1.5 var(--font-copy);
+  color: var(--ab-copy);
+}
+
+/* ================= What's real ================= */
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  margin-top: clamp(28px, 5svh, 48px);
+}
+.cs-stats > div {
+  padding: 20px 20px 22px;
+  border-top: 3px solid var(--ink-heading);
+}
+.cs-stats dt {
+  font: 800 clamp(48px, 5vw, 72px) / 0.9 var(--font-ui);
+  letter-spacing: -2px;
+  color: var(--ink-heading);
+}
+.cs-stats dd {
+  margin: 10px 0 0;
+  font: 500 var(--fs-body-sm) / 1.4 var(--font-copy);
+  color: var(--ab-copy);
+}
+.cs-todo {
+  margin-top: clamp(36px, 6svh, 60px);
+  max-width: 44em;
+}
+.cs-todo h3 {
+  font: 800 24px/1.1 var(--font-ui);
+  letter-spacing: -0.5px;
+  color: var(--ink-heading);
+}
+.cs-todo ul {
+  margin-top: 14px;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 8px;
+}
+.cs-todo li {
+  font: 500 var(--fs-body-sm) / 1.5 var(--font-copy);
+  color: var(--ab-copy);
+}
+.cs-todo li::marker { color: var(--ink-orange); }
+
+/* ================= Next ================= */
+.cs-next { padding-bottom: clamp(40px, 8svh, 96px); }
+
+/* The other case studies: picture on the card's colour, then label, title, tags, way in. */
+.cs-more {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+}
+.cs-more-card {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255, 250, 244, 0.72);
+  box-shadow: 0 0 0 1.2px rgba(89, 31, 3, 0.12), 8px 14px 24px rgba(60, 25, 5, 0.1);
+  color: inherit;
+  text-decoration: none;
+  transition: translate 380ms var(--spring-bouncy), box-shadow 300ms var(--ease-out);
+}
+.cs-more-shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: end center;
+  padding: 18px 18px 0;
+  background: linear-gradient(180deg, var(--c), var(--c2));
+  overflow: hidden;
+}
+.cs-more-shot img,
+.cs-more-shot video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 -2px 18px rgba(0, 0, 0, 0.18);
+  transition: translate 500ms var(--ease-out);
+}
+.cs-more-soon {
+  align-self: center;
+  font: 600 14px/1.2 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  padding-bottom: 18px;
+}
+.cs-more-text {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px 20px 22px;
+}
+.cs-more-label {
+  font: 600 12px/1.2 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.cs-more-title {
+  font: 800 21px/1.15 var(--font-ui);
+  letter-spacing: -0.4px;
+  color: var(--ink-heading);
+  text-wrap: balance;
+}
+.cs-more-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cs-more-tags span {
+  padding: 4px 9px 3px;
+  border-radius: 99px;
+  border: 1px solid rgba(89, 31, 3, 0.2);
+  font: 600 11px/1.2 var(--font-ui);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-heading);
+}
+.cs-more-cta {
+  margin-top: 4px;
+  font: 600 var(--fs-body-sm)/1.3 var(--font-ui);
+  color: var(--ink-red);
+}
+div.cs-more-card .cs-more-cta { color: var(--ink-muted); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
+  a.cs-more-card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 0 0 1.2px rgba(89, 31, 3, 0.16), 10px 20px 32px rgba(60, 25, 5, 0.16);
+  }
+  a.cs-more-card:hover .cs-more-shot img { translate: 0 -6px; }
+}
+a.cs-more-card:focus-visible { outline: 2px solid var(--ink-red); outline-offset: 4px; }
+
+/* ================= Tablet ================= */
+@media (max-width: 1279px) {
+  .cs-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-meta > div:nth-child(4) { padding-left: 0; border-left: 0; }
+  .cs-meta > div:nth-child(n + 4) { border-top: 1.2px solid rgba(89, 31, 3, 0.12); }
+}
+@media (max-width: 1023px) {
+  .cs-try-panel { grid-template-columns: 1fr; }
+  .cs-hero-grid { grid-template-columns: 1fr; }
+  .cs-hero-art { justify-self: center; grid-template-columns: repeat(2, clamp(140px, 30vw, 210px)); }
+  .cs-decision { grid-template-columns: 1fr; }
+  .cs-flip .cs-decision-text { order: 0; }
+  .cs-decision-art { justify-content: center; }
+  .cs-findings { grid-template-columns: 1fr; }
+  .cs-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ================= Phone ================= */
+@media (max-width: 760px) {
+  .cs-page { --phone-r: 24px; }
+  .cs-short-grid,
+  .cs-three { grid-template-columns: 1fr; }
+  .cs-paper:nth-child(n) { rotate: none; }
+  .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-meta > div:nth-child(n) { padding: 14px 12px 14px 0; border-left: 0; border-top: 0; }
+  .cs-meta > div:nth-child(even) { padding-left: 12px; border-left: 1.2px solid rgba(89, 31, 3, 0.12); }
+  .cs-meta > div:nth-child(n + 3) { border-top: 1.2px solid rgba(89, 31, 3, 0.12); }
+  .cs-try-grid { gap: 12px; }
+  .cs-demo { width: calc(50% - 6px); }
+  .cs-demo-note { font-size: 14px; }
+  .cs-try-panel { padding: 22px 16px 24px; border-radius: 22px; }
+  .cs-quote { padding: 64px 22px 24px; }
+  .cs-quote-mark { top: 4px; left: 18px; font-size: 90px; }
+  .cs-audit {
+    grid-template-columns: repeat(3, 72%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px var(--gut) 18px;
+    margin-inline: calc(var(--gut) * -1);
+    width: 100vw;
+    max-width: none;
+    gap: 18px;
+  }
+  .cs-audit-shot { scroll-snap-align: center; }
+  .cs-pin { width: 26px; height: 26px; font-size: 13px; }
+  .cs-decision-art .cs-phone { width: min(42vw, 180px); }
+  .cs-reel li { width: 62vw; }
+  .cs-stats > div { padding: 16px 4px 18px; }
+  .cs-more { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-hot::after { animation: none; opacity: 0.8; }
+  .cs-shot { transition: none; }
+}
+
+/* Section labels: a solid colour block in Grift, white text (Figma 378:96) */
+.cs-page .ab-kicker {
+  display: inline-block;
+  padding: 0.2em 0.55em 0.24em;
+  margin-bottom: 10px;
+  font: 600 calc(var(--fs-title) * 0.66) / 1.02 var(--font-ui);
+  letter-spacing: -0.03em;
+  color: #fff;
+  background: #4594e3;
+  rotate: none;
+}
+.cs-page .ab-kicker.k-blue { background: #4594e3; }
+.cs-page .ab-kicker.k-orange { background: #e0662f; }
+.cs-page .ab-kicker.k-green { background: #5c9a3c; }
+.cs-page .ab-kicker.k-gold { background: #d18d16; }

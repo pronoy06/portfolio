@@ -15,6 +15,6 @@ export default defineConfig({
     // Built JS/CSS go to /_app/ with a content hash in the name, so vercel.json can let browsers
     // keep them for a year. Images and fonts stay in /assets/ (public/) with a one-day cache.
     assetsDir: '_app',
-    rollupOptions: { input: { main: page('index.html'), about: page('about/index.html') } },
+    rollupOptions: { input: { main: page('index.html'), about: page('about/index.html'), lenskart: page('work/lenskart-wallet/index.html') } },
   },
 });

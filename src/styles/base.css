@@ -128,7 +128,11 @@ html {
 
 body {
   /* The linen texture runs down the whole page so the sections join without a seam. */
-  background: #f8eadd url('/assets/bg-stamp.webp') center top / max(100%, 1500px) auto repeat-y;
+  /* The texture at 55% on white (Figma 372:92): a 45% white wash over it gives the same result. */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
+    #f8eadd url('/assets/bg-stamp.webp') center top / max(100%, 1500px) auto repeat-y;
+  background-color: #fbf4ee;
   color: var(--ink-dark);
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
