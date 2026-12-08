@@ -3,7 +3,7 @@ title: AI SalesCoach for Google Pixel Retail
 client: BrandContext
 client_logo: /uploads/work/logos/brandcontext.svg
 partner_logo: /uploads/work/logos/google.svg
-summary: An AI coach inside Google's OneHub retail app. Reps generate tailored pitches, rehearse live voice and video role-plays with AI customers, get scored feedback, and build product knowledge through quizzes, flashcards and audio briefings.
+summary: An AI coach inside Google's OneHub retail app. Sales representatives generate tailored pitches, rehearse live voice and video role-plays with AI customers, get scored feedback, and build product knowledge through quizzes, flashcards and audio briefings.
 tags:
   - AI / GenAI UX
   - Conversational UI
@@ -13,6 +13,6 @@ tags:
 colour: blue
 media: /uploads/work/salescoach.webp
 media_alt: "Sales pitch simulation screens: practice setup, a live video role-play with coaching, and scored feedback"
-link:
+link: /work/ai-salescoach/
 order: 2
 draft: false

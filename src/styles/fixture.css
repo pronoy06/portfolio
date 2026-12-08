@@ -1,0 +1,4 @@
+/* Fixture Compliance case study (work/fixture-compliance/). Same shell as the other case study pages
+   (nav, back button, kickers, "more work" cards, footer), then its own Google-style page. */
+@import './case-study.css';
+@import '../pages/fixture/fixture.css';

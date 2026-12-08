@@ -12,6 +12,6 @@ tags:
 colour: teal
 media: /uploads/work/fixture-compliance.webp
 media_alt: "Fixture report screen showing a compliance score of 82, devices on display or missing, and AI notes"
-link:
+link: /work/fixture-compliance/
 order: 3
 draft: false
