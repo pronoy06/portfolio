@@ -246,7 +246,10 @@
   inset: 6px;
   width: calc(100% - 12px);
   height: calc(100% - 12px);
-  object-fit: cover;
+  /* The whole picture, never cropped. Where its shape differs from the frame, the spare space
+     is filled with the colours of the picture's own edges (work.js), so it reads as one image. */
+  object-fit: contain;
+  background: var(--edge, #fffdfb);
 }
 /* "Coming soon" rubber stamp, for a card that has no picture yet */
 .wcard-soon {

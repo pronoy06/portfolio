@@ -95,6 +95,42 @@ const cards = [...section.querySelectorAll('.wcard')].map((el) => ({
 }));
 const n = cards.length;
 
+/* Pictures are shown whole (object-fit: contain). Fill the spare bands with the colours along
+   the picture's edges: top and bottom rows when the picture is wider than its frame, left and
+   right columns when it's taller. */
+const edgeOf = new Map(); // img → { top, bottom, left, right }
+function readEdges(img) {
+  try {
+    const w = 48, h = Math.max(1, Math.round((48 * img.naturalHeight) / img.naturalWidth));
+    const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, w, h);
+    const avg = (x, y, cw, ch) => {
+      const d = g.getImageData(x, y, cw, ch).data;
+      let r = 0, gr = 0, b = 0;
+      for (let i = 0; i < d.length; i += 4) (r += d[i]), (gr += d[i + 1]), (b += d[i + 2]);
+      const k = d.length / 4;
+      return `rgb(${Math.round(r / k)} ${Math.round(gr / k)} ${Math.round(b / k)})`;
+    };
+    edgeOf.set(img, { top: avg(0, 0, w, 1), bottom: avg(0, h - 1, w, 1), left: avg(0, 0, 1, h), right: avg(w - 1, 0, 1, h) });
+  } catch {
+    // a picture from another site can't be read: the frame's paper colour stays
+  }
+}
+function fillEdges() {
+  for (const [img, e] of edgeOf) {
+    const wide = img.naturalWidth / img.naturalHeight > img.clientWidth / Math.max(1, img.clientHeight);
+    img.style.setProperty('--edge', wide ? `linear-gradient(${e.top}, ${e.bottom})` : `linear-gradient(90deg, ${e.left}, ${e.right})`);
+  }
+}
+cards.forEach(({ el }) => {
+  const img = el.querySelector('.wcard-shot img');
+  if (!img) return;
+  const ready = () => (readEdges(img), fillEdges());
+  if (img.complete && img.naturalWidth) ready();
+  else img.addEventListener('load', ready, { once: true });
+});
+
 /* Each card's text comes in line by line the first time it reaches the top of the stack
    (the first card waits until the section is on screen). After that it stays put. */
 let seen = false;
@@ -161,6 +197,7 @@ function layout() {
   // The track: the intro, then one step of scroll per card, plus a short rest at the end.
   section.style.height = reduceMotion.matches ? '' : `${vh + vh * INTRO + (n - 1) * vh * STEP + vh * 0.25}px`;
   update();
+  fillEdges();
 }
 
 const ease = (t) => t * t * (3 - 2 * t);
@@ -240,6 +277,7 @@ onSmoothScroll(() => {
    jump mid-scroll, so only a real change (width, rotation, a big height change) re-lays them out. */
 let lastW = innerWidth;
 let lastH = innerHeight;
+addEventListener('resize', () => requestAnimationFrame(fillEdges));
 addEventListener('resize', () => {
   if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
   lastW = innerWidth;
