@@ -2,31 +2,72 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>AI SalesCoach for Google Pixel retail · Pronoy Sharma · Product Designer</title>
-    <meta name="description" content="Client work for Google at BrandContext: an AI coach inside OneHub where Pixel sales representatives build a pitch for one customer, rehearse it in a live role-play with an AI customer, and get coached and scored." />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>
+      AI SalesCoach for Google Pixel retail · Pronoy Sharma · Product Designer
+    </title>
+    <meta
+      name="description"
+      content="Client work for Google at BrandContext: an AI coach inside OneHub where Pixel sales representatives build a pitch for one customer, rehearse it in a live role-play with an AI customer, and get coached and scored."
+    />
     <meta name="theme-color" content="#f3e7d9" />
     <link rel="canonical" href="https://pronoyux.in/work/ai-salescoach/" />
-    <meta property="og:title" content="Helping Pixel sales representatives practise the pitch · Pronoy Sharma" />
-    <meta property="og:description" content="AI SalesCoach: pitch building, live AI role-play with coaching, and a score you can look inside. Designed from the first chatbot to the V2 that shipped." />
-    <meta property="og:image" content="https://pronoyux.in/uploads/work/salescoach.webp" />
+    <meta
+      property="og:title"
+      content="Helping Pixel sales representatives practise the pitch · Pronoy Sharma"
+    />
+    <meta
+      property="og:description"
+      content="AI SalesCoach: pitch building, live AI role-play with coaching, and a score you can look inside. Designed from the first chatbot to the V2 that shipped."
+    />
+    <meta
+      property="og:image"
+      content="https://pronoyux.in/uploads/work/salescoach.webp"
+    />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <link rel="preload" href="/assets/fonts/grift-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/grift-600.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/assets/fonts/grift-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/grift-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/manrope-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="preload" href="/assets/bg-stamp.webp" as="image" />
 
     <!-- The nav rail sits where it does on the home page (same 1440 × 840 frame maths). -->
     <script>
       (function () {
-        var m = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+        var m = matchMedia(
+          '(max-width: 760px) and (orientation: portrait)',
+        ).matches;
         var t = !m && matchMedia('(max-width: 1279px)').matches;
-        var w = m ? 390 : t ? 1194 : 1440, h = 840;
+        var w = m ? 390 : t ? 1194 : 1440,
+          h = 840;
         var d = document.documentElement;
-        d.style.setProperty('--stage-scale', Math.min(d.clientWidth / w, d.clientHeight / h, m ? 1.4 : 1));
+        d.style.setProperty(
+          '--stage-scale',
+          Math.min(d.clientWidth / w, d.clientHeight / h, m ? 1.4 : 1),
+        );
       })();
     </script>
     <link rel="stylesheet" href="/src/styles/salescoach.css" />
@@ -35,8 +76,15 @@
   <body class="about-page cs-page gx-page">
     <!-- @partial defs -->
 
-    <a class="tile ab-back" id="abBack" href="/#work" aria-label="Back to my work">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" /></svg>
+    <a
+      class="tile ab-back"
+      id="abBack"
+      href="/#work"
+      aria-label="Back to my work"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
+      </svg>
       <span class="tip">Back</span>
     </a>
 
@@ -44,257 +92,1897 @@
       <!-- Built from the "AI SalesCoach · Google style" boards on the Case studies design canvas.
            Every fact comes from the SalesCoach board; dashed tags mark what Pronoy still has to confirm. -->
       <article class="gx">
-      <header class="hero" id="top">
-        <p class="eyebrow ab-appear"><span class="gd" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Google · client project at BrandContext</p>
-        <h1 class="h1" data-reveal="120">Helping Pixel sales representatives <span class="hl">practise the pitch</span> before the customer walks in</h1>
-        <div class="hrow">
-          <p class="lede ab-appear" style="--d:350ms">AI SalesCoach lives inside OneHub, Google's retail app. A sales representative builds a pitch for one specific customer, rehearses it in a live voice or video role-play with an AI customer, and gets coached and scored along the way. I designed it from its first chatbot version to the V2 that shipped, on phone and desktop.</p>
-          <div class="ab-appear" style="--d:480ms"><dl class="meta"><div class="w"><dt>Role</dt><dd>Product designer</dd></div><div><dt>Platform</dt><dd>Android (OneHub) and desktop web</dd></div><div><dt>Status</dt><dd><span class="live">Shipped, representatives use it</span></dd></div><div><dt>Timeline</dt><dd>6 Months</dd></div><div><dt>Worked with</dt><dd>PMs and engineers</dd></div></dl></div>
-        </div>
-        <ul class="chips ab-appear" style="--d:600ms" aria-label="Kind of work"><li>AI and GenAI UX</li><li>Conversational UI</li><li>Enterprise</li><li>Phone and desktop</li><li>0 to 1</li></ul>
-        <div class="ab-appear" style="--d:700ms"><div class="nda" role="note"><span class="nda-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg></span><p><b>Shared under NDA.</b> This was client work for Google, so this page is a limited version: real names, data and some screens are left out or rebuilt. When we talk, I'm happy to walk you through the full project and the thinking behind it.</p></div></div>
-      </header>
-      <figure class="ab-appear" style="--d:250ms">
-        <div class="shot"><img src="/uploads/work/salescoach.webp" alt="Three phone screens: simulation setup with a customer profile, a live video role-play with a red Coaching Pause card, and detailed feedback with a score of 80 out of 100" width="1600" height="1000" fetchpriority="high"></div>
-        <figcaption class="cap">Setting up a practice session, the live role-play with a coaching pause, and the feedback after. Logos and real data removed.</figcaption>
-      </figure>
-      <section class="sec" aria-labelledby="t-short">
-        <div class="head"><p class="kick c-blue">In short</p><h2 class="h2" id="t-short" data-reveal="80">The project in thirty seconds</h2></div>
-        <ol class="short">
-          <li class="s-red ab-appear"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg></span><h3>The problem</h3></div><p>Sales representatives selling Pixel in stores have to know the product, answer the doubts a switching customer brings, and still sound confident. They needed somewhere to prepare for that conversation before having it for real.</p></li>
-          <li class="s-blue ab-appear" style="--d:120ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h4l11-11-4-4-11 11z"/><path d="M14 6l4 4"/></svg></span><h3>What I did</h3></div><p>Designed seven modules around one chat home: pitch creation, pitch analysis, live role-play, audio overview, flashcards, quizzes and a glossary. Then I redesigned the core flows for V2 and adapted everything to desktop.</p></li>
-          <li class="s-grn ab-appear" style="--d:240ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>The result</h3></div><p>It shipped inside OneHub and representatives use it. I don't have usage numbers I can share, so this page sticks to what I designed and why.</p></li>
-        </ol>
-      </section>
-      <section class="sec" aria-labelledby="t-ctx">
-        <div class="head"><p class="kick c-red">Context</p><h2 class="h2" id="t-ctx" data-reveal="80">Built for the people selling Pixel in stores</h2></div>
-        <div class="two top">
-          <div>
-            <p class="p ab-appear">The people using this sell Pixel phones, watches, earbuds and more on the shop floor. Some are Google's own representatives and some work at partners, like Best Buy in the US.</p>
-            <p class="p ab-appear" style="--d:120ms">A typical conversation in the designs: someone walks in with a Galaxy S25 Ultra, says it overheats and has no useful AI, and is looking at a Pixel 10 Pro. The representative has to find out what matters to this person, pick the right features, handle the objections and close.</p>
-            <figure class="ill ill-store ab-appear" style="--d:200ms"><svg viewBox="0 0 560 330" role="img" aria-label="A sales representative at a phone display talks with a customer who has doubts about overheating and AI" focusable="false">
-<ellipse cx="280" cy="300" rx="250" ry="20" fill="#e8eaed"></ellipse>
-<path d="M60 300c-20-120 60-220 220-220s250 90 220 220z" fill="#f8fafd"></path>
-<rect x="160" y="204" width="240" height="14" rx="7" fill="#d2e3fc"></rect>
-<rect x="178" y="218" width="204" height="82" rx="8" fill="#e8f0fe"></rect>
-<rect x="196" y="236" width="80" height="10" rx="5" fill="#d2e3fc"></rect>
-<g>
-  <rect x="204" y="150" width="32" height="54" rx="8" fill="#202124"></rect><rect x="208" y="156" width="24" height="42" rx="5" fill="#4285f4"></rect>
-  <rect x="264" y="142" width="32" height="62" rx="8" fill="#202124"></rect><rect x="268" y="148" width="24" height="50" rx="5" fill="#34a853"></rect>
-  <rect x="324" y="150" width="32" height="54" rx="8" fill="#202124"></rect><rect x="328" y="156" width="24" height="42" rx="5" fill="#fbbc04"></rect>
-</g>
-<g>
-  <rect x="62" y="172" width="82" height="128" rx="38" fill="#1a73e8"></rect>
-  <rect x="84" y="200" width="18" height="12" rx="3" fill="#fff"></rect>
-  <rect x="120" y="196" width="76" height="18" rx="9" fill="#1a73e8" transform="rotate(-8 120 205)"></rect>
-  <circle cx="197" cy="194" r="9" fill="#c68863"></circle>
-  <rect x="94" y="154" width="18" height="22" rx="6" fill="#c68863"></rect>
-  <circle cx="103" cy="138" r="25" fill="#c68863"></circle>
-  <path d="M77 136c0-18 12-28 27-28s27 9 26 26c-8-8-20-12-33-10-8 1-14 5-20 12z" fill="#3c2a21"></path>
-</g>
-<g>
-  <rect x="418" y="174" width="82" height="126" rx="38" fill="#ea4335"></rect>
-  <rect x="380" y="200" width="60" height="18" rx="9" fill="#ea4335"></rect>
-  <rect x="366" y="176" width="22" height="38" rx="5" fill="#5f6368"></rect>
-  <circle cx="380" cy="214" r="8" fill="#f1c27d"></circle>
-  <rect x="450" y="156" width="18" height="22" rx="6" fill="#f1c27d"></rect>
-  <circle cx="459" cy="140" r="25" fill="#f1c27d"></circle>
-  <path d="M432 146c-4-24 8-38 28-38 18 0 30 12 28 34l-2 30c-4-14-6-26-8-36-12 2-26-2-36-12-4 6-8 14-10 22z" fill="#6d4c2f"></path>
-</g>
-<g class="pop" style="--pd:200ms"><rect x="388" y="52" width="138" height="58" rx="20" fill="#fce8e6"></rect><path d="M452 108l-8 18 22-18z" fill="#fce8e6"></path><path d="M418 70c6 6 10 11 10 18a10 10 0 0 1-20 0c0-4 2-7 4-9 0 4 2 6 4 6-1-6 0-10 2-15z" fill="#ea4335"></path><text x="440" y="90" font-family="Grift,sans-serif" font-weight="600" font-size="20" fill="#ea4335">AI?</text><circle cx="500" cy="82" r="5" fill="#ea4335"></circle></g>
-<g class="pop" style="--pd:500ms"><rect x="34" y="52" width="132" height="58" rx="20" fill="#e8f0fe"></rect><path d="M96 108l10 18-22-18z" fill="#e8f0fe"></path><path d="M66 68C68.34 78.66 68.34 78.66 79 81C68.34 83.34 68.34 83.34 66 94C63.66 83.34 63.66 83.34 53 81C63.66 78.66 63.66 78.66 66 68z" fill="#4285f4"></path><circle cx="100" cy="81" r="6" fill="#4285f4"></circle><circle cx="120" cy="81" r="6" fill="#d2e3fc"></circle><circle cx="140" cy="81" r="6" fill="#d2e3fc"></circle></g>
-<g class="pop" style="--pd:700ms"><path d="M286 98C287.8 106.2 287.8 106.2 296 108C287.8 109.8 287.8 109.8 286 118C284.2 109.8 284.2 109.8 276 108C284.2 106.2 284.2 106.2 286 98z" fill="#fbbc04"></path></g>
-<circle cx="530" cy="214" r="6" fill="#34a853"></circle>
-<circle cx="30" cy="232" r="5" fill="#fbbc04"></circle>
-</svg></figure>
-          </div>
-          <div class="panel ui scn ab-appear" style="--d:150ms">
-            <p class="lbl">A typical conversation in the designs</p>
-            <div class="uc cust"><span class="av"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.4-6 8-6s7 2 8 6"/></svg></span><div><p class="t">Walks in with a Galaxy S25 Ultra</p><p class="s">Looking at a Pixel 10 Pro</p><div class="objs"><span>Says it overheats</span><span>Says it has no useful AI</span></div></div></div>
-            <p class="lbl" style="margin-top:6px">The representative has to</p>
-            <ol class="jobs"><li class="ab-appear" style="--d:200ms"><i>1</i>Find out what matters to this person</li><li class="ab-appear" style="--d:340ms"><i>2</i>Pick the right features</li><li class="ab-appear" style="--d:480ms"><i>3</i>Handle the objections</li><li class="ab-appear" style="--d:620ms"><i>4</i>Close</li></ol>
-            <p class="who"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9 5.5 4h13l2 5M4.5 9v11h15V9M3.5 9h17M9.5 20v-5.5h5V20"/></svg>Used by Google's own representatives and by partner representatives, like Best Buy in the US</p>
-          </div>
-        </div>
-      </section>
-      <section class="sec" aria-labelledby="t-mod">
-        <div class="head"><p class="kick c-yel">The product</p><h2 class="h2" id="t-mod" data-reveal="80">One chat home, seven modules</h2><p class="p ab-appear" style="--d:200ms">Everything starts from a <b>chat-first home</b>, so nobody has to learn a menu system. The tools are called modules, and you open them from chips, a menu or just by typing.</p></div>
-        <div class="panel">
-          <div class="hub">
-            <div class="uc ui home" id="chatHome">
-              <div class="top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.6 4.4 3.4 7.4 8.5 8.5-5.1 1.1-7.9 4.1-8.5 8.5-.6-4.4-3.4-7.4-8.5-8.5 5.1-1.1 7.9-4.1 8.5-8.5z"/></svg><p class="t">Chat home</p></div>
-              <p class="bub seq">I have a customer coming in who wants a better camera</p>
-              <span class="typing seq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <p class="bot seq">Want to build a pitch for them, or practise it first?</p>
-              <div class="mchips seq" role="group" aria-label="Open a module"><button type="button" data-mod="create">Create a pitch</button><button type="button" data-mod="analyse">Analyse my pitch</button><button type="button" data-mod="roleplay">Role-play</button><button type="button" data-mod="audio">Audio overview</button></div>
-              <div class="inp"><span>Type, or pick a module</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
-              <p class="warn">Sales Coach can make mistakes, please verify</p>
+        <header class="hero" id="top">
+          <p class="eyebrow ab-appear">
+            <span class="gd" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i></span
+            >Google · client project at BrandContext
+          </p>
+          <h1 class="h1" data-reveal="120">
+            Helping Pixel sales representatives
+            <span class="hl">practise the pitch</span> before the customer walks
+            in
+          </h1>
+          <div class="hrow">
+            <p class="lede ab-appear" style="--d: 350ms">
+              AI SalesCoach lives inside OneHub, Google's retail app. A sales
+              representative builds a pitch for one specific customer, rehearses
+              it in a live voice or video role-play with an AI customer, and
+              gets coached and scored along the way. I designed it from its
+              first chatbot version to the V2 that shipped, on phone and
+              desktop.
+            </p>
+            <div class="ab-appear" style="--d: 480ms">
+              <dl class="meta">
+                <div class="w">
+                  <dt>Role</dt>
+                  <dd>Product designer</dd>
+                </div>
+                <div>
+                  <dt>Platform</dt>
+                  <dd>Android (OneHub) and desktop web</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>
+                    <span class="live">Shipped, representatives use it</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Timeline</dt>
+                  <dd>6 Months</dd>
+                </div>
+                <div>
+                  <dt>Worked with</dt>
+                  <dd>PMs and engineers</dd>
+                </div>
+              </dl>
             </div>
-            <div class="mods" id="modTiles"><div class="mod s-blue ab-appear" style="--d:0ms" data-mod="create"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h7l5 5v13H6z"/><path d="M13 3v5h5M9 13h6M9 17h4"/></svg></span><p>Pitch creation<span>A pitch written for one customer</span></p></div><div class="mod s-red ab-appear" style="--d:70ms" data-mod="analyse"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15v-5M12 15V5M17 15V7"/></svg></span><p>Pitch analysis<span>Your pitch, scored against that customer</span></p></div><div class="mod s-yel ab-appear" style="--d:140ms" data-mod="roleplay"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><p>Live role-play<span>A voice or video call with an AI customer</span></p></div><div class="mod s-grn ab-appear" style="--d:210ms" data-mod="audio"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg></span><p>Audio overview<span>Three AI voices act out a model pitch</span></p></div><div class="mod s-blue ab-appear" style="--d:280ms"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="13.5" height="13" rx="2.2"/><path d="M7.5 4h11a2.5 2.5 0 0 1 2.5 2.5V17"/></svg></span><p>Flashcards<span>Learn and revise</span></p></div><div class="mod s-red ab-appear" style="--d:350ms"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.8v.1"/></svg></span><p>Quizzes<span>Test yourself</span></p></div><div class="mod s-yel ab-appear" style="--d:420ms"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6"/></svg></span><p>Glossary<span>The terms in one place</span></p></div><div class="mod dash s-grn ab-appear" style="--d:490ms"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17.2" cy="9" r="2.7"/><path d="M17.5 14.6c2.3.1 3.7 1.5 4.2 4"/></svg></span><p>Shared customer profiles<span>From Phase 2, the modules start to share one profile system</span></p></div></div>
           </div>
-        </div>
-        <p class="hint">Tap a chip in the chat to see which module it opens</p>
-        <p class="cap">Chat rebuilt for this page with sample text. The disclaimer line is the real copy.</p>
-      </section>
-      <section class="sec" aria-labelledby="t-grew">
-        <div class="head has-ill"><div><p class="kick c-grn">How it grew</p><h2 class="h2" id="t-grew" data-reveal="80">From a chatbot called Onebot to a coach</h2></div><figure class="ill ill-grow ab-appear" style="--d:150ms"><svg viewBox="0 0 440 270" role="img" aria-label="Rising steps: a chatbot, then a set of modules, then the same tool on phone and desktop" focusable="false">
-<ellipse cx="220" cy="250" rx="210" ry="12" fill="#e8eaed"></ellipse>
-<rect x="20" y="196" width="122" height="54" rx="14" fill="#e8f0fe"></rect>
-<rect x="158" y="150" width="122" height="100" rx="14" fill="#d2e3fc"></rect>
-<rect x="296" y="100" width="122" height="150" rx="14" fill="#aecbfa"></rect>
-<g class="pop" style="--pd:100ms"><rect x="44" y="132" width="74" height="46" rx="16" fill="#4285f4"></rect><path d="M62 176l-6 14 18-14z" fill="#4285f4"></path><circle cx="66" cy="155" r="5" fill="#fff"></circle><circle cx="81" cy="155" r="5" fill="#fff"></circle><circle cx="96" cy="155" r="5" fill="#fff"></circle></g>
-<g class="pop" style="--pd:350ms"><rect x="180" y="84" width="34" height="34" rx="10" fill="#ea4335"></rect><rect x="222" y="84" width="34" height="34" rx="10" fill="#fbbc04"></rect><rect x="180" y="124" width="34" height="18" rx="8" fill="#34a853"></rect><rect x="222" y="124" width="34" height="18" rx="8" fill="#4285f4"></rect></g>
-<g class="pop" style="--pd:600ms"><rect x="306" y="34" width="92" height="58" rx="8" fill="#202124"></rect><rect x="312" y="40" width="80" height="46" rx="4" fill="#fff"></rect><rect x="318" y="46" width="14" height="34" rx="3" fill="#d2e3fc"></rect><rect x="336" y="48" width="38" height="8" rx="4" fill="#e8f0fe"></rect><rect x="336" y="60" width="28" height="8" rx="4" fill="#4285f4"></rect><rect x="296" y="92" width="112" height="8" rx="4" fill="#5f6368"></rect><rect x="384" y="54" width="28" height="48" rx="7" fill="#202124"></rect><rect x="387" y="58" width="22" height="38" rx="4" fill="#34a853"></rect></g>
-<path d="M90 120C120 60 170 40 200 66M250 70c20-36 50-50 76-46" fill="none" stroke="#5f6368" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"></path>
-<g class="pop" style="--pd:850ms"><path d="M424 49C425.98 58.02 425.98 58.02 435 60C425.98 61.98 425.98 61.98 424 71C422.02 61.98 422.02 61.98 413 60C422.02 58.02 422.02 58.02 424 49z" fill="#fbbc04"></path></g>
-<circle cx="150" cy="40" r="5" fill="#34a853"></circle>
-<circle cx="24" cy="120" r="5" fill="#ea4335"></circle>
-</svg></figure></div>
-        <ol class="steps"><li class="step ab-appear" style="--d:0ms"><p class="n"><span>01</span><span class="pill">First version</span></p><h3>Onebot</h3><p>A sales assistant chatbot. The first flows were drawn on iPhone frames.</p></li><li class="step ab-appear" style="--d:120ms"><p class="n"><span>02</span><span class="pill">Dev ready</span></p><h3>Phase 0</h3><p>The three core modules: pitch analysis, pitch creation and pitch simulation. The live audio and video call got every state designed: muted, on hold with a countdown, camera off, analysing, and an error state.</p></li><li class="step ab-appear" style="--d:240ms"><p class="n"><span>03</span><span class="pill">Dev ready</span></p><h3>Phase 1</h3><p>Flashcards, quizzes, a glossary and a polished chat: typing, mic, transcribing, saved prompts, and "Sales Coach can make mistakes, please verify".</p></li><li class="step ab-appear" style="--d:0ms"><p class="n"><span>04</span><span class="pill">Shared profiles</span></p><h3>Phase 2</h3><p>Audio Overview, where three AI voices (customer, seller and a narrator who coaches) act out a model pitch. Country and language settings. A customer profile system that the other modules started to share.</p></li><li class="step ab-appear on" style="--d:120ms"><p class="n"><span>05</span><span class="pill">The redesign</span></p><h3>V2</h3><p>Simulation, pitch generation and pitch analysis rebuilt on Pixel frames, with live coaching and a sales SOP sidebar. The product was renamed from Onebot to AI SalesCoach.</p></li><li class="step ab-appear" style="--d:240ms"><p class="n"><span>06</span><span class="pill">Three columns</span></p><h3>Desktop</h3><p>Every module adapted to a three-column layout, with history and badges.</p></li></ol>
-      </section>
-      <section class="sec" aria-labelledby="t-dec">
-        <div class="head"><p class="kick c-blue">Decisions</p><h2 class="h2" id="t-dec" data-reveal="80">Three calls that shaped it</h2></div>
-        <div class="stack" id="decStack"><article class="dec s-blue" style="--i:0">
-            <div class="dt"><span class="num">Decision 01</span><h3 class="h3">One customer runs through every module</h3><p class="p">The same customer profile feeds the generated pitch, the pitch analysis, the role-play and the audio overview. So practising feels like getting ready for one real person, not doing four separate exercises.</p><p class="p">Representatives pick a preset (Olivia the tech enthusiast, Priya the business professional, Ethan the parent, Rohan the brand loyalist, and later Liam, Emma and Noah), try a <b>Mystery Customer</b> with mixed objections, or build their own. For a custom profile they describe the scenario and the form fills itself, or they ask AI to write one.</p>
-              <p class="cost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"/></svg><span><span class="lbl">What it cost</span>Every module now starts with a profile step. Presets and the auto-filled form keep that step short.</span></p></div>
-            <div class="dv ui"><div class="uc prof"><div class="row"><span class="ini">P</span><div><p class="t">Priya</p><span class="chip" style="background:#e8f0fe;color:#174ea6">Business professional</span></div></div>
-              <p class="s" style="margin-top:10px">Focuses on productivity, security, battery and global calendar sync.</p>
-              <p class="s" style="margin-top:6px"><b style="font-family:Roboto,system-ui,sans-serif;font-weight:500;color:#1f1f1f">Target device</b> Pixel 10 Pro</p></div>
-            <span class="conn" aria-hidden="true"></span>
-            <div class="flow" id="profFlow"><p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h7l5 5v13H6z"/><path d="M13 3v5h5M9 13h6M9 17h4"/></svg><span style="color:#1f1f1f;font-size:14px;font-weight:500">Create a pitch<span>written for Priya</span></span></p>
-              <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15v-5M12 15V5M17 15V7"/></svg><span style="color:#1f1f1f;font-size:14px;font-weight:500">Analyse my pitch<span>scored against Priya</span></span></p>
-              <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg><span style="color:#1f1f1f;font-size:14px;font-weight:500">Role-play<span>Priya on a video call</span></span></p>
-              <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg><span style="color:#1f1f1f;font-size:14px;font-weight:500">Audio overview<span>a model pitch to Priya</span></span></p></div></div>
-          </article><article class="dec s-red flip" style="--i:1">
-            <div class="dt"><span class="num">Decision 02</span><h3 class="h3">The coach steps in during the role-play</h3><p class="p">A role-play that only scores you at the end is a test. I wanted it to teach. So before starting, the representative picks a practice mode: <b>Corrective</b> coaches after each turn, <b>Flow</b> runs the whole conversation and reports at the end.</p><p class="p">In Corrective mode a red <b>Coaching Pause</b> says what went wrong and suggests a line to try, with Continue anyway or Retry this turn. Smaller misses get an amber coach note, good answers a green "Perfectly answered!". An SOP button on the video opens the sales playbook: which stage you're at, the ideal flow from greeting to close, and what to avoid.</p>
-              <p class="cost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"/></svg><span><span class="lbl">What it cost</span>Coaching after every turn breaks the rhythm of a real conversation. That's why Flow exists, and why the representative chooses, not the app.</span></p></div>
-            <div class="dv ui"><div class="modes" role="group" aria-label="Practice mode"><button type="button" aria-pressed="true" data-mode="c"><p class="t" style="font-size:14px">Corrective</p><p class="s">Live coaching after each turn</p></button><button type="button" aria-pressed="false" data-mode="f"><p class="t" style="font-size:14px">Flow</p><p class="s">One session, full report at the end</p></button></div>
-            <div class="mode-c">
-              <div class="pause"><p style="font-size:13px;font-weight:500;color:#b3261e">Coaching Pause</p><p class="t" style="margin:4px 0 6px">You skipped past what the customer told you</p><p class="s" style="color:#3c4043">Try: ask how they use the camera today before showing a feature.</p>
-                <div class="btns"><span style="border:1px solid #dadce0">Continue anyway</span><span style="background:#c5221f;color:#fff">Retry this turn</span></div></div>
-              <div class="note-y"><p style="font-size:13px;font-weight:500;color:#7a4f00">Coach note</p><p class="s" style="color:#3c4043">Demo landed, but you missed the chance to answer their concern.</p></div>
-              <p class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Perfectly answered!</p>
+          <ul
+            class="chips ab-appear"
+            style="--d: 600ms"
+            aria-label="Kind of work"
+          >
+            <li>AI and GenAI UX</li>
+            <li>Conversational UI</li>
+            <li>Enterprise</li>
+            <li>Phone and desktop</li>
+            <li>0 to 1</li>
+          </ul>
+          <div class="ab-appear" style="--d: 700ms">
+            <div class="nda" role="note">
+              <span class="nda-i"
+                ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="10.5" width="14" height="10" rx="2.2" />
+                  <path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" /></svg
+              ></span>
+              <p>
+                <b>Shared under NDA.</b> This was client work for Google, so
+                this page is a limited version: real names, data and some
+                screens are left out or rebuilt. When we talk, I'm happy to walk
+                you through the full project and the thinking behind it.
+              </p>
             </div>
-            <div class="mode-f" hidden>
-              <div class="uc flowrep"><p class="t">Flow mode</p><p class="s" style="color:#3c4043">The conversation runs without stopping, like it would in the store.</p>
-                <div class="turns" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
-                <p class="rep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Coaching and the score come in one full report at the end</p></div>
+          </div>
+        </header>
+        <figure class="ab-appear" style="--d: 250ms">
+          <div class="shot">
+            <img
+              src="/uploads/work/salescoach.webp"
+              alt="Three phone screens: simulation setup with a customer profile, a live video role-play with a red Coaching Pause card, and detailed feedback with a score of 80 out of 100"
+              width="1600"
+              height="1000"
+              fetchpriority="high"
+            />
+          </div>
+<figcaption class="cap">Setting up a practice session, the live role-play with a coaching pause, and the feedback after.</figcaption>
+        </figure>
+        <section class="sec" aria-labelledby="t-short">
+          <div class="head">
+            <p class="kick c-blue">In short</p>
+            <h2 class="h2" id="t-short" data-reveal="80">
+              The project in thirty seconds
+            </h2>
+          </div>
+          <ol class="short">
+            <li class="s-red ab-appear">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7.5v5.5M12 16.4v.1" /></svg
+                ></span>
+                <h3>The problem</h3>
+              </div>
+              <p>
+                Sales representatives selling Pixel in stores have to know the
+                product, answer the doubts a switching customer brings, and
+                still sound confident. They needed somewhere to prepare for that
+                conversation before having it for real.
+              </p>
+            </li>
+            <li class="s-blue ab-appear" style="--d: 120ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4.5 19.5h4l11-11-4-4-11 11z" />
+                    <path d="M14 6l4 4" /></svg
+                ></span>
+                <h3>What I did</h3>
+              </div>
+              <p>
+                Designed seven modules around one chat home: pitch creation,
+                pitch analysis, live role-play, audio overview, flashcards,
+                quizzes and a glossary. Then I redesigned the core flows for V2
+                and adapted everything to desktop.
+              </p>
+            </li>
+            <li class="s-grn ab-appear" style="--d: 240ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                ></span>
+                <h3>The result</h3>
+              </div>
+              <p>
+                It shipped inside OneHub and representatives use it. I don't
+                have usage numbers I can share, so this page sticks to what I
+                designed and why.
+              </p>
+            </li>
+          </ol>
+        </section>
+        <section class="sec" aria-labelledby="t-ctx">
+          <div class="head">
+            <p class="kick c-red">Context</p>
+            <h2 class="h2" id="t-ctx" data-reveal="80">
+              Built for the people selling Pixel in stores
+            </h2>
+          </div>
+          <div class="two top">
+            <div>
+              <p class="p ab-appear">
+                The people using this sell Pixel phones, watches, earbuds and
+                more on the shop floor. Some are Google's own representatives
+                and some work at partners, like Best Buy in the US.
+              </p>
+              <p class="p ab-appear" style="--d: 120ms">
+                A typical conversation in the designs: someone walks in with a
+                Galaxy S25 Ultra, says it overheats and has no useful AI, and is
+                looking at a Pixel 10 Pro. The representative has to find out
+                what matters to this person, pick the right features, handle the
+                objections and close.
+              </p>
+              <figure class="ill ill-store ab-appear" style="--d: 200ms">
+                <svg
+                  viewBox="0 0 560 330"
+                  role="img"
+                  aria-label="A sales representative at a phone display talks with a customer who has doubts about overheating and AI"
+                  focusable="false"
+                >
+                  <ellipse
+                    cx="280"
+                    cy="300"
+                    rx="250"
+                    ry="20"
+                    fill="#e8eaed"
+                  ></ellipse>
+                  <path
+                    d="M60 300c-20-120 60-220 220-220s250 90 220 220z"
+                    fill="#f8fafd"
+                  ></path>
+                  <rect
+                    x="160"
+                    y="204"
+                    width="240"
+                    height="14"
+                    rx="7"
+                    fill="#d2e3fc"
+                  ></rect>
+                  <rect
+                    x="178"
+                    y="218"
+                    width="204"
+                    height="82"
+                    rx="8"
+                    fill="#e8f0fe"
+                  ></rect>
+                  <rect
+                    x="196"
+                    y="236"
+                    width="80"
+                    height="10"
+                    rx="5"
+                    fill="#d2e3fc"
+                  ></rect>
+                  <g>
+                    <rect
+                      x="204"
+                      y="150"
+                      width="32"
+                      height="54"
+                      rx="8"
+                      fill="#202124"
+                    ></rect>
+                    <rect
+                      x="208"
+                      y="156"
+                      width="24"
+                      height="42"
+                      rx="5"
+                      fill="#4285f4"
+                    ></rect>
+                    <rect
+                      x="264"
+                      y="142"
+                      width="32"
+                      height="62"
+                      rx="8"
+                      fill="#202124"
+                    ></rect>
+                    <rect
+                      x="268"
+                      y="148"
+                      width="24"
+                      height="50"
+                      rx="5"
+                      fill="#34a853"
+                    ></rect>
+                    <rect
+                      x="324"
+                      y="150"
+                      width="32"
+                      height="54"
+                      rx="8"
+                      fill="#202124"
+                    ></rect>
+                    <rect
+                      x="328"
+                      y="156"
+                      width="24"
+                      height="42"
+                      rx="5"
+                      fill="#fbbc04"
+                    ></rect>
+                  </g>
+                  <g>
+                    <rect
+                      x="62"
+                      y="172"
+                      width="82"
+                      height="128"
+                      rx="38"
+                      fill="#1a73e8"
+                    ></rect>
+                    <rect
+                      x="84"
+                      y="200"
+                      width="18"
+                      height="12"
+                      rx="3"
+                      fill="#fff"
+                    ></rect>
+                    <rect
+                      x="120"
+                      y="196"
+                      width="76"
+                      height="18"
+                      rx="9"
+                      fill="#1a73e8"
+                      transform="rotate(-8 120 205)"
+                    ></rect>
+                    <circle cx="197" cy="194" r="9" fill="#c68863"></circle>
+                    <rect
+                      x="94"
+                      y="154"
+                      width="18"
+                      height="22"
+                      rx="6"
+                      fill="#c68863"
+                    ></rect>
+                    <circle cx="103" cy="138" r="25" fill="#c68863"></circle>
+                    <path
+                      d="M77 136c0-18 12-28 27-28s27 9 26 26c-8-8-20-12-33-10-8 1-14 5-20 12z"
+                      fill="#3c2a21"
+                    ></path>
+                  </g>
+                  <g>
+                    <rect
+                      x="418"
+                      y="174"
+                      width="82"
+                      height="126"
+                      rx="38"
+                      fill="#ea4335"
+                    ></rect>
+                    <rect
+                      x="380"
+                      y="200"
+                      width="60"
+                      height="18"
+                      rx="9"
+                      fill="#ea4335"
+                    ></rect>
+                    <rect
+                      x="366"
+                      y="176"
+                      width="22"
+                      height="38"
+                      rx="5"
+                      fill="#5f6368"
+                    ></rect>
+                    <circle cx="380" cy="214" r="8" fill="#f1c27d"></circle>
+                    <rect
+                      x="450"
+                      y="156"
+                      width="18"
+                      height="22"
+                      rx="6"
+                      fill="#f1c27d"
+                    ></rect>
+                    <circle cx="459" cy="140" r="25" fill="#f1c27d"></circle>
+                    <path
+                      d="M432 146c-4-24 8-38 28-38 18 0 30 12 28 34l-2 30c-4-14-6-26-8-36-12 2-26-2-36-12-4 6-8 14-10 22z"
+                      fill="#6d4c2f"
+                    ></path>
+                  </g>
+                  <g class="pop" style="--pd: 200ms">
+                    <rect
+                      x="388"
+                      y="52"
+                      width="138"
+                      height="58"
+                      rx="20"
+                      fill="#fce8e6"
+                    ></rect>
+                    <path d="M452 108l-8 18 22-18z" fill="#fce8e6"></path>
+                    <path
+                      d="M418 70c6 6 10 11 10 18a10 10 0 0 1-20 0c0-4 2-7 4-9 0 4 2 6 4 6-1-6 0-10 2-15z"
+                      fill="#ea4335"
+                    ></path>
+                    <text
+                      x="440"
+                      y="90"
+                      font-family="Grift,sans-serif"
+                      font-weight="600"
+                      font-size="20"
+                      fill="#ea4335"
+                    >
+                      AI?
+                    </text>
+                    <circle cx="500" cy="82" r="5" fill="#ea4335"></circle>
+                  </g>
+                  <g class="pop" style="--pd: 500ms">
+                    <rect
+                      x="34"
+                      y="52"
+                      width="132"
+                      height="58"
+                      rx="20"
+                      fill="#e8f0fe"
+                    ></rect>
+                    <path d="M96 108l10 18-22-18z" fill="#e8f0fe"></path>
+                    <path
+                      d="M66 68C68.34 78.66 68.34 78.66 79 81C68.34 83.34 68.34 83.34 66 94C63.66 83.34 63.66 83.34 53 81C63.66 78.66 63.66 78.66 66 68z"
+                      fill="#4285f4"
+                    ></path>
+                    <circle cx="100" cy="81" r="6" fill="#4285f4"></circle>
+                    <circle cx="120" cy="81" r="6" fill="#d2e3fc"></circle>
+                    <circle cx="140" cy="81" r="6" fill="#d2e3fc"></circle>
+                  </g>
+                  <g class="pop" style="--pd: 700ms">
+                    <path
+                      d="M286 98C287.8 106.2 287.8 106.2 296 108C287.8 109.8 287.8 109.8 286 118C284.2 109.8 284.2 109.8 276 108C284.2 106.2 284.2 106.2 286 98z"
+                      fill="#fbbc04"
+                    ></path>
+                  </g>
+                  <circle cx="530" cy="214" r="6" fill="#34a853"></circle>
+                  <circle cx="30" cy="232" r="5" fill="#fbbc04"></circle>
+                </svg>
+              </figure>
             </div>
-            <p class="cap">Switch the mode to compare. Rebuilt for this page, with sample text</p></div>
-          </article><article class="dec s-grn" style="--i:2">
-            <div class="dt"><span class="num">Decision 03</span><h3 class="h3">A score you can look inside</h3><p class="p">A number out of 100 on its own invites the question "says who?". So every score comes with a level (Needs Refinement, Developing, Proficient, Pitch Master), a breakdown by weighted category, and coach notes split into strengths and areas to develop.</p><p class="p">The same honesty runs through the app: "Sales Coach can make mistakes, please verify" on the home screen, a note that role-play answers may be wrong, and a report-an-issue option in the backlog.</p>
-              <p class="cost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"/></svg><span><span class="lbl">What it cost</span>One big number is easier to read than a breakdown. The feedback screen is busier, but a representative can see exactly where the points went.</span></p></div>
-            <div class="dv ui"><div class="uc score" id="scoreCard"><div style="display:flex;align-items:center;gap:14px"><div class="ring" style="--sc:80"><div><span class="sc-n" style="font:700 20px/1 Roboto,system-ui,sans-serif">80</span><span class="s" style="font-size:11px">of 100</span></div></div>
-              <div><p class="t">Roleplay score</p><div class="lv"><span>Developing</span><span>Proficient</span><span class="on">Pitch Master</span></div></div></div>
-              <div class="tabs" role="tablist" aria-label="Feedback"><button type="button" role="tab" aria-selected="true" aria-controls="pBreak" id="tBreak">Score breakdown</button><button type="button" role="tab" aria-selected="false" aria-controls="pNotes" id="tNotes" tabindex="-1">Coach notes</button></div>
-              <div class="bars" role="tabpanel" id="pBreak" aria-labelledby="tBreak"><div class="r"><span>Discovery</span><span>30%</span></div><div class="b2"><i data-w="30" style="width:30%"></i></div><div class="r"><span>Feature highlighting</span><span>40%</span></div><div class="b2"><i data-w="40" style="width:40%"></i></div><div class="r"><span>Objection handling</span><span>20%</span></div><div class="b2"><i data-w="20" style="width:20%"></i></div><div class="r"><span>Closing</span><span>10%</span></div><div class="b2"><i data-w="10" style="width:10%"></i></div></div>
-              <div class="notes" role="tabpanel" id="pNotes" aria-labelledby="tNotes" hidden>
-                <p style="color:#137333"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Strengths</b><span style="color:#3c4043">The demo landed and the customer stayed with you.</span></span></p>
-                <p style="color:#b06000"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4.5h11l-2 4 2 4H5"/></svg><span><b>Areas to develop</b><span style="color:#3c4043">Answer the customer's concern before moving on to the next feature.</span></span></p>
-              </div></div>
-            <p class="cap">Category weights as designed. The 80 and the notes are samples. <span class="tag">NDA check</span></p></div>
-          </article></div>
-      </section>
-      <section class="sec" aria-labelledby="t-learn">
-        <div class="head"><p class="kick c-grn">Learning</p><h2 class="h2" id="t-learn" data-reveal="80">Learning in the free minutes of a shift</h2><p class="p ab-appear" style="--d:200ms">Not every free minute is enough for a full role-play. Flashcards and quizzes fill the gaps in a shift: a representative picks a topic, learns a little, then checks what stuck.</p></div>
-        <div class="learn ui ab-appear">
+            <div class="panel ui scn ab-appear" style="--d: 150ms">
+              <p class="lbl">A typical conversation in the designs</p>
+              <div class="uc cust">
+                <span class="av"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21c1-4 4.4-6 8-6s7 2 8 6" /></svg
+                ></span>
+                <div>
+                  <p class="t">Walks in with a Galaxy S25 Ultra</p>
+                  <p class="s">Looking at a Pixel 10 Pro</p>
+                  <div class="objs">
+                    <span>Says it overheats</span
+                    ><span>Says it has no useful AI</span>
+                  </div>
+                </div>
+              </div>
+              <p class="lbl" style="margin-top: 6px">
+                The representative has to
+              </p>
+              <ol class="jobs">
+                <li class="ab-appear" style="--d: 200ms">
+                  <i>1</i>Find out what matters to this person
+                </li>
+                <li class="ab-appear" style="--d: 340ms">
+                  <i>2</i>Pick the right features
+                </li>
+                <li class="ab-appear" style="--d: 480ms">
+                  <i>3</i>Handle the objections
+                </li>
+                <li class="ab-appear" style="--d: 620ms"><i>4</i>Close</li>
+              </ol>
+              <p class="who">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3.5 9 5.5 4h13l2 5M4.5 9v11h15V9M3.5 9h17M9.5 20v-5.5h5V20"
+                  /></svg
+                >Used by Google's own representatives and by partner
+                representatives, like Best Buy in the US
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="sec" aria-labelledby="t-mod">
+          <div class="head">
+            <p class="kick c-yel">The product</p>
+            <h2 class="h2" id="t-mod" data-reveal="80">
+              One chat home, seven modules
+            </h2>
+            <p class="p ab-appear" style="--d: 200ms">
+              Everything starts from a <b>chat-first home</b>, so nobody has to
+              learn a menu system. The tools are called modules, and you open
+              them from chips, a menu or just by typing.
+            </p>
+          </div>
+          <div class="panel">
+            <div class="hub">
+              <div class="uc ui home" id="chatHome">
+                <div class="top">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 3.5c.6 4.4 3.4 7.4 8.5 8.5-5.1 1.1-7.9 4.1-8.5 8.5-.6-4.4-3.4-7.4-8.5-8.5 5.1-1.1 7.9-4.1 8.5-8.5z"
+                    />
+                  </svg>
+                  <p class="t">Chat home</p>
+                </div>
+                <p class="bub seq">
+                  I have a customer coming in who wants a better camera
+                </p>
+                <span class="typing seq" aria-hidden="true"
+                  ><i></i><i></i><i></i
+                ></span>
+                <p class="bot seq">
+                  Want to build a pitch for them, or practise it first?
+                </p>
+                <div class="mchips seq" role="group" aria-label="Open a module">
+                  <button type="button" data-mod="create">Create a pitch</button
+                  ><button type="button" data-mod="analyse">
+                    Analyse my pitch</button
+                  ><button type="button" data-mod="roleplay">Role-play</button
+                  ><button type="button" data-mod="audio">
+                    Audio overview
+                  </button>
+                </div>
+                <div class="inp">
+                  <span>Type, or pick a module</span
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="3" width="6" height="11" rx="3" />
+                    <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+                  </svg>
+                </div>
+                <p class="warn">Sales Coach can make mistakes, please verify</p>
+              </div>
+              <div class="mods" id="modTiles">
+                <div
+                  class="mod s-blue ab-appear"
+                  style="--d: 0ms"
+                  data-mod="create"
+                >
+                  <span class="iw"
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 3h7l5 5v13H6z" />
+                      <path d="M13 3v5h5M9 13h6M9 17h4" /></svg
+                  ></span>
+                  <p>
+                    Pitch creation<span>A pitch written for one customer</span>
+                  </p>
+                </div>
+                <div
+                  class="mod s-red ab-appear"
+                  style="--d: 70ms"
+                  data-mod="analyse"
+                >
+                  <span class="iw"
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 19h16M7 15v-5M12 15V5M17 15V7" /></svg
+                  ></span>
+                  <p>
+                    Pitch analysis<span
+                      >Your pitch, scored against that customer</span
+                    >
+                  </p>
+                </div>
+                <div
+                  class="mod s-yel ab-appear"
+                  style="--d: 140ms"
+                  data-mod="roleplay"
+                >
+                  <span class="iw"
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="6" width="13" height="12" rx="2.5" />
+                      <path d="M16 10.5l5-3v9l-5-3" /></svg
+                  ></span>
+                  <p>
+                    Live role-play<span
+                      >A voice or video call with an AI customer</span
+                    >
+                  </p>
+                </div>
+                <div
+                  class="mod s-grn ab-appear"
+                  style="--d: 210ms"
+                  data-mod="audio"
+                >
+                  <span class="iw"
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+                      <rect x="3" y="14" width="4.5" height="6.5" rx="1.6" />
+                      <rect
+                        x="16.5"
+                        y="14"
+                        width="4.5"
+                        height="6.5"
+                        rx="1.6"
+                      /></svg
+                  ></span>
+                  <p>
+                    Audio overview<span
+                      >Three AI voices act out a model pitch</span
+                    >
+                  </p>
+                </div>
+                <div class="mod s-blue ab-appear" style="--d: 280ms">
+                  <span class="iw"
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="7.5" width="13.5" height="13" rx="2.2" />
+                      <path d="M7.5 4h11a2.5 2.5 0 0 1 2.5 2.5V17" /></svg
+                  ></span>
+                  <p>Flashcards<span>Learn and revise</span></p>
+                </div>
+                <div class="mod s-red ab-appear" style="--d: 350ms">
+                  <span class="iw"
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path
+                        d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.8v.1"
+                      /></svg
+                  ></span>
+                  <p>Quizzes<span>Test yourself</span></p>
+                </div>
+                <div class="mod s-yel ab-appear" style="--d: 420ms">
+                  <span class="iw"
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                      />
+                      <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6" /></svg
+                  ></span>
+                  <p>Glossary<span>The terms in one place</span></p>
+                </div>
+                <div class="mod dash s-grn ab-appear" style="--d: 490ms">
+                  <span class="iw"
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="9" cy="8" r="3.5" />
+                      <path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5" />
+                      <circle cx="17.2" cy="9" r="2.7" />
+                      <path d="M17.5 14.6c2.3.1 3.7 1.5 4.2 4" /></svg
+                  ></span>
+                  <p>
+                    Shared customer profiles<span
+                      >From Phase 2, the modules start to share one profile
+                      system</span
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="hint">
+            Tap a chip in the chat to see which module it opens
+          </p>
+        </section>
+        <section class="sec" aria-labelledby="t-grew">
+          <div class="head has-ill">
+            <div>
+              <p class="kick c-grn">How it grew</p>
+              <h2 class="h2" id="t-grew" data-reveal="80">
+                From a chatbot called Onebot to a coach
+              </h2>
+            </div>
+            <figure class="ill ill-grow ab-appear" style="--d: 150ms">
+              <svg
+                viewBox="0 0 440 270"
+                role="img"
+                aria-label="Rising steps: a chatbot, then a set of modules, then the same tool on phone and desktop"
+                focusable="false"
+              >
+                <ellipse
+                  cx="220"
+                  cy="250"
+                  rx="210"
+                  ry="12"
+                  fill="#e8eaed"
+                ></ellipse>
+                <rect
+                  x="20"
+                  y="196"
+                  width="122"
+                  height="54"
+                  rx="14"
+                  fill="#e8f0fe"
+                ></rect>
+                <rect
+                  x="158"
+                  y="150"
+                  width="122"
+                  height="100"
+                  rx="14"
+                  fill="#d2e3fc"
+                ></rect>
+                <rect
+                  x="296"
+                  y="100"
+                  width="122"
+                  height="150"
+                  rx="14"
+                  fill="#aecbfa"
+                ></rect>
+                <g class="pop" style="--pd: 100ms">
+                  <rect
+                    x="44"
+                    y="132"
+                    width="74"
+                    height="46"
+                    rx="16"
+                    fill="#4285f4"
+                  ></rect>
+                  <path d="M62 176l-6 14 18-14z" fill="#4285f4"></path>
+                  <circle cx="66" cy="155" r="5" fill="#fff"></circle>
+                  <circle cx="81" cy="155" r="5" fill="#fff"></circle>
+                  <circle cx="96" cy="155" r="5" fill="#fff"></circle>
+                </g>
+                <g class="pop" style="--pd: 350ms">
+                  <rect
+                    x="180"
+                    y="84"
+                    width="34"
+                    height="34"
+                    rx="10"
+                    fill="#ea4335"
+                  ></rect>
+                  <rect
+                    x="222"
+                    y="84"
+                    width="34"
+                    height="34"
+                    rx="10"
+                    fill="#fbbc04"
+                  ></rect>
+                  <rect
+                    x="180"
+                    y="124"
+                    width="34"
+                    height="18"
+                    rx="8"
+                    fill="#34a853"
+                  ></rect>
+                  <rect
+                    x="222"
+                    y="124"
+                    width="34"
+                    height="18"
+                    rx="8"
+                    fill="#4285f4"
+                  ></rect>
+                </g>
+                <g class="pop" style="--pd: 600ms">
+                  <rect
+                    x="306"
+                    y="34"
+                    width="92"
+                    height="58"
+                    rx="8"
+                    fill="#202124"
+                  ></rect>
+                  <rect
+                    x="312"
+                    y="40"
+                    width="80"
+                    height="46"
+                    rx="4"
+                    fill="#fff"
+                  ></rect>
+                  <rect
+                    x="318"
+                    y="46"
+                    width="14"
+                    height="34"
+                    rx="3"
+                    fill="#d2e3fc"
+                  ></rect>
+                  <rect
+                    x="336"
+                    y="48"
+                    width="38"
+                    height="8"
+                    rx="4"
+                    fill="#e8f0fe"
+                  ></rect>
+                  <rect
+                    x="336"
+                    y="60"
+                    width="28"
+                    height="8"
+                    rx="4"
+                    fill="#4285f4"
+                  ></rect>
+                  <rect
+                    x="296"
+                    y="92"
+                    width="112"
+                    height="8"
+                    rx="4"
+                    fill="#5f6368"
+                  ></rect>
+                  <rect
+                    x="384"
+                    y="54"
+                    width="28"
+                    height="48"
+                    rx="7"
+                    fill="#202124"
+                  ></rect>
+                  <rect
+                    x="387"
+                    y="58"
+                    width="22"
+                    height="38"
+                    rx="4"
+                    fill="#34a853"
+                  ></rect>
+                </g>
+                <path
+                  d="M90 120C120 60 170 40 200 66M250 70c20-36 50-50 76-46"
+                  fill="none"
+                  stroke="#5f6368"
+                  stroke-width="2.5"
+                  stroke-dasharray="2 8"
+                  stroke-linecap="round"
+                ></path>
+                <g class="pop" style="--pd: 850ms">
+                  <path
+                    d="M424 49C425.98 58.02 425.98 58.02 435 60C425.98 61.98 425.98 61.98 424 71C422.02 61.98 422.02 61.98 413 60C422.02 58.02 422.02 58.02 424 49z"
+                    fill="#fbbc04"
+                  ></path>
+                </g>
+                <circle cx="150" cy="40" r="5" fill="#34a853"></circle>
+                <circle cx="24" cy="120" r="5" fill="#ea4335"></circle>
+              </svg>
+            </figure>
+          </div>
+          <ol class="steps">
+            <li class="step ab-appear" style="--d: 0ms">
+              <p class="n">
+                <span>01</span><span class="pill">First version</span>
+              </p>
+              <h3>Onebot</h3>
+              <p>
+                A sales assistant chatbot. The first flows were drawn on iPhone
+                frames.
+              </p>
+            </li>
+            <li class="step ab-appear" style="--d: 120ms">
+              <p class="n">
+                <span>02</span><span class="pill">Dev ready</span>
+              </p>
+              <h3>Phase 0</h3>
+              <p>
+                The three core modules: pitch analysis, pitch creation and pitch
+                simulation. The live audio and video call got every state
+                designed: muted, on hold with a countdown, camera off,
+                analysing, and an error state.
+              </p>
+            </li>
+            <li class="step ab-appear" style="--d: 240ms">
+              <p class="n">
+                <span>03</span><span class="pill">Dev ready</span>
+              </p>
+              <h3>Phase 1</h3>
+              <p>
+                Flashcards, quizzes, a glossary and a polished chat: typing,
+                mic, transcribing, saved prompts, and "Sales Coach can make
+                mistakes, please verify".
+              </p>
+            </li>
+            <li class="step ab-appear" style="--d: 0ms">
+              <p class="n">
+                <span>04</span><span class="pill">Shared profiles</span>
+              </p>
+              <h3>Phase 2</h3>
+              <p>
+                Audio Overview, where three AI voices (customer, seller and a
+                narrator who coaches) act out a model pitch. Country and
+                language settings. A customer profile system that the other
+                modules started to share.
+              </p>
+            </li>
+            <li class="step ab-appear on" style="--d: 120ms">
+              <p class="n">
+                <span>05</span><span class="pill">The redesign</span>
+              </p>
+              <h3>V2</h3>
+              <p>
+                Simulation, pitch generation and pitch analysis rebuilt on Pixel
+                frames, with live coaching and a sales SOP sidebar. The product
+                was renamed from Onebot to AI SalesCoach.
+              </p>
+            </li>
+            <li class="step ab-appear" style="--d: 240ms">
+              <p class="n">
+                <span>06</span><span class="pill">Three columns</span>
+              </p>
+              <h3>Desktop</h3>
+              <p>
+                Every module adapted to a three-column layout, with history and
+                badges.
+              </p>
+            </li>
+          </ol>
+        </section>
+        <section class="sec" aria-labelledby="t-dec">
+          <div class="head">
+            <p class="kick c-blue">Decisions</p>
+            <h2 class="h2" id="t-dec" data-reveal="80">
+              Three calls that shaped it
+            </h2>
+          </div>
+          <div class="stack" id="decStack">
+            <article class="dec s-blue" style="--i: 0">
+              <div class="dt">
+                <span class="num">Decision 01</span>
+                <h3 class="h3">One customer runs through every module</h3>
+                <p class="p">
+                  The same customer profile feeds the generated pitch, the pitch
+                  analysis, the role-play and the audio overview. So practising
+                  feels like getting ready for one real person, not doing four
+                  separate exercises.
+                </p>
+                <p class="p">
+                  Representatives pick a preset (Olivia the tech enthusiast,
+                  Priya the business professional, Ethan the parent, Rohan the
+                  brand loyalist, and later Liam, Emma and Noah), try a
+                  <b>Mystery Customer</b> with mixed objections, or build their
+                  own. For a custom profile they describe the scenario and the
+                  form fills itself, or they ask AI to write one.
+                </p>
+                <p class="cost">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"
+                    /></svg
+                  ><span
+                    ><span class="lbl">What it cost</span>Every module now
+                    starts with a profile step. Presets and the auto-filled form
+                    keep that step short.</span
+                  >
+                </p>
+              </div>
+              <div class="dv ui">
+                <div class="uc prof">
+                  <div class="row">
+                    <span class="ini">P</span>
+                    <div>
+                      <p class="t">Priya</p>
+                      <span
+                        class="chip"
+                        style="background: #e8f0fe; color: #174ea6"
+                        >Business professional</span
+                      >
+                    </div>
+                  </div>
+                  <p class="s" style="margin-top: 10px">
+                    Focuses on productivity, security, battery and global
+                    calendar sync.
+                  </p>
+                  <p class="s" style="margin-top: 6px">
+                    <b
+                      style="
+                        font-family: Roboto, system-ui, sans-serif;
+                        font-weight: 500;
+                        color: #1f1f1f;
+                      "
+                      >Target device</b
+                    >
+                    Pixel 10 Pro
+                  </p>
+                </div>
+                <span class="conn" aria-hidden="true"></span>
+                <div class="flow" id="profFlow">
+                  <p>
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 3h7l5 5v13H6z" />
+                      <path d="M13 3v5h5M9 13h6M9 17h4" /></svg
+                    ><span
+                      style="color: #1f1f1f; font-size: 14px; font-weight: 500"
+                      >Create a pitch<span>written for Priya</span></span
+                    >
+                  </p>
+                  <p>
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 19h16M7 15v-5M12 15V5M17 15V7" /></svg
+                    ><span
+                      style="color: #1f1f1f; font-size: 14px; font-weight: 500"
+                      >Analyse my pitch<span>scored against Priya</span></span
+                    >
+                  </p>
+                  <p>
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="6" width="13" height="12" rx="2.5" />
+                      <path d="M16 10.5l5-3v9l-5-3" /></svg
+                    ><span
+                      style="color: #1f1f1f; font-size: 14px; font-weight: 500"
+                      >Role-play<span>Priya on a video call</span></span
+                    >
+                  </p>
+                  <p>
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+                      <rect x="3" y="14" width="4.5" height="6.5" rx="1.6" />
+                      <rect
+                        x="16.5"
+                        y="14"
+                        width="4.5"
+                        height="6.5"
+                        rx="1.6"
+                      /></svg
+                    ><span
+                      style="color: #1f1f1f; font-size: 14px; font-weight: 500"
+                      >Audio overview<span>a model pitch to Priya</span></span
+                    >
+                  </p>
+                </div>
+              </div>
+            </article>
+            <article class="dec s-red flip" style="--i: 1">
+              <div class="dt">
+                <span class="num">Decision 02</span>
+                <h3 class="h3">The coach steps in during the role-play</h3>
+                <p class="p">
+                  A role-play that only scores you at the end is a test. I
+                  wanted it to teach. So before starting, the representative
+                  picks a practice mode: <b>Corrective</b> coaches after each
+                  turn, <b>Flow</b> runs the whole conversation and reports at
+                  the end.
+                </p>
+                <p class="p">
+                  In Corrective mode a red <b>Coaching Pause</b> says what went
+                  wrong and suggests a line to try, with Continue anyway or
+                  Retry this turn. Smaller misses get an amber coach note, good
+                  answers a green "Perfectly answered!". An SOP button on the
+                  video opens the sales playbook: which stage you're at, the
+                  ideal flow from greeting to close, and what to avoid.
+                </p>
+                <p class="cost">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"
+                    /></svg
+                  ><span
+                    ><span class="lbl">What it cost</span>Coaching after every
+                    turn breaks the rhythm of a real conversation. That's why
+                    Flow exists, and why the representative chooses, not the
+                    app.</span
+                  >
+                </p>
+              </div>
+              <div class="dv ui">
+                <div class="modes" role="group" aria-label="Practice mode">
+                  <button type="button" aria-pressed="true" data-mode="c">
+                    <p class="t" style="font-size: 14px">Corrective</p>
+                    <p class="s">Live coaching after each turn</p></button
+                  ><button type="button" aria-pressed="false" data-mode="f">
+                    <p class="t" style="font-size: 14px">Flow</p>
+                    <p class="s">One session, full report at the end</p>
+                  </button>
+                </div>
+                <div class="mode-c">
+                  <div class="pause">
+                    <p
+                      style="font-size: 13px; font-weight: 500; color: #b3261e"
+                    >
+                      Coaching Pause
+                    </p>
+                    <p class="t" style="margin: 4px 0 6px">
+                      You skipped past what the customer told you
+                    </p>
+                    <p class="s" style="color: #3c4043">
+                      Try: ask how they use the camera today before showing a
+                      feature.
+                    </p>
+                    <div class="btns">
+                      <span style="border: 1px solid #dadce0"
+                        >Continue anyway</span
+                      ><span style="background: #c5221f; color: #fff"
+                        >Retry this turn</span
+                      >
+                    </div>
+                  </div>
+                  <div class="note-y">
+                    <p
+                      style="font-size: 13px; font-weight: 500; color: #7a4f00"
+                    >
+                      Coach note
+                    </p>
+                    <p class="s" style="color: #3c4043">
+                      Demo landed, but you missed the chance to answer their
+                      concern.
+                    </p>
+                  </div>
+                  <p class="ok">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                    >Perfectly answered!
+                  </p>
+                </div>
+                <div class="mode-f" hidden>
+                  <div class="uc flowrep">
+                    <p class="t">Flow mode</p>
+                    <p class="s" style="color: #3c4043">
+                      The conversation runs without stopping, like it would in
+                      the store.
+                    </p>
+                    <div class="turns" aria-hidden="true">
+                      <i class="done"></i><i class="done"></i
+                      ><i class="done"></i><i class="done"></i
+                      ><i class="done"></i>
+                    </div>
+                    <p class="rep">
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                      >Coaching and the score come in one full report at the end
+                    </p>
+                  </div>
+                </div>
+<p class="cap">Switch the mode to compare.</p>
+              </div>
+            </article>
+            <article class="dec s-grn" style="--i: 2">
+              <div class="dt">
+                <span class="num">Decision 03</span>
+                <h3 class="h3">A score you can look inside</h3>
+                <p class="p">
+                  A number out of 100 on its own invites the question "says
+                  who?". So every score comes with a level (Needs Refinement,
+                  Developing, Proficient, Pitch Master), a breakdown by weighted
+                  category, and coach notes split into strengths and areas to
+                  develop.
+                </p>
+                <p class="p">
+                  The same honesty runs through the app: "Sales Coach can make
+                  mistakes, please verify" on the home screen, a note that
+                  role-play answers may be wrong, and a report-an-issue option
+                  in the backlog.
+                </p>
+                <p class="cost">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"
+                    /></svg
+                  ><span
+                    ><span class="lbl">What it cost</span>One big number is
+                    easier to read than a breakdown. The feedback screen is
+                    busier, but a representative can see exactly where the
+                    points went.</span
+                  >
+                </p>
+              </div>
+              <div class="dv ui">
+                <div class="uc score" id="scoreCard">
+                  <div style="display: flex; align-items: center; gap: 14px">
+                    <div class="ring" style="--sc: 80">
+                      <div>
+                        <span
+                          class="sc-n"
+                          style="
+                            font:
+                              700 20px/1 Roboto,
+                              system-ui,
+                              sans-serif;
+                          "
+                          >80</span
+                        ><span class="s" style="font-size: 11px">of 100</span>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="t">Roleplay score</p>
+                      <div class="lv">
+                        <span>Developing</span><span>Proficient</span
+                        ><span class="on">Pitch Master</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tabs" role="tablist" aria-label="Feedback">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="pBreak"
+                      id="tBreak"
+                    >
+                      Score breakdown</button
+                    ><button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="pNotes"
+                      id="tNotes"
+                      tabindex="-1"
+                    >
+                      Coach notes
+                    </button>
+                  </div>
+                  <div
+                    class="bars"
+                    role="tabpanel"
+                    id="pBreak"
+                    aria-labelledby="tBreak"
+                  >
+                    <div class="r"><span>Discovery</span><span>30%</span></div>
+                    <div class="b2"><i data-w="30" style="width: 30%"></i></div>
+                    <div class="r">
+                      <span>Feature highlighting</span><span>40%</span>
+                    </div>
+                    <div class="b2"><i data-w="40" style="width: 40%"></i></div>
+                    <div class="r">
+                      <span>Objection handling</span><span>20%</span>
+                    </div>
+                    <div class="b2"><i data-w="20" style="width: 20%"></i></div>
+                    <div class="r"><span>Closing</span><span>10%</span></div>
+                    <div class="b2"><i data-w="10" style="width: 10%"></i></div>
+                  </div>
+                  <div
+                    class="notes"
+                    role="tabpanel"
+                    id="pNotes"
+                    aria-labelledby="tNotes"
+                    hidden
+                  >
+                    <p style="color: #137333">
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                      ><span
+                        ><b>Strengths</b
+                        ><span style="color: #3c4043"
+                          >The demo landed and the customer stayed with
+                          you.</span
+                        ></span
+                      >
+                    </p>
+                    <p style="color: #b06000">
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 21V4M5 4.5h11l-2 4 2 4H5" /></svg
+                      ><span
+                        ><b>Areas to develop</b
+                        ><span style="color: #3c4043"
+                          >Answer the customer's concern before moving on to the
+                          next feature.</span
+                        ></span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="sec" aria-labelledby="t-learn">
+          <div class="head">
+            <p class="kick c-grn">Learning</p>
+            <h2 class="h2" id="t-learn" data-reveal="80">
+              Learning in the free minutes of a shift
+            </h2>
+            <p class="p ab-appear" style="--d: 200ms">
+              Not every free minute is enough for a full role-play. Flashcards
+              and quizzes fill the gaps in a shift: a representative picks a
+              topic, learns a little, then checks what stuck.
+            </p>
+          </div>
+          <div class="learn ui ab-appear">
             <div class="lc" id="flash">
-              <div class="lch"><span class="lic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="13.5" height="13" rx="2.2"/><path d="M7.5 4h11a2.5 2.5 0 0 1 2.5 2.5V17"/></svg></span><div><p class="t">Flashcards</p><p class="s">Learn at your own pace</p></div><span class="lbadge">Not scored</span></div>
-              <div class="topics" role="group" aria-label="Pick a topic"><button type="button" data-topic="camera" aria-pressed="true">Camera</button><button type="button" data-topic="battery" aria-pressed="false">Battery</button><button type="button" data-topic="ai" aria-pressed="false">AI features</button><button type="button" data-topic="mix" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h4v4M4 20 20 4M20 16v4h-4M14.5 14.5 20 20M4 4l5 5"/></svg>Shuffle all</button></div>
-              <button type="button" class="fcard" aria-pressed="false" aria-label="Flashcard. Press to flip">
+              <div class="lch">
+                <span class="lic"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="7.5" width="13.5" height="13" rx="2.2" />
+                    <path d="M7.5 4h11a2.5 2.5 0 0 1 2.5 2.5V17" /></svg
+                ></span>
+                <div>
+                  <p class="t">Flashcards</p>
+                  <p class="s">Learn at your own pace</p>
+                </div>
+                <span class="lbadge">Not scored</span>
+              </div>
+              <div class="topics" role="group" aria-label="Pick a topic">
+                <button type="button" data-topic="camera" aria-pressed="true">
+                  Camera</button
+                ><button
+                  type="button"
+                  data-topic="battery"
+                  aria-pressed="false"
+                >
+                  Battery</button
+                ><button type="button" data-topic="ai" aria-pressed="false">
+                  AI features</button
+                ><button type="button" data-topic="mix" aria-pressed="false">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M16 4h4v4M4 20 20 4M20 16v4h-4M14.5 14.5 20 20M4 4l5 5"
+                    /></svg
+                  >Shuffle all
+                </button>
+              </div>
+              <button
+                type="button"
+                class="fcard"
+                aria-pressed="false"
+                aria-label="Flashcard. Press to flip"
+              >
                 <span class="fin">
-                  <span class="ff front"><span class="fk">Question</span><span class="fq">What does Night Sight do?</span><span class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>Think of the answer, then flip</span></span>
-                  <span class="ff back" aria-hidden="true"><span class="fk">Answer</span><span class="fa">Takes bright, clear photos in low light, without the flash.</span><span class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>Flip back</span></span>
+                  <span class="ff front"
+                    ><span class="fk">Question</span
+                    ><span class="fq">What does Night Sight do?</span
+                    ><span class="fh"
+                      ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"
+                        /></svg
+                      >Think of the answer, then flip</span
+                    ></span
+                  >
+                  <span class="ff back" aria-hidden="true"
+                    ><span class="fk">Answer</span
+                    ><span class="fa"
+                      >Takes bright, clear photos in low light, without the
+                      flash.</span
+                    ><span class="fh"
+                      ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"
+                        /></svg
+                      >Flip back</span
+                    ></span
+                  >
                 </span>
               </button>
-              <div class="frow"><span class="s fpos">Card 1 of 3</span><button type="button" class="lbtn fnext">Next card</button></div>
-              <ol class="fdata" hidden><li data-topic="camera" data-q="What does Night Sight do?" data-a="Takes bright, clear photos in low light, without the flash."></li><li data-topic="camera" data-q="What is Magic Eraser for?" data-a="Removing people or objects you don&#x27;t want in a photo."></li><li data-topic="camera" data-q="What does Best Take do?" data-a="Mixes a few group shots so everyone looks their best in one photo."></li><li data-topic="battery" data-q="What does Adaptive Battery do?" data-a="Learns which apps you use most and saves power on the rest."></li><li data-topic="battery" data-q="What is Extreme Battery Saver?" data-a="Pauses most apps to keep the phone going when the battery is low."></li><li data-topic="ai" data-q="What is Circle to Search?" data-a="Circle anything on the screen to search for it, without leaving the app."></li><li data-topic="ai" data-q="What does Call Screen do?" data-a="Answers unknown callers for you and shows who is calling and why."></li></ol>
+              <div class="frow">
+                <span class="s fpos">Card 1 of 3</span
+                ><button type="button" class="lbtn fnext">Next card</button>
+              </div>
+              <ol class="fdata" hidden>
+                <li
+                  data-topic="camera"
+                  data-q="What does Night Sight do?"
+                  data-a="Takes bright, clear photos in low light, without the flash."
+                ></li>
+                <li
+                  data-topic="camera"
+                  data-q="What is Magic Eraser for?"
+                  data-a="Removing people or objects you don&#x27;t want in a photo."
+                ></li>
+                <li
+                  data-topic="camera"
+                  data-q="What does Best Take do?"
+                  data-a="Mixes a few group shots so everyone looks their best in one photo."
+                ></li>
+                <li
+                  data-topic="battery"
+                  data-q="What does Adaptive Battery do?"
+                  data-a="Learns which apps you use most and saves power on the rest."
+                ></li>
+                <li
+                  data-topic="battery"
+                  data-q="What is Extreme Battery Saver?"
+                  data-a="Pauses most apps to keep the phone going when the battery is low."
+                ></li>
+                <li
+                  data-topic="ai"
+                  data-q="What is Circle to Search?"
+                  data-a="Circle anything on the screen to search for it, without leaving the app."
+                ></li>
+                <li
+                  data-topic="ai"
+                  data-q="What does Call Screen do?"
+                  data-a="Answers unknown callers for you and shows who is calling and why."
+                ></li>
+              </ol>
             </div>
             <div class="lc" id="quiz">
-              <div class="lch"><span class="lic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.8v.1"/></svg></span><div><p class="t">Quizzes</p><p class="s">Check what stuck</p></div><span class="lbadge">Topic: Camera</span></div>
-              <div class="qdots" aria-hidden="true"><i class="cur"></i><i></i><i></i></div>
-              <p class="qq">A customer wants clear photos at dinner, where the light is low. What do you show?</p>
-              <div class="qopts" role="group" aria-label="Answers"><button type="button">Night Sight</button><button type="button">Adaptive Battery</button><button type="button">Call Screen</button></div>
+              <div class="lch">
+                <span class="lic"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path
+                      d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.8v.1"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="t">Quizzes</p>
+                  <p class="s">Check what stuck</p>
+                </div>
+                <span class="lbadge">Topic: Camera</span>
+              </div>
+              <div class="qdots" aria-hidden="true">
+                <i class="cur"></i><i></i><i></i>
+              </div>
+              <p class="qq">
+                A customer wants clear photos at dinner, where the light is low.
+                What do you show?
+              </p>
+              <div class="qopts" role="group" aria-label="Answers">
+                <button type="button">Night Sight</button
+                ><button type="button">Adaptive Battery</button
+                ><button type="button">Call Screen</button>
+              </div>
               <p class="qfb" role="status" hidden></p>
-              <div class="frow qend"><span></span><button type="button" class="lbtn qnext" hidden>Next question</button></div>
-              <ol class="qdata" hidden><li data-q="A customer wants clear photos at dinner, where the light is low. What do you show?" data-o="Night Sight|Adaptive Battery|Call Screen" data-ok="0" data-y="Right. Night Sight is made for low light." data-n="Not this one. Night Sight is the feature for low light."></li><li data-q="Someone walked into the back of their holiday photo. Which feature fixes it?" data-o="Circle to Search|Magic Eraser|Night Sight" data-ok="1" data-y="Right. Magic Eraser removes them." data-n="Not this one. Magic Eraser removes people from a photo."></li><li data-q="In a group photo, one person blinked. What helps?" data-o="Extreme Battery Saver|Magic Eraser|Best Take" data-ok="2" data-y="Right. Best Take picks the shot where their eyes are open." data-n="Not this one. Best Take mixes shots so everyone looks right."></li></ol>
+              <div class="frow qend">
+                <span></span
+                ><button type="button" class="lbtn qnext" hidden>
+                  Next question
+                </button>
+              </div>
+              <ol class="qdata" hidden>
+                <li
+                  data-q="A customer wants clear photos at dinner, where the light is low. What do you show?"
+                  data-o="Night Sight|Adaptive Battery|Call Screen"
+                  data-ok="0"
+                  data-y="Right. Night Sight is made for low light."
+                  data-n="Not this one. Night Sight is the feature for low light."
+                ></li>
+                <li
+                  data-q="Someone walked into the back of their holiday photo. Which feature fixes it?"
+                  data-o="Circle to Search|Magic Eraser|Night Sight"
+                  data-ok="1"
+                  data-y="Right. Magic Eraser removes them."
+                  data-n="Not this one. Magic Eraser removes people from a photo."
+                ></li>
+                <li
+                  data-q="In a group photo, one person blinked. What helps?"
+                  data-o="Extreme Battery Saver|Magic Eraser|Best Take"
+                  data-ok="2"
+                  data-y="Right. Best Take picks the shot where their eyes are open."
+                  data-n="Not this one. Best Take mixes shots so everyone looks right."
+                ></li>
+              </ol>
             </div>
           </div>
-          <p class="cap">Try them. Rebuilt for this page: the topics and questions are samples, and the real question bank and any scoring stay private.</p>
+<p class="cap">Try them.</p>
           <div class="lpts">
-          <div class="ab-appear"><h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="13.5" height="13" rx="2.2"/><path d="M7.5 4h11a2.5 2.5 0 0 1 2.5 2.5V17"/></svg>Flashcards, for a few free minutes</h3>
-            <p class="p">Pick a topic, or shuffle across all of them. Read the question, answer it in your head, then flip the card to check. Nothing is scored, so there's no pressure. It's there for the quiet moments between customers.</p></div>
-          <div class="ab-appear" style="--d:120ms"><h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.8v.1"/></svg>Quizzes, to check what stuck</h3>
-            <p class="p">Once a representative has been learning a topic, a quiz on it shows what they really know, one question at a time. A wrong answer shows the right one straight away, so even a miss teaches something.</p></div>
-        </div>
-        <p class="lwhy ab-appear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"/></svg><span>I kept the two apart: flashcards for learning without pressure, quizzes for testing yourself. Putting a score on flashcards would have turned the relaxed one into a test too. <span class="tag">check</span></span></p>
-      </section>
-      <section class="sec" aria-labelledby="t-desk">
-        <div class="head"><p class="kick c-red">Desktop</p><h2 class="h2" id="t-desk" data-reveal="80">The same coach on a bigger screen</h2></div>
-        <div class="panel ab-appear" style="padding:clamp(18px,4vw,48px)">
-          <div class="win ui" id="deskWin">
-            <div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="wcols">
-              <div class="wnav"><button type="button" class="fold" id="foldNav" aria-expanded="true" aria-label="Fold the navigation to icons"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg></button><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.6 4.4 3.4 7.4 8.5 8.5-5.1 1.1-7.9 4.1-8.5 8.5-.6-4.4-3.4-7.4-8.5-8.5 5.1-1.1 7.9-4.1 8.5-8.5z"/></svg><em>Chat</em></span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h7l5 5v13H6z"/><path d="M13 3v5h5M9 13h6M9 17h4"/></svg><em>Pitch creation</em></span><span class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg><em>Role-play</em></span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15v-5M12 15V5M17 15V7"/></svg><em>Analysis</em></span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="13.5" height="13" rx="2.2"/><path d="M7.5 4h11a2.5 2.5 0 0 1 2.5 2.5V17"/></svg><em>Flashcards</em></span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.8v.1"/></svg><em>Quizzes</em></span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6"/></svg><em>Glossary</em></span></div>
-              <div class="wmain"><p class="crumb">Home › Role-play › Priya</p><p class="bot seq">Hi, I'm looking at the Pixel 10 Pro. What makes it better for work?</p><p class="bub seq">Can I ask how you use your phone for work today?</p><p class="bot seq">Mostly calendar and calls across time zones.</p><div class="inp" style="margin-top:auto"><span>Your reply</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div></div>
-              <div class="wside"><div class="uc"><p class="t" style="font-size:13px">Priya</p><p class="s" style="font-size:12px">Business professional · Pixel 10 Pro</p></div><div class="uc"><p class="t" style="font-size:13px">Sales SOP</p><div class="sop" id="sop"><span data-stage="0" class="on">Greeting</span><span data-stage="1">Discovery</span><span data-stage="2">Features</span><span data-stage="3">Objections</span><span data-stage="4">Close</span></div></div></div>
+            <div class="ab-appear">
+              <h3 class="h3">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="7.5" width="13.5" height="13" rx="2.2" />
+                  <path d="M7.5 4h11a2.5 2.5 0 0 1 2.5 2.5V17" /></svg
+                >Flashcards, for a few free minutes
+              </h3>
+              <p class="p">
+                Pick a topic, or shuffle across all of them. Read the question,
+                answer it in your head, then flip the card to check. Nothing is
+                scored, so there's no pressure. It's there for the quiet moments
+                between customers.
+              </p>
+            </div>
+            <div class="ab-appear" style="--d: 120ms">
+              <h3 class="h3">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path
+                    d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.8v.1"
+                  /></svg
+                >Quizzes, to check what stuck
+              </h3>
+              <p class="p">
+                Once a representative has been learning a topic, a quiz on it
+                shows what they really know, one question at a time. A wrong
+                answer shows the right one straight away, so even a miss teaches
+                something.
+              </p>
             </div>
           </div>
-          <div class="wl" aria-hidden="true"><span>Navigation, folds to icons</span><span>Work area</span><span>History, or profile and SOP</span></div>
+          <p class="lwhy ab-appear">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"
+              /></svg
+            ><span
+              >I kept the two apart: flashcards for learning without pressure,
+              quizzes for testing yourself. Putting a score on flashcards would
+              have turned the relaxed one into a test too.</span
+            >
+          </p>
+        </section>
+        <section class="sec" aria-labelledby="t-desk">
+          <div class="head">
+            <p class="kick c-red">Desktop</p>
+            <h2 class="h2" id="t-desk" data-reveal="80">
+              The same coach on a bigger screen
+            </h2>
+          </div>
+          <div class="panel ab-appear" style="padding: clamp(18px, 4vw, 48px)">
+            <div class="win ui" id="deskWin">
+              <div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="wcols">
+                <div class="wnav">
+                  <button
+                    type="button"
+                    class="fold"
+                    id="foldNav"
+                    aria-expanded="true"
+                    aria-label="Fold the navigation to icons"
+                  >
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M14.5 6.5 9 12l5.5 5.5" />
+                    </svg></button
+                  ><span
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 3.5c.6 4.4 3.4 7.4 8.5 8.5-5.1 1.1-7.9 4.1-8.5 8.5-.6-4.4-3.4-7.4-8.5-8.5 5.1-1.1 7.9-4.1 8.5-8.5z"
+                      /></svg
+                    ><em>Chat</em></span
+                  ><span
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 3h7l5 5v13H6z" />
+                      <path d="M13 3v5h5M9 13h6M9 17h4" /></svg
+                    ><em>Pitch creation</em></span
+                  ><span class="on"
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="6" width="13" height="12" rx="2.5" />
+                      <path d="M16 10.5l5-3v9l-5-3" /></svg
+                    ><em>Role-play</em></span
+                  ><span
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 19h16M7 15v-5M12 15V5M17 15V7" /></svg
+                    ><em>Analysis</em></span
+                  ><span
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="7.5" width="13.5" height="13" rx="2.2" />
+                      <path d="M7.5 4h11a2.5 2.5 0 0 1 2.5 2.5V17" /></svg
+                    ><em>Flashcards</em></span
+                  ><span
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path
+                        d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.8v.1"
+                      /></svg
+                    ><em>Quizzes</em></span
+                  ><span
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                      />
+                      <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6" /></svg
+                    ><em>Glossary</em></span
+                  >
+                </div>
+                <div class="wmain">
+                  <p class="crumb">Home › Role-play › Priya</p>
+                  <p class="bot seq">
+                    Hi, I'm looking at the Pixel 10 Pro. What makes it better
+                    for work?
+                  </p>
+                  <p class="bub seq">
+                    Can I ask how you use your phone for work today?
+                  </p>
+                  <p class="bot seq">
+                    Mostly calendar and calls across time zones.
+                  </p>
+                  <div class="inp" style="margin-top: auto">
+                    <span>Your reply</span
+                    ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="3" width="6" height="11" rx="3" />
+                      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="wside">
+                  <div class="uc">
+                    <p class="t" style="font-size: 13px">Priya</p>
+                    <p class="s" style="font-size: 12px">
+                      Business professional · Pixel 10 Pro
+                    </p>
+                  </div>
+                  <div class="uc">
+                    <p class="t" style="font-size: 13px">Sales SOP</p>
+                    <div class="sop" id="sop">
+                      <span data-stage="0" class="on">Greeting</span
+                      ><span data-stage="1">Discovery</span
+                      ><span data-stage="2">Features</span
+                      ><span data-stage="3">Objections</span
+                      ><span data-stage="4">Close</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wl" aria-hidden="true">
+              <span>Navigation, folds to icons</span><span>Work area</span
+              ><span>History, or profile and SOP</span>
+            </div>
+          </div>
+          <p class="hint fold-hint">
+            Fold the navigation with the arrow at its top. The SOP follows the
+            conversation.
+          </p>
+          <div class="desk-text">
+            <div>
+              <p class="p ab-appear">
+                On desktop every module moves into three columns:
+                <b>navigation</b> on the left (it folds down to icons), the
+                <b>work area</b> in the middle, and a <b>context</b> column on
+                the right that shows history, or the customer profile and SOP
+                while you practise.
+              </p>
+              <p class="p ab-appear" style="--d: 120ms">
+                Desktop also added breadcrumbs, a filter for profiles by device,
+                choosing the retailer you're pitching through, a stats panel for
+                flashcards and quizzes, workspace history you can revisit, and
+                badges for the score levels.
+              </p>
+            </div>
+            <div class="langbox ab-appear" style="--d: 150ms">
+              <figure class="ill ill-globe ab-appear" style="--d: 250ms">
+                <svg
+                  viewBox="0 0 420 190"
+                  role="img"
+                  aria-label="A globe with greetings in Spanish, French, Hinglish and Italian around it"
+                  focusable="false"
+                >
+                  <ellipse
+                    cx="210"
+                    cy="176"
+                    rx="92"
+                    ry="9"
+                    fill="#f6e3b4"
+                  ></ellipse>
+                  <circle cx="210" cy="100" r="66" fill="#4285f4"></circle>
+                  <path
+                    d="M164 70c14-6 24 2 30 12s-4 18 4 26 2 22-10 24c-10-6-18-18-20-30s-12-26-4-32zM222 46c14 2 30 10 38 24-10 4-22-2-26 8s10 16 4 26c-8 6-22-4-26-14s-4-20 2-28 4-12 8-16zM246 120c10-4 20 0 24 6-4 14-14 24-26 30-6-10-8-26 2-36z"
+                    fill="#34a853"
+                  ></path>
+                  <ellipse
+                    cx="210"
+                    cy="100"
+                    rx="66"
+                    ry="24"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-opacity=".35"
+                    stroke-width="2"
+                  ></ellipse>
+                  <path
+                    d="M210 34v132"
+                    stroke="#fff"
+                    stroke-opacity=".35"
+                    stroke-width="2"
+                  ></path>
+                  <g class="pop" style="--pd: 150ms">
+                    <path
+                      d="M232 34c0-9 7-15 15-15s15 6 15 15c0 11-15 25-15 25s-15-14-15-25z"
+                      fill="#ea4335"
+                    ></path>
+                    <circle cx="247" cy="34" r="5" fill="#fff"></circle>
+                  </g>
+                  <g class="pop" style="--pd: 300ms">
+                    <rect
+                      x="18"
+                      y="24"
+                      width="92"
+                      height="40"
+                      rx="14"
+                      fill="#fff"
+                    ></rect>
+                    <path d="M92 64l6 12-14-12z" fill="#fff"></path>
+                    <circle cx="36" cy="44" r="5" fill="#fbbc04"></circle>
+                    <text
+                      x="48"
+                      y="50"
+                      font-family="Grift,sans-serif"
+                      font-weight="600"
+                      font-size="16"
+                      fill="#202124"
+                    >
+                      Hola
+                    </text>
+                  </g>
+                  <g class="pop" style="--pd: 450ms">
+                    <rect
+                      x="300"
+                      y="18"
+                      width="108"
+                      height="40"
+                      rx="14"
+                      fill="#fff"
+                    ></rect>
+                    <path d="M318 58l-6 12 14-12z" fill="#fff"></path>
+                    <circle cx="318" cy="38" r="5" fill="#ea4335"></circle>
+                    <text
+                      x="330"
+                      y="44"
+                      font-family="Grift,sans-serif"
+                      font-weight="600"
+                      font-size="16"
+                      fill="#202124"
+                    >
+                      Bonjour
+                    </text>
+                  </g>
+                  <g class="pop" style="--pd: 600ms">
+                    <rect
+                      x="8"
+                      y="112"
+                      width="124"
+                      height="40"
+                      rx="14"
+                      fill="#fff"
+                    ></rect>
+                    <path d="M114 152l6 12-14-12z" fill="#fff"></path>
+                    <circle cx="26" cy="132" r="5" fill="#34a853"></circle>
+                    <text
+                      x="38"
+                      y="138"
+                      font-family="Grift,sans-serif"
+                      font-weight="600"
+                      font-size="16"
+                      fill="#202124"
+                    >
+                      Kaise ho?
+                    </text>
+                  </g>
+                  <g class="pop" style="--pd: 750ms">
+                    <rect
+                      x="298"
+                      y="112"
+                      width="92"
+                      height="40"
+                      rx="14"
+                      fill="#fff"
+                    ></rect>
+                    <path d="M316 152l-6 12 14-12z" fill="#fff"></path>
+                    <circle cx="316" cy="132" r="5" fill="#4285f4"></circle>
+                    <text
+                      x="328"
+                      y="138"
+                      font-family="Grift,sans-serif"
+                      font-weight="600"
+                      font-size="16"
+                      fill="#202124"
+                    >
+                      Ciao
+                    </text>
+                  </g>
+                  <g class="pop" style="--pd: 900ms">
+                    <path
+                      d="M150 21C151.62 28.38 151.62 28.38 159 30C151.62 31.62 151.62 31.62 150 39C148.38 31.62 148.38 31.62 141 30C148.38 28.38 148.38 28.38 150 21z"
+                      fill="#f9ab00"
+                    ></path>
+                  </g>
+                </svg>
+              </figure>
+              <h3>Built for more than one country</h3>
+              <p>
+                Representatives pick their store's country and a language,
+                including Hinglish. If a representative switches language
+                mid-chat, the coach follows.
+              </p>
+              <div class="countries">
+                <span>India</span><span>Spain</span><span>Germany</span
+                ><span>France</span><span>Italy</span><span>Mexico</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="sec" aria-labelledby="t-scope">
+          <div class="head">
+            <p class="kick c-yel">What shipped</p>
+            <h2 class="h2" id="t-scope" data-reveal="80">The scope, counted</h2>
+          </div>
+          <ol class="stats">
+            <li class="ab-appear" style="--d: 0ms">
+              <span class="v" data-to="7">7</span
+              ><span class="d">modules around one chat home</span>
+            </li>
+            <li class="ab-appear" style="--d: 110ms">
+              <span class="v" data-to="7">7</span
+              ><span class="d">preset customers, plus mystery and custom</span>
+            </li>
+            <li class="ab-appear" style="--d: 220ms">
+              <span class="v" data-to="6">6</span
+              ><span class="d">store countries, 8 language options</span>
+            </li>
+            <li class="ab-appear" style="--d: 330ms">
+              <span class="v" data-to="2">2</span
+              ><span class="d">platforms: Android and desktop web</span>
+            </li>
+          </ol>
+        </section>
+        <section class="sec" aria-labelledby="t-back">
+          <div class="head">
+            <p class="kick c-grn">Learnings</p>
+            <h2 class="h2" id="t-back" data-reveal="80">
+              What this project taught me
+            </h2>
+          </div>
+          <ol class="short">
+            <li class="s-blue ab-appear" style="--d: 0ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 19h16M7 15v-5M12 15V5M17 15V7" /></svg
+                ></span>
+                <h3>A score has to explain itself</h3>
+              </div>
+              <p>
+                A number on its own told representatives nothing. Once they
+                could open the score and see where it came from, it became
+                something to practise against, not just a grade.
+              </p>
+            </li>
+            <li class="s-grn ab-appear" style="--d: 120ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5.5h16v10.5H9l-5 4z" />
+                    <path d="M8.5 10.8h7" /></svg
+                ></span>
+                <h3>Fit the AI to the job</h3>
+              </div>
+              <p>
+                Going from the first chatbot to the V2 that shipped taught me to
+                start from what the person is trying to do, here rehearse one
+                pitch for one customer, and shape the AI around that.
+              </p>
+            </li>
+            <li class="s-yel ab-appear" style="--d: 240ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="8" r="3.5" />
+                    <path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5" />
+                    <circle cx="17.2" cy="9" r="2.7" />
+                    <path d="M17.5 14.6c2.3.1 3.7 1.5 4.2 4" /></svg
+                ></span>
+                <h3>How to work with a lead designer</h3>
+              </div>
+              <p>
+                This was my first project, started as an intern. I learnt to
+                bring options with my reasons, ask for review at the key points,
+                and own the work in between.
+              </p>
+            </li>
+          </ol>
+        </section>
+        <div class="ab-appear">
+          <aside class="nda-end" aria-labelledby="t-more">
+            <figure class="ill ill-call ab-appear" style="--d: 150ms">
+              <svg
+                viewBox="0 0 230 170"
+                role="img"
+                aria-label="A video call, with a speech bubble"
+                focusable="false"
+              >
+                <ellipse
+                  cx="115"
+                  cy="160"
+                  rx="100"
+                  ry="7"
+                  fill="#d2e3fc"
+                ></ellipse>
+                <rect
+                  x="32"
+                  y="26"
+                  width="166"
+                  height="108"
+                  rx="12"
+                  fill="#202124"
+                ></rect>
+                <rect
+                  x="40"
+                  y="34"
+                  width="150"
+                  height="92"
+                  rx="6"
+                  fill="#fff"
+                ></rect>
+                <path
+                  d="M78 126c2-22 18-34 37-34s35 12 37 34z"
+                  fill="#1a73e8"
+                ></path>
+                <rect
+                  x="108"
+                  y="78"
+                  width="14"
+                  height="16"
+                  rx="5"
+                  fill="#c68863"
+                ></rect>
+                <circle cx="115" cy="68" r="17" fill="#c68863"></circle>
+                <path
+                  d="M97 66c0-12 8-19 18-19s19 7 18 18c-6-5-14-7-22-6-6 1-10 3-14 7z"
+                  fill="#3c2a21"
+                ></path>
+                <rect
+                  x="48"
+                  y="42"
+                  width="34"
+                  height="10"
+                  rx="5"
+                  fill="#e6f4ea"
+                ></rect>
+                <circle cx="55" cy="47" r="3" fill="#34a853"></circle>
+                <rect
+                  x="14"
+                  y="134"
+                  width="202"
+                  height="12"
+                  rx="6"
+                  fill="#bdc1c6"
+                ></rect>
+                <g class="pop" style="--pd: 300ms">
+                  <rect
+                    x="150"
+                    y="2"
+                    width="72"
+                    height="40"
+                    rx="15"
+                    fill="#fbbc04"
+                  ></rect>
+                  <path d="M168 40l-4 12 14-12z" fill="#fbbc04"></path>
+                  <circle cx="171" cy="22" r="5" fill="#fff"></circle>
+                  <circle cx="186" cy="22" r="5" fill="#fff"></circle>
+                  <circle cx="201" cy="22" r="5" fill="#fff"></circle>
+                </g>
+                <g class="pop" style="--pd: 550ms">
+                  <path
+                    d="M16 31C17.62 38.38 17.62 38.38 25 40C17.62 41.62 17.62 41.62 16 49C14.38 41.62 14.38 41.62 7 40C14.38 38.38 14.38 38.38 16 31z"
+                    fill="#ea4335"
+                  ></path>
+                </g>
+              </svg>
+            </figure>
+            <div>
+              <h2 class="h3" id="t-more">
+                There's more to this project than I can't show here
+              </h2>
+              <p class="p">
+                Because of the NDA, this page only shows what's safe to share in
+                public. On a call or in person, I can walk you through the
+                complete flows, the screens I had to leave out, and the thinking
+                behind each decision.
+              </p>
+            </div>
+          </aside>
         </div>
-        <p class="hint fold-hint">Fold the navigation with the arrow at its top. The SOP follows the conversation.</p>
-        <p class="cap">Layout rebuilt for this page, with sample text</p>
-        <div class="desk-text">
-          <div><p class="p ab-appear">On desktop every module moves into three columns: <b>navigation</b> on the left (it folds down to icons), the <b>work area</b> in the middle, and a <b>context</b> column on the right that shows history, or the customer profile and SOP while you practise.</p>
-            <p class="p ab-appear" style="--d:120ms">Desktop also added breadcrumbs, a filter for profiles by device, choosing the retailer you're pitching through, a stats panel for flashcards and quizzes, workspace history you can revisit, and badges for the score levels.</p></div>
-          <div class="langbox ab-appear" style="--d:150ms"><figure class="ill ill-globe ab-appear" style="--d:250ms"><svg viewBox="0 0 420 190" role="img" aria-label="A globe with greetings in Spanish, French, Hinglish and Italian around it" focusable="false">
-<ellipse cx="210" cy="176" rx="92" ry="9" fill="#f6e3b4"></ellipse>
-<circle cx="210" cy="100" r="66" fill="#4285f4"></circle>
-<path d="M164 70c14-6 24 2 30 12s-4 18 4 26 2 22-10 24c-10-6-18-18-20-30s-12-26-4-32zM222 46c14 2 30 10 38 24-10 4-22-2-26 8s10 16 4 26c-8 6-22-4-26-14s-4-20 2-28 4-12 8-16zM246 120c10-4 20 0 24 6-4 14-14 24-26 30-6-10-8-26 2-36z" fill="#34a853"></path>
-<ellipse cx="210" cy="100" rx="66" ry="24" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"></ellipse>
-<path d="M210 34v132" stroke="#fff" stroke-opacity=".35" stroke-width="2"></path>
-<g class="pop" style="--pd:150ms"><path d="M232 34c0-9 7-15 15-15s15 6 15 15c0 11-15 25-15 25s-15-14-15-25z" fill="#ea4335"></path><circle cx="247" cy="34" r="5" fill="#fff"></circle></g>
-<g class="pop" style="--pd:300ms"><rect x="18" y="24" width="92" height="40" rx="14" fill="#fff"></rect><path d="M92 64l6 12-14-12z" fill="#fff"></path><circle cx="36" cy="44" r="5" fill="#fbbc04"></circle><text x="48" y="50" font-family="Grift,sans-serif" font-weight="600" font-size="16" fill="#202124">Hola</text></g>
-<g class="pop" style="--pd:450ms"><rect x="300" y="18" width="108" height="40" rx="14" fill="#fff"></rect><path d="M318 58l-6 12 14-12z" fill="#fff"></path><circle cx="318" cy="38" r="5" fill="#ea4335"></circle><text x="330" y="44" font-family="Grift,sans-serif" font-weight="600" font-size="16" fill="#202124">Bonjour</text></g>
-<g class="pop" style="--pd:600ms"><rect x="8" y="112" width="124" height="40" rx="14" fill="#fff"></rect><path d="M114 152l6 12-14-12z" fill="#fff"></path><circle cx="26" cy="132" r="5" fill="#34a853"></circle><text x="38" y="138" font-family="Grift,sans-serif" font-weight="600" font-size="16" fill="#202124">Kaise ho?</text></g>
-<g class="pop" style="--pd:750ms"><rect x="298" y="112" width="92" height="40" rx="14" fill="#fff"></rect><path d="M316 152l-6 12 14-12z" fill="#fff"></path><circle cx="316" cy="132" r="5" fill="#4285f4"></circle><text x="328" y="138" font-family="Grift,sans-serif" font-weight="600" font-size="16" fill="#202124">Ciao</text></g>
-<g class="pop" style="--pd:900ms"><path d="M150 21C151.62 28.38 151.62 28.38 159 30C151.62 31.62 151.62 31.62 150 39C148.38 31.62 148.38 31.62 141 30C148.38 28.38 148.38 28.38 150 21z" fill="#f9ab00"></path></g>
-</svg></figure><h3>Built for more than one country</h3><p>Representatives pick their store's country and a language, including Hinglish. If a representative switches language mid-chat, the coach follows.</p>
-            <div class="countries"><span>India</span><span>Spain</span><span>Germany</span><span>France</span><span>Italy</span><span>Mexico</span></div></div>
-        </div>
-      </section>
-      <section class="sec" aria-labelledby="t-scope">
-        <div class="head"><p class="kick c-yel">What shipped</p><h2 class="h2" id="t-scope" data-reveal="80">The scope, counted</h2></div>
-        <ol class="stats"><li class="ab-appear" style="--d:0ms"><span class="v" data-to="7">7</span><span class="d">modules around one chat home</span></li><li class="ab-appear" style="--d:110ms"><span class="v" data-to="7">7</span><span class="d">preset customers, plus mystery and custom</span></li><li class="ab-appear" style="--d:220ms"><span class="v" data-to="6">6</span><span class="d">store countries, 8 language options</span></li><li class="ab-appear" style="--d:330ms"><span class="v" data-to="2">2</span><span class="d">platforms: Android and desktop web</span></li></ol>
-      </section>
-      <section class="sec" aria-labelledby="t-back">
-        <div class="head"><p class="kick c-grn">Learnings</p><h2 class="h2" id="t-back" data-reveal="80">What this project taught me</h2></div>
-        <ol class="short"><li class="s-blue ab-appear" style="--d:0ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15v-5M12 15V5M17 15V7"/></svg></span><h3>A score has to explain itself</h3></div><p>A number on its own told representatives nothing. Once they could open the score and see where it came from, it became something to practise against, not just a grade.</p></li><li class="s-grn ab-appear" style="--d:120ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9l-5 4z"/><path d="M8.5 10.8h7"/></svg></span><h3>Fit the AI to the job</h3></div><p>Going from the first chatbot to the V2 that shipped taught me to start from what the person is trying to do, here rehearse one pitch for one customer, and shape the AI around that.</p></li><li class="s-yel ab-appear" style="--d:240ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17.2" cy="9" r="2.7"/><path d="M17.5 14.6c2.3.1 3.7 1.5 4.2 4"/></svg></span><h3>How to work with a lead designer</h3></div><p>This was my first project, started as an intern. I learnt to bring options with my reasons, ask for review at the key points, and own the work in between.</p></li></ol>
-      </section>
-      <div class="ab-appear"><aside class="nda-end" aria-labelledby="t-more">
-  <figure class="ill ill-call ab-appear" style="--d:150ms"><svg viewBox="0 0 230 170" role="img" aria-label="A video call, with a speech bubble" focusable="false">
-<ellipse cx="115" cy="160" rx="100" ry="7" fill="#d2e3fc"></ellipse>
-<rect x="32" y="26" width="166" height="108" rx="12" fill="#202124"></rect>
-<rect x="40" y="34" width="150" height="92" rx="6" fill="#fff"></rect>
-<path d="M78 126c2-22 18-34 37-34s35 12 37 34z" fill="#1a73e8"></path>
-<rect x="108" y="78" width="14" height="16" rx="5" fill="#c68863"></rect>
-<circle cx="115" cy="68" r="17" fill="#c68863"></circle>
-<path d="M97 66c0-12 8-19 18-19s19 7 18 18c-6-5-14-7-22-6-6 1-10 3-14 7z" fill="#3c2a21"></path>
-<rect x="48" y="42" width="34" height="10" rx="5" fill="#e6f4ea"></rect><circle cx="55" cy="47" r="3" fill="#34a853"></circle>
-<rect x="14" y="134" width="202" height="12" rx="6" fill="#bdc1c6"></rect>
-<g class="pop" style="--pd:300ms"><rect x="150" y="2" width="72" height="40" rx="15" fill="#fbbc04"></rect><path d="M168 40l-4 12 14-12z" fill="#fbbc04"></path><circle cx="171" cy="22" r="5" fill="#fff"></circle><circle cx="186" cy="22" r="5" fill="#fff"></circle><circle cx="201" cy="22" r="5" fill="#fff"></circle></g>
-<g class="pop" style="--pd:550ms"><path d="M16 31C17.62 38.38 17.62 38.38 25 40C17.62 41.62 17.62 41.62 16 49C14.38 41.62 14.38 41.62 7 40C14.38 38.38 14.38 38.38 16 31z" fill="#ea4335"></path></g>
-</svg></figure>
-  <div><h2 class="h3" id="t-more">There's more to this project than I can show here</h2>
-  <p class="p">Because of the NDA, this page only shows what's safe to share in public. On a call or in person, I can walk you through the complete flows, the screens I had to leave out, and the thinking behind each decision.</p></div>
-</aside></div>
       </article>
 
       <!-- ========== Next ========== -->
       <section class="cs-section cs-next" aria-labelledby="nextTitle">
         <div class="ab-wrap ab-head cs-center">
           <p class="ab-kicker k-orange" data-reveal>thanks for reading</p>
-          <h2 class="ab-title" id="nextTitle" data-reveal="150">see what else I've worked on</h2>
+          <h2 class="ab-title" id="nextTitle" data-reveal="150">
+            see what else I've worked on
+          </h2>
         </div>
         <!-- Filled from case-studies/*.yml by case-study.js: every card except this page's own -->
         <ul class="ab-wrap cs-more" id="moreWork"></ul>

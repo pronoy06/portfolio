@@ -2,31 +2,72 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Fixture Compliance for Google retail · Pronoy Sharma · Product Designer</title>
-    <meta name="description" content="Client work for Google at BrandContext: an Android app where field representatives photograph a store fixture and AI checks it, linked to a web console where the ops team turns what's wrong into tickets." />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>
+      Fixture Compliance for Google retail · Pronoy Sharma · Product Designer
+    </title>
+    <meta
+      name="description"
+      content="Client work for Google at BrandContext: an Android app where field representatives photograph a store fixture and AI checks it, linked to a web console where the ops team turns what's wrong into tickets."
+    />
     <meta name="theme-color" content="#f3e7d9" />
     <link rel="canonical" href="https://pronoyux.in/work/fixture-compliance/" />
-    <meta property="og:title" content="Turning a monthly store audit into a few photos · Pronoy Sharma" />
-    <meta property="og:description" content="Fixture Compliance: photo checks with AI, a digital twin of each fixture, and one connected system from the shop floor to head office. Five phases, Android and web." />
-    <meta property="og:image" content="https://pronoyux.in/uploads/work/fixture-compliance.webp" />
+    <meta
+      property="og:title"
+      content="Turning a monthly store audit into a few photos · Pronoy Sharma"
+    />
+    <meta
+      property="og:description"
+      content="Fixture Compliance: photo checks with AI, a digital twin of each fixture, and one connected system from the shop floor to head office. Five phases, Android and web."
+    />
+    <meta
+      property="og:image"
+      content="https://pronoyux.in/uploads/work/fixture-compliance.webp"
+    />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <link rel="preload" href="/assets/fonts/grift-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/grift-600.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/assets/fonts/grift-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/grift-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/manrope-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="preload" href="/assets/bg-stamp.webp" as="image" />
 
     <!-- The nav rail sits where it does on the home page (same 1440 × 840 frame maths). -->
     <script>
       (function () {
-        var m = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+        var m = matchMedia(
+          '(max-width: 760px) and (orientation: portrait)',
+        ).matches;
         var t = !m && matchMedia('(max-width: 1279px)').matches;
-        var w = m ? 390 : t ? 1194 : 1440, h = 840;
+        var w = m ? 390 : t ? 1194 : 1440,
+          h = 840;
         var d = document.documentElement;
-        d.style.setProperty('--stage-scale', Math.min(d.clientWidth / w, d.clientHeight / h, m ? 1.4 : 1));
+        d.style.setProperty(
+          '--stage-scale',
+          Math.min(d.clientWidth / w, d.clientHeight / h, m ? 1.4 : 1),
+        );
       })();
     </script>
     <link rel="stylesheet" href="/src/styles/fixture.css" />
@@ -35,8 +76,15 @@
   <body class="about-page cs-page gx-page">
     <!-- @partial defs -->
 
-    <a class="tile ab-back" id="abBack" href="/#work" aria-label="Back to my work">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" /></svg>
+    <a
+      class="tile ab-back"
+      id="abBack"
+      href="/#work"
+      aria-label="Back to my work"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
+      </svg>
       <span class="tip">Back</span>
     </a>
 
@@ -44,180 +92,2345 @@
       <!-- Built from the "Fixture Compliance" boards on the Case studies design canvas.
            Every fact comes from the Fixture board; dashed tags mark what Pronoy still has to confirm. -->
       <article class="gx">
-      <header class="hero" id="top">
-        <p class="eyebrow ab-appear"><span class="gd" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Google · client project at BrandContext</p>
-        <h1 class="h1" data-reveal="120">Turning a monthly store audit into <span class="hl">a few photos</span> and an AI report</h1>
-        <div class="hrow">
-          <p class="lede ab-appear" style="--d:350ms">Google's branded fixtures in partner stores were checked by hand, item by item, every month. I designed an Android app where a field representative photographs a fixture and AI checks it against how it should look, and a web console where the ops team turns what's wrong into tickets.</p>
-          <div class="ab-appear" style="--d:480ms"><dl class="meta"><div class="w"><dt>Role</dt><dd>Product designer. I designed all five phases, with a lead designer guiding me at the key points.</dd></div><div><dt>Platform</dt><dd>Android field app and OpsCenter web console</dd></div><div><dt>Status</dt><dd><span class="live">Shipped, field representatives use it</span></dd></div><div><dt>Timeline</dt><dd>5 Months</dd></div><div><dt>Worked with</dt><dd>PMs and engineers</dd></div></dl></div>
-        </div>
-        <ul class="chips ab-appear" style="--d:600ms" aria-label="Kind of work"><li>Product design</li><li>AI and ML</li><li>Android and web</li><li>Enterprise</li><li>Retail compliance</li></ul>
-        <div class="ab-appear" style="--d:700ms"><div class="nda" role="note"><span class="nda-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg></span><p><b>Shared under NDA.</b> This was client work for Google, so this page is a limited version: real names, data and some screens are left out or rebuilt. When we talk, I'm happy to walk you through the full project and the thinking behind it.</p></div></div>
-      </header>
-      <figure class="ab-appear" style="--d:250ms">
-        <div class="shot" style="background:#f5f7fb"><img src="/uploads/work/fixture-compliance.webp" alt="Two phones: one checking a fixture from photos, one showing a fixture report with a score of 82, device tiles marked on display, missing or demo off, and AI notes. Floating cards show an AI suggestion with Keep mine and Accept AI, an outdated price tag and three tickets raised" width="2000" height="1250" fetchpriority="high"></div>
-        <figcaption class="cap">Rebuilt for the NDA: product names, prices, fixture IDs and store photos replaced.</figcaption>
-      </figure>
-      <section class="sec" aria-labelledby="t-short">
-        <div class="head"><p class="kick c-blue">In short</p><h2 class="h2" id="t-short" data-reveal="80">The project in thirty seconds</h2></div>
-        <ol class="short">
-          <li class="s-red ab-appear"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg></span><h3>The problem</h3></div><p>Every fixture has an approved layout. Field representatives checked each device, demo, price card and banner by hand, every month, in every store. It was slow, it repeated, and two people could log the same fixture differently.</p></li>
-          <li class="s-blue ab-appear" style="--d:120ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h4l11-11-4-4-11 11z"/><path d="M14 6l4 4"/></svg></span><h3>What I did</h3></div><p>Designed all five phases: an early share of voice concept, the move to photo checks, a digital twin of each fixture, AI review and conflict flows, the final field app, and the OpsCenter console.</p></li>
-          <li class="s-grn ab-appear" style="--d:240ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>The result</h3></div><p>It shipped and field representatives use it. I don't have numbers I can share yet, so this page shows the decisions behind it.</p></li>
-        </ol>
-      </section>
-      <section class="sec" aria-labelledby="t-ctx">
-        <div class="head"><p class="kick c-red">Context</p><h2 class="h2" id="t-ctx" data-reveal="80">Every fixture, checked by hand, every month</h2></div>
-        <div class="two top">
-          <div>
-            <p class="p ab-appear">Google has branded fixtures in partner stores like Best Buy and AT&amp;T: display tables, endcaps, back walls and banners. Each has a planogram, the approved layout of what goes where.</p>
-            <p class="p ab-appear" style="--d:120ms">Checking every fixture by hand, store after store, gave head office slow and uneven data. Two people could look at the same table and log it differently.</p>
-            <figure class="ill ill-scan ab-appear" style="--d:200ms"><svg viewBox="0 0 560 330" role="img" aria-label="A field representative points a phone at a fixture. One device is there, one slot is empty and one demo is switched off, each flagged above it" focusable="false">
-<ellipse cx="280" cy="300" rx="250" ry="20" fill="#e8eaed"></ellipse>
-<path d="M60 300c-20-120 60-220 220-220s250 90 220 220z" fill="#f8fafd"></path>
-<rect x="258" y="92" width="224" height="112" rx="12" fill="#e8f0fe"></rect>
-<rect x="258" y="92" width="224" height="24" rx="12" fill="#d2e3fc"></rect>
-<circle cx="282" cy="104" r="5" fill="#4285f4"></circle><circle cx="298" cy="104" r="5" fill="#ea4335"></circle><circle cx="314" cy="104" r="5" fill="#fbbc04"></circle><circle cx="330" cy="104" r="5" fill="#34a853"></circle>
-<rect x="244" y="204" width="252" height="14" rx="7" fill="#d2e3fc"></rect>
-<rect x="262" y="218" width="216" height="82" rx="8" fill="#e8f0fe"></rect>
-<rect x="280" y="238" width="64" height="10" rx="5" fill="#d2e3fc"></rect>
-<rect x="274" y="148" width="32" height="56" rx="8" fill="#202124"></rect><rect x="278" y="154" width="24" height="44" rx="5" fill="#4285f4"></rect>
-<rect x="326" y="148" width="32" height="56" rx="8" fill="#202124"></rect><rect x="330" y="154" width="24" height="44" rx="5" fill="#34a853"></rect>
-<rect x="378" y="148" width="32" height="56" rx="8" fill="none" stroke="#ea4335" stroke-width="2.5" stroke-dasharray="6 5"></rect>
-<rect x="430" y="148" width="32" height="56" rx="8" fill="#202124"></rect><rect x="434" y="154" width="24" height="44" rx="5" fill="#9aa0a6"></rect>
-<path d="M252 136v-14h14M474 122h14v14M488 200v14h-14M266 214h-14v-14" fill="none" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M212 158 252 128v80z" fill="#d2e3fc" opacity=".55"></path>
-<g>
-  <rect x="62" y="172" width="82" height="128" rx="38" fill="#1a73e8"></rect>
-  <rect x="84" y="200" width="18" height="12" rx="3" fill="#fff"></rect>
-  <rect x="118" y="186" width="84" height="18" rx="9" fill="#1a73e8" transform="rotate(-18 118 195)"></rect>
-  <rect x="190" y="138" width="24" height="40" rx="6" fill="#202124"></rect><rect x="193" y="142" width="18" height="30" rx="3" fill="#4285f4"></rect>
-  <circle cx="198" cy="170" r="9" fill="#c68863"></circle>
-  <rect x="94" y="154" width="18" height="22" rx="6" fill="#c68863"></rect>
-  <circle cx="103" cy="138" r="25" fill="#c68863"></circle>
-  <path d="M77 136c0-18 12-28 27-28s27 9 26 26c-8-8-20-12-33-10-8 1-14 5-20 12z" fill="#3c2a21"></path>
-</g>
-<g class="pop" style="--pd:200ms"><rect x="262" y="22" width="88" height="46" rx="18" fill="#e6f4ea"></rect><path d="M296 66l-6 16 18-16z" fill="#e6f4ea"></path><path d="M290 45l8 8 15-16" fill="none" stroke="#34a853" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="330" cy="45" r="5" fill="#34a853"></circle></g>
-<g class="pop" style="--pd:450ms"><rect x="362" y="14" width="64" height="46" rx="18" fill="#fce8e6"></rect><path d="M392 58l2 16 12-16z" fill="#fce8e6"></path><rect x="391" y="24" width="6" height="18" rx="3" fill="#ea4335"></rect><circle cx="394" cy="50" r="3.5" fill="#ea4335"></circle></g>
-<g class="pop" style="--pd:700ms"><rect x="438" y="38" width="64" height="46" rx="18" fill="#fef7e0"></rect><path d="M448 82l-2 16 14-16z" fill="#fef7e0"></path><path d="M476 52v9M465 57a10 10 0 1 0 22 0" fill="none" stroke="#f9ab00" stroke-width="4" stroke-linecap="round"></path></g>
-<g class="pop" style="--pd:850ms"><path d="M226 102C227.8 110.2 227.8 110.2 236 112C227.8 113.8 227.8 113.8 226 122C224.2 113.8 224.2 113.8 216 112C224.2 110.2 224.2 110.2 226 102z" fill="#fbbc04"></path></g>
-<circle cx="530" cy="232" r="6" fill="#34a853"></circle>
-<circle cx="30" cy="232" r="5" fill="#fbbc04"></circle>
-</svg></figure>
-          </div>
-          <div class="fs-wrap ab-appear" style="--d:150ms">
-            <p class="lbl">When does a fixture pass?</p>
-            <div class="fs ui" id="passList">
-              <div class="abar"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abt"><p class="abt-t">Endcap · Bay A</p><p class="abt-s">FI-•••• · Front window</p></div><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="18.5" r="1.7" fill="currentColor"/></svg></div>
-              <div class="fs-in">
-                <div class="fs-h"><div><p class="fs-t">Fixture status</p><p class="fs-n"><span class="fs-c">4 of 4</span> checked</p></div><span class="stp is-ok">Compliant</span></div>
-                <ol class="fs-l"><li><span class="pi"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.6 18.4h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="px"><b>Devices</b><span>Every device is there</span></span><svg viewBox="0 0 24 24" class="mi pk" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.4 12.2 2.5 2.5 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li><span class="pi"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 9.2 4.8 2.8-4.8 2.8z" fill="currentColor"/></svg></span><span class="px"><b>Demo functionality</b><span>Each one is powered on and running its demo</span></span><svg viewBox="0 0 24 24" class="mi pk" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.4 12.2 2.5 2.5 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li><span class="pi"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M3.6 12.2V4.6a1 1 0 0 1 1-1h7.6l8.1 8.1a1.1 1.1 0 0 1 0 1.5l-6.2 6.2a1.1 1.1 0 0 1-1.5 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg></span><span class="px"><b>Pricing card</b><span>The price cards are right</span></span><svg viewBox="0 0 24 24" class="mi pk" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.4 12.2 2.5 2.5 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li><span class="pi"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m6.5 16 4-4.4 3 3 2-2 2.4 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.6" cy="8.6" r="1.3" fill="currentColor"/></svg></span><span class="px"><b>Marketing assets</b><span>The campaign material is in place</span></span><svg viewBox="0 0 24 24" class="mi pk" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.4 12.2 2.5 2.5 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></li></ol>
-                <div class="aisum fs-ai"><p class="ai-h"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z" fill="currentColor"/><path d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z" fill="currentColor"/></svg>AI Summary</p><p class="ai-b"><svg viewBox="0 0 24 24" class="mi g" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="m8.2 12.3 2.6 2.6 5-5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No issues found on devices, assets or fixture</p></div>
-              </div>
+        <header class="hero" id="top">
+          <p class="eyebrow ab-appear">
+            <span class="gd" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i></span
+            >Google · client project at BrandContext
+          </p>
+          <h1 class="h1" data-reveal="120">
+            Turning a monthly store audit into
+            <span class="hl">a few photos</span> and an AI report
+          </h1>
+          <div class="hrow">
+            <p class="lede ab-appear" style="--d: 350ms">
+              Google's branded fixtures in partner stores were checked by hand,
+              item by item, every month. I designed an Android app where a field
+              representative photographs a fixture and AI checks it against how
+              it should look, and a web console where the ops team turns what's
+              wrong into tickets.
+            </p>
+            <div class="ab-appear" style="--d: 480ms">
+              <dl class="meta">
+                <div class="w">
+                  <dt>Role</dt>
+                  <dd>
+                    Product designer. I designed all five phases, with a lead
+                    designer guiding me at the key points.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Platform</dt>
+                  <dd>Android field app and OpsCenter web console</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>
+                    <span class="live"
+                      >Shipped, field representatives use it</span
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt>Timeline</dt>
+                  <dd>5 Months</dd>
+                </div>
+                <div>
+                  <dt>Worked with</dt>
+                  <dd>PMs and engineers</dd>
+                </div>
+              </dl>
             </div>
-            <p class="cap">A fixture passes only when all four are right. Redrawn from the app's Fixture status card</p>
           </div>
-        </div>
-        <p class="lbl ab-appear" style="margin-top:64px">Three groups use the system</p>
-        <ul class="groups"><li class="s-blue ab-appear" style="--d:0ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.3h2"/></svg></span><div><span class="lbl">In the store</span><h3>Field representatives</h3></div></div><p>Visit the store with a phone and check each fixture.</p></li><li class="s-grn ab-appear" style="--d:120ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17.2" cy="9" r="2.7"/><path d="M17.5 14.6c2.3.1 3.7 1.5 4.2 4"/></svg></span><div><span class="lbl">Across stores</span><h3>Ops managers</h3></div></div><p>See compliance across stores and assign the fixes.</p></li><li class="s-yel ab-appear" style="--d:240ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></span><div><span class="lbl">Behind the scenes</span><h3>Admins</h3></div></div><p>Set up the fixtures, forms and workflows.</p></li></ul>
-      </section>
-      <section class="sec" aria-labelledby="t-eco">
-        <div class="head"><p class="kick c-blue">The ecosystem</p><h2 class="h2" id="t-eco" data-reveal="80">One connected system, from the shop floor to head office</h2><p class="p ab-appear" style="--d:200ms">This was never just one app. The field app, the AI, the internal system and the OpsCenter console all pass the same data along. A photo taken in a store becomes a fix someone can track, and that fix comes back to the store on the next visit.</p></div>
-        <div class="eco ab-appear" id="eco" data-carry="[&quot;4 photos&quot;, &quot;AI report \u00b7 3 issues&quot;, &quot;Audit + 3 tickets&quot;, &quot;Fixes with owners&quot;, &quot;Brief \u00b7 1 open issue&quot;]">
-          <div class="eco-top"><p class="lbl">How the data moves</p><p class="hint">Click a step to see what happens there</p></div>
-          <div class="eco-stage">
-            <span class="eco-rail" aria-hidden="true"><span class="eco-fill"></span></span>
-            <span class="eco-pk" aria-hidden="true"><i></i><b>4 photos</b></span>
-            <ol class="eco-track" aria-label="How the data moves"><li class="s-blue"><button type="button" class="eco-node" aria-pressed="true" aria-controls="ecoP0"><svg viewBox="0 0 56 56" class="ev" aria-hidden="true"><rect x="16" y="5" width="24" height="46" rx="5.5" fill="#202124"/><rect x="18.5" y="9" width="19" height="38" rx="3" fill="#e8f0fe"/><rect x="21.5" y="22" width="13" height="10" rx="1.6" fill="#4285f4"/><rect x="21.5" y="33.5" width="13" height="3.2" rx="1.6" fill="#aecbfa"/><path d="M21 16.5v-3h3M35 16.5v-3h-3M21 38.5v3h3M35 38.5v3h-3" fill="none" stroke="#1a73e8" stroke-width="1.7" stroke-linecap="round"/></svg><span class="lbl">In the store</span><b>The field team scans</b></button></li><li class="s-blue"><button type="button" class="eco-node" aria-pressed="false" aria-controls="ecoP1"><svg viewBox="0 0 56 56" class="ev" aria-hidden="true"><rect x="6" y="12" width="36" height="32" rx="5" fill="#fff" stroke="#dadce0" stroke-width="1.5"/><rect x="10.5" y="23" width="8" height="15" rx="2" fill="#34a853"/><rect x="20.5" y="23" width="8" height="15" rx="2" fill="none" stroke="#ea4335" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="30.5" y="23" width="7" height="15" rx="2" fill="#fbbc04"/><rect class="scanl" x="8.5" y="17" width="31" height="2.2" rx="1.1" fill="#4285f4"/><path d="M46 5c.6 3.5 2.2 5.1 5.7 5.7-3.5.6-5.1 2.2-5.7 5.7-.6-3.5-2.2-5.1-5.7-5.7C43.8 10.1 45.4 8.5 46 5z" fill="#4285f4"/></svg><span class="lbl">On the phone</span><b>AI checks the fixture</b></button></li><li class="s-yel"><button type="button" class="eco-node" aria-pressed="false" aria-controls="ecoP2"><svg viewBox="0 0 56 56" class="ev" aria-hidden="true"><rect x="9" y="9" width="38" height="10.5" rx="3" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.4"/><circle cx="15" cy="14.25" r="1.9" fill="#34a853"/><rect x="21" y="13" width="20" height="2.5" rx="1.25" fill="#fbd27a"/><rect x="9" y="22.5" width="38" height="10.5" rx="3" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.4"/><circle cx="15" cy="27.75" r="1.9" fill="#34a853"/><rect x="21" y="26.5" width="20" height="2.5" rx="1.25" fill="#fbd27a"/><rect x="9" y="36" width="38" height="10.5" rx="3" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.4"/><circle cx="15" cy="41.25" r="1.9" fill="#34a853"/><rect x="21" y="40" width="20" height="2.5" rx="1.25" fill="#fbd27a"/></svg><span class="lbl">Behind the scenes</span><b>Into the internal system</b></button></li><li class="s-grn"><button type="button" class="eco-node" aria-pressed="false" aria-controls="ecoP3"><svg viewBox="0 0 56 56" class="ev" aria-hidden="true"><rect x="5" y="9" width="46" height="36" rx="4.5" fill="#fff" stroke="#dadce0" stroke-width="1.5"/><path d="M5 16.5h46" stroke="#dadce0" stroke-width="1.5"/><circle cx="10" cy="12.8" r="1.4" fill="#ea4335"/><circle cx="14.5" cy="12.8" r="1.4" fill="#fbbc04"/><circle cx="19" cy="12.8" r="1.4" fill="#34a853"/><rect x="10" y="30" width="5" height="10" rx="1" fill="#81c995"/><rect x="17" y="24" width="5" height="16" rx="1" fill="#34a853"/><rect x="24" y="27" width="5" height="13" rx="1" fill="#81c995"/><rect x="33" y="22" width="13" height="3.4" rx="1.7" fill="#ceead6"/><rect x="33" y="28.5" width="13" height="3.4" rx="1.7" fill="#fad2cf"/><rect x="33" y="35" width="10" height="3.4" rx="1.7" fill="#ceead6"/></svg><span class="lbl">At head office</span><b>Teams act on it</b></button></li><li class="s-red"><button type="button" class="eco-node" aria-pressed="false" aria-controls="ecoP4"><svg viewBox="0 0 56 56" class="ev" aria-hidden="true"><path d="M10 22h36v25H10z" fill="#fff" stroke="#dadce0" stroke-width="1.5"/><path d="M7.5 13h41l-2.4 9H9.9z" fill="#ea4335"/><path d="M16.5 13l-1 9M24.5 13v9M32 13v9M39.5 13l1 9" stroke="#fff" stroke-width="2.2"/><rect x="15" y="28" width="12" height="19" rx="1.5" fill="#fce8e6"/><rect x="31" y="28" width="10.5" height="9" rx="1.5" fill="#d2e3fc"/><circle cx="46" cy="10" r="5.5" fill="#d93025" stroke="#fff" stroke-width="2"/><rect x="45.1" y="7" width="1.8" height="3.8" rx=".9" fill="#fff"/><circle cx="46" cy="12.6" r="1" fill="#fff"/></svg><span class="lbl">Next visit</span><b>Back to the store</b></button></li></ol>
-            <div class="eco-ret" aria-hidden="true"><svg viewBox="0 0 1000 56" preserveAspectRatio="none"><path d="M1000 0V26Q1000 50 976 50H24Q0 50 0 26V0"></path></svg><span class="rl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 0 1 13.4-4.4L20 9M20 4v5h-5M19.5 13a7.5 7.5 0 0 1-13.4 4.4L4 15M4 20v-5h5"/></svg>Open issues go back with the next visit</span></div>
+          <ul
+            class="chips ab-appear"
+            style="--d: 600ms"
+            aria-label="Kind of work"
+          >
+            <li>Product design</li>
+            <li>AI and ML</li>
+            <li>Android and web</li>
+            <li>Enterprise</li>
+            <li>Retail compliance</li>
+          </ul>
+          <div class="ab-appear" style="--d: 700ms">
+            <div class="nda" role="note">
+              <span class="nda-i"
+                ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="10.5" width="14" height="10" rx="2.2" />
+                  <path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" /></svg
+              ></span>
+              <p>
+                <b>Shared under NDA.</b> This was client work for Google, so
+                this page is a limited version: real names, data and some
+                screens are left out or rebuilt. When we talk, I'm happy to walk
+                you through the full project and the thinking behind it.
+              </p>
+            </div>
           </div>
-          <div class="eco-detail" aria-live="polite"><div class="eco-p s-blue" id="ecoP0"><span class="n">01</span><div><h3>The field team scans</h3><p>A field representative (a TSM) stands at a fixture, opens the field app and takes the photos the four-step capture guide asks for.</p></div><p class="carry"><span class="lbl">Passes on</span><b>4 photos</b></p></div><div class="eco-p s-blue" id="ecoP1" hidden><span class="n">02</span><div><h3>AI checks the fixture</h3><p>The photos are compared with the fixture's digital twin. The AI notes what's missing, switched off or wrong, and the representative confirms or corrects it.</p></div><p class="carry"><span class="lbl">Passes on</span><b>AI report · 3 issues</b></p></div><div class="eco-p s-yel" id="ecoP2" hidden><span class="n">03</span><div><h3>Into the internal system</h3><p>On submit, the check goes into the internal system, together with a ticket for every issue, whether the representative or the AI found it. Every store's data ends up in one place. <span class="tag">check</span></p></div><p class="carry"><span class="lbl">Passes on</span><b>Audit + 3 tickets</b></p></div><div class="eco-p s-grn" id="ecoP3" hidden><span class="n">04</span><div><h3>Teams act on it</h3><p>In the OpsCenter console, ops managers see compliance across stores. Each ticket gets an owner, an SLA timer and an audit log.</p></div><p class="carry"><span class="lbl">Passes on</span><b>Fixes with owners</b></p></div><div class="eco-p s-red" id="ecoP4" hidden><span class="n">05</span><div><h3>Back to the store</h3><p>Open issues come back in the fixture brief, so the next visit checks them first. Then the loop starts again.</p></div><p class="carry"><span class="lbl">Brings back</span><b>Brief · 1 open issue</b></p></div></div>
-          <p class="eco-foot">Nothing is typed twice. Each part picks up the data where the last one left off, from the shop floor to head office and back. Sample payloads shown.</p>
-        </div>
-      </section>
-      <section class="sec" aria-labelledby="t-grew">
-        <div class="head"><p class="kick c-yel">How it grew</p><h2 class="h2" id="t-grew" data-reveal="80">Five phases and one change of brief</h2></div>
-        <ol class="steps five"><li class="step ab-appear" style="--d:0ms"><p class="n"><span>01</span></p><span class="pill" style="display:inline-block;margin:-6px 0 14px">First brief</span><h3>Share of Voice</h3><p>The first brief measured Google's presence in a store against competitors. Representatives drew the floor, then logged every fixture on a map by hand: brand, type, size, branding intensity, condition, a photo.</p></li><li class="step ab-appear on" style="--d:100ms"><p class="n"><span>02</span></p><span class="pill" style="display:inline-block;margin:-6px 0 14px">The brief changed</span><h3>Fixture Twin</h3><p>The question moved from "how visible is Google" to "is this fixture right". Representatives now take one wide photo and close-ups where asked. The AI reads them and gives a health score, with issues marked severe or minor.</p></li><li class="step ab-appear" style="--d:200ms"><p class="n"><span>03</span></p><span class="pill" style="display:inline-block;margin:-6px 0 14px">Set-up and console</span><h3>Digital twin and OpsCenter</h3><p>A nine-step set-up that builds each fixture's planogram: AI detection, zones, tagging, AR measurement, publish. Plus the web console: dashboard, ticketing, a survey builder with logic rules, and a workflow builder.</p></li><li class="step ab-appear" style="--d:300ms"><p class="n"><span>04</span></p><span class="pill" style="display:inline-block;margin:-6px 0 14px">Review flows</span><h3>Trust in the AI</h3><p>A planogram editor and asset library, a "fixture not present" path, conflict review between the representative and the AI, and a structured audit form that raises tickets.</p></li><li class="step ab-appear" style="--d:400ms"><p class="n"><span>05</span></p><span class="pill" style="display:inline-block;margin:-6px 0 14px">Shipped</span><h3>Final flow</h3><p>Start a check, read the fixture brief, follow a four-step capture guide, take the photos, and let the analysis run while you do something else. Then review the AI's notes and submit.</p></li></ol>
-      </section>
-      <section class="sec" aria-labelledby="t-dec">
-        <div class="head"><p class="kick c-grn">Decisions</p><h2 class="h2" id="t-dec" data-reveal="80">Three calls that shaped it</h2></div>
-        <div class="stack" id="decStack"><article class="dec s-blue" style="--i:0">
-            <div class="dt"><span class="num">Decision 01</span><h3 class="h3">Confirm instead of type</h3><p class="p">In Share of Voice, representatives filled in a two-step sheet for every fixture. From Fixture Twin on, the AI reads the photos and fills in the audit, and the representative's job is to <b>tap what it got wrong</b>. They go from entering data to checking it.</p><p class="p">Each item shows what the AI read and how sure it is, so the representative knows where to look first.</p>
-              <p class="cost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"/></svg><span><span class="lbl">What it cost</span>The representative now starts from the AI's answer. That only works if the AI is honest about its confidence, so confidence had to be on screen everywhere.</span></p></div>
-            <div class="dv ui"><div class="modes" id="baSwitch" role="group" aria-label="Before or after"><button type="button" aria-pressed="false" data-ba="b"><p class="t" style="font-size:14px">Before</p><p class="s">Type every field</p></button><button type="button" aria-pressed="true" data-ba="a"><p class="t" style="font-size:14px">After</p><p class="s">Check what the AI read</p></button></div>
-            <div class="ba-b" hidden><div class="scr ba-scr"><div class="abar"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abt"><p class="abt-t">Log a fixture</p><p class="abt-s">Step 1 of 2 · Share of Voice</p></div><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="18.5" r="1.7" fill="currentColor"/></svg></div><div class="scr-b"><div class="of"><span class="ol">Brand</span><span class="ov">Google</span><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="of"><span class="ol">Fixture type</span><span class="ov ph">Select</span><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="of"><span class="ol">Size</span><span class="ov ph">Select</span><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="of"><span class="ol">Branding intensity</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="of"><span class="ol">Condition</span><span class="ov ph">Select</span><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="of tall"><span class="ol">Notes</span><span class="ov ph">Add note</span></div><div class="cam"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M4 8.5a1.5 1.5 0 0 1 1.5-1.5h2.2L9 5h6l1.3 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Add photo</div><span class="btn-f wide">Next</span></div></div></div>
-            <div class="ba-a"><div class="scr ba-scr"><div class="abar"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abt"><p class="abt-t">Endcap · Bay A</p><p class="abt-s">FI-•••• · Front window</p></div><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="18.5" r="1.7" fill="currentColor"/></svg></div><div class="scr-b"><div class="aisum"><p class="ai-h"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z" fill="currentColor"/><path d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z" fill="currentColor"/></svg>AI read 4 photos</p><p class="ai-s">Tap Fix on anything it got wrong</p></div><div class="sech"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.6 18.4h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Devices</b><span class="cnt">4 found</span><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="found"><div class="it k-ok"><span class="th " aria-hidden="true"><i></i></span><span class="itx"><b>Phone</b><span class="st"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="m8.2 12.3 2.6 2.6 5-5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>On display</span></span><span class="pc">96%</span><button type="button" class="fix" aria-pressed="false" aria-label="Fix Phone">Fix</button></div><div class="it k-bad"><span class="th " aria-hidden="true"><i></i></span><span class="itx"><b>Phone Pro</b><span class="st"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7.4v5.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.3" fill="#fff"/></svg>Missing</span></span><span class="pc">92%</span><button type="button" class="fix" aria-pressed="false" aria-label="Fix Phone Pro">Fix</button></div><div class="it k-warn"><span class="th watch" aria-hidden="true"><i></i></span><span class="itx"><b>Watch</b><span class="st"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7.4v5.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.3" fill="#fff"/></svg>Demo off</span></span><span class="pc">74%</span><button type="button" class="fix" aria-pressed="false" aria-label="Fix Watch">Fix</button></div><div class="it k-ok"><span class="th buds" aria-hidden="true"><i></i></span><span class="itx"><b>Earbuds</b><span class="st"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="m8.2 12.3 2.6 2.6 5-5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>On display</span></span><span class="pc">95%</span><button type="button" class="fix" aria-pressed="false" aria-label="Fix Earbuds">Fix</button></div></div><span class="btn-f wide">Submit audit <svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></div>
-            <p class="cap">Switch between them, and tap Fix where the AI got it wrong. Redrawn in the app's style, with sample devices and confidence</p></div>
-          </article><article class="dec s-red flip" style="--i:1">
-            <div class="dt"><span class="num">Decision 02</span><h3 class="h3">The representative gets the last word</h3><p class="p">The AI will sometimes be wrong, and a tool that overrules people on their own shop floor stops being trusted. So when the representative's entry and the AI's finding disagree, <b>Review conflicts</b> shows both with the AI's confidence and asks: Keep mine or Accept AI.</p><p class="p">If they try to submit with a suggestion still unanswered, the app says so before anything is lost.</p>
-              <p class="cost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"/></svg><span><span class="lbl">What it cost</span>An extra review step before submitting. I kept it to disagreements only, so a clean fixture goes straight through.</span></p></div>
-            <div class="dv ui"><div class="sheet conf" id="conf"><span class="grab" aria-hidden="true"></span>
-              <div class="sh-top"><p class="sh-t">Review conflicts</p><span class="cntc"><span class="cn">1</span> of 2</span></div>
-              <div class="cf">
-                <div class="dev"><span class="th watch" aria-hidden="true"><i></i></span><div><p class="dev-t">Watch</p><p class="dev-c">WATCH</p></div></div>
-                <div class="aisum"><p class="ai-h"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z" fill="currentColor"/><path d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z" fill="currentColor"/></svg>AI summary<span class="pcb">91%</span></p><p class="ai-s">The watch is on display, but its demo isn't running.</p></div>
-                <div class="rws"><div class="cfr"><span>You marked</span><span class="tg k-ok"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.4 12.2 2.5 2.5 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Watch compliant</span></div><div class="cfr"><span>AI found</span><span class="tg k-warn"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.8v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.1" r="1.1" fill="currentColor"/></svg>Demo not playing</span></div></div>
-                <div class="kb"><button type="button" class="mine" data-pick="mine">Keep mine</button><button type="button" class="ai" data-pick="ai">Accept AI</button></div></div><div class="cf" hidden>
-                <div class="dev"><span class="th tagc" aria-hidden="true"><i></i></span><div><p class="dev-t">Price card</p><p class="dev-c">PRICING CARD</p></div></div>
-                <div class="aisum"><p class="ai-h"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z" fill="currentColor"/><path d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z" fill="currentColor"/></svg>AI summary<span class="pcb">84%</span></p><p class="ai-s">The price card shows an older price than the current one.</p></div>
-                <div class="rws"><div class="cfr"><span>You marked</span><span class="tg k-ok"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.4 12.2 2.5 2.5 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Price correct</span></div><div class="cfr"><span>AI found</span><span class="tg k-warn"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.8v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.1" r="1.1" fill="currentColor"/></svg>Outdated price</span></div></div>
-                <div class="kb"><button type="button" class="mine" data-pick="mine">Keep mine</button><button type="button" class="ai" data-pick="ai">Accept AI</button></div></div>
-              <div class="cf-done" hidden><p class="ok2"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="m8.2 12.3 2.6 2.6 5-5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cf-sum">All answered.</span></p><button type="button" class="again">Start again</button></div></div>
-            <div class="subbar"><p class="warnb" id="confWarn" hidden><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z" fill="currentColor"/><path d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z" fill="currentColor"/></svg><span>One AI suggestion is unanswered. Submitting drops it without raising a ticket.</span></p><span class="btn-f wide" aria-hidden="true">Submit audit <svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-            <p class="cap">Try it: keep your answer or accept the AI's. Redrawn in the app's style; the warning is the real copy</p></div>
-          </article><article class="dec s-grn" style="--i:2">
-            <div class="dt"><span class="num">Decision 03</span><h3 class="h3">The first visit sets what right looks like</h3><p class="p">The AI can only call a fixture wrong if it knows what right looks like. So the first visit builds the fixture's planogram, a <b>digital twin</b>. Every later visit is compared against it.</p><p class="p">Issues carry forward too. Before taking photos, the representative sees a brief with last visit's problems, the devices this fixture should have, and the last photo of it.</p>
-              <p class="cost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"/></svg><span><span class="lbl">What it cost</span>The first visit to any store takes longer, because it does the set-up. Every visit after it is faster for that.</span></p></div>
-            <div class="dv ui"><div class="twin2" id="twin" data-states="[[&quot;tagd&quot;, &quot;tagd&quot;, &quot;tagd&quot;, &quot;tagd&quot;, &quot;tagd&quot;, &quot;tagd&quot;], [&quot;&quot;, &quot;miss&quot;, &quot;&quot;, &quot;&quot;, &quot;off&quot;, &quot;&quot;], [&quot;&quot;, &quot;miss brief&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;]]">
-              <div class="visits" role="group" aria-label="Pick a visit"><button type="button" aria-pressed="true">First visit</button><button type="button" aria-pressed="false">Next visit</button><button type="button" aria-pressed="false">The visit after</button></div>
-              <div class="scr tw-card"><div class="abar"><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abt"><p class="abt-t">Endcap · Bay A</p><p class="abt-s">FI-•••• · Front window</p></div><svg viewBox="0 0 24 24" class="mi" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="18.5" r="1.7" fill="currentColor"/></svg></div>
-                <div class="scr-b">
-                  <div class="tw-h"><p class="tw-t">Fixture twin</p><span class="stp is-set tw-st">Setting up</span><span class="stp is-bad tw-st" hidden>2 issues</span><span class="stp is-warn tw-st" hidden>1 to check</span></div>
-                  <div class="fxd" aria-hidden="true"><span class="sign"></span><div class="shelf"><span class="slot tagd"><i></i></span><span class="slot tagd"><i></i></span><span class="slot tagd"><i></i></span><span class="slot tagd"><i></i></span><span class="slot tagd"><i></i></span><span class="slot tagd"><i></i></span></div><span class="base"></span></div>
-                  <p class="tw-p">Builds the planogram: the AI finds each device and the representative tags what goes where.</p><p class="tw-p" hidden>Photos are compared with the twin. One device is missing and one demo is off.</p><p class="tw-p" hidden>The brief opens with last time's open issue, so it gets checked first.</p>
-                  <div class="legend" aria-hidden="true"><span><i></i>On display</span><span><i class="miss"></i>Missing</span><span><i class="off"></i>Demo off</span></div>
+        </header>
+        <figure class="ab-appear" style="--d: 250ms">
+          <div class="shot" style="background: #f5f7fb">
+            <img
+              src="/uploads/work/fixture-compliance.webp"
+              alt="Two phones: one checking a fixture from photos, one showing a fixture report with a score of 82, device tiles marked on display, missing or demo off, and AI notes. Floating cards show an AI suggestion with Keep mine and Accept AI, an outdated price tag and three tickets raised"
+              width="2000"
+              height="1250"
+              fetchpriority="high"
+            />
+          </div>
+        </figure>
+        <section class="sec" aria-labelledby="t-short">
+          <div class="head">
+            <p class="kick c-blue">In short</p>
+            <h2 class="h2" id="t-short" data-reveal="80">
+              The project in thirty seconds
+            </h2>
+          </div>
+          <ol class="short">
+            <li class="s-red ab-appear">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7.5v5.5M12 16.4v.1" /></svg
+                ></span>
+                <h3>The problem</h3>
+              </div>
+              <p>
+                Every fixture has an approved layout. Field representatives
+                checked each device, demo, price card and banner by hand, every
+                month, in every store. It was slow, it repeated, and two people
+                could log the same fixture differently.
+              </p>
+            </li>
+            <li class="s-blue ab-appear" style="--d: 120ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4.5 19.5h4l11-11-4-4-11 11z" />
+                    <path d="M14 6l4 4" /></svg
+                ></span>
+                <h3>What I did</h3>
+              </div>
+              <p>
+                Designed all five phases: an early share of voice concept, the
+                move to photo checks, a digital twin of each fixture, AI review
+                and conflict flows, the final field app, and the OpsCenter
+                console.
+              </p>
+            </li>
+            <li class="s-grn ab-appear" style="--d: 240ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                ></span>
+                <h3>The result</h3>
+              </div>
+              <p>
+                It shipped and field representatives use it. I don't have
+                numbers I can share yet, so this page shows the decisions behind
+                it.
+              </p>
+            </li>
+          </ol>
+        </section>
+        <section class="sec" aria-labelledby="t-ctx">
+          <div class="head">
+            <p class="kick c-red">Context</p>
+            <h2 class="h2" id="t-ctx" data-reveal="80">
+              Every fixture, checked by hand, every month
+            </h2>
+          </div>
+          <div class="two top">
+            <div>
+              <p class="p ab-appear">
+                Google has branded fixtures in partner stores like Best Buy and
+                AT&amp;T: display tables, endcaps, back walls and banners. Each
+                has a planogram, the approved layout of what goes where.
+              </p>
+              <p class="p ab-appear" style="--d: 120ms">
+                Checking every fixture by hand, store after store, gave head
+                office slow and uneven data. Two people could look at the same
+                table and log it differently.
+              </p>
+              <figure class="ill ill-scan ab-appear" style="--d: 200ms">
+                <svg
+                  viewBox="0 0 560 330"
+                  role="img"
+                  aria-label="A field representative points a phone at a fixture. One device is there, one slot is empty and one demo is switched off, each flagged above it"
+                  focusable="false"
+                >
+                  <ellipse
+                    cx="280"
+                    cy="300"
+                    rx="250"
+                    ry="20"
+                    fill="#e8eaed"
+                  ></ellipse>
+                  <path
+                    d="M60 300c-20-120 60-220 220-220s250 90 220 220z"
+                    fill="#f8fafd"
+                  ></path>
+                  <rect
+                    x="258"
+                    y="92"
+                    width="224"
+                    height="112"
+                    rx="12"
+                    fill="#e8f0fe"
+                  ></rect>
+                  <rect
+                    x="258"
+                    y="92"
+                    width="224"
+                    height="24"
+                    rx="12"
+                    fill="#d2e3fc"
+                  ></rect>
+                  <circle cx="282" cy="104" r="5" fill="#4285f4"></circle>
+                  <circle cx="298" cy="104" r="5" fill="#ea4335"></circle>
+                  <circle cx="314" cy="104" r="5" fill="#fbbc04"></circle>
+                  <circle cx="330" cy="104" r="5" fill="#34a853"></circle>
+                  <rect
+                    x="244"
+                    y="204"
+                    width="252"
+                    height="14"
+                    rx="7"
+                    fill="#d2e3fc"
+                  ></rect>
+                  <rect
+                    x="262"
+                    y="218"
+                    width="216"
+                    height="82"
+                    rx="8"
+                    fill="#e8f0fe"
+                  ></rect>
+                  <rect
+                    x="280"
+                    y="238"
+                    width="64"
+                    height="10"
+                    rx="5"
+                    fill="#d2e3fc"
+                  ></rect>
+                  <rect
+                    x="274"
+                    y="148"
+                    width="32"
+                    height="56"
+                    rx="8"
+                    fill="#202124"
+                  ></rect>
+                  <rect
+                    x="278"
+                    y="154"
+                    width="24"
+                    height="44"
+                    rx="5"
+                    fill="#4285f4"
+                  ></rect>
+                  <rect
+                    x="326"
+                    y="148"
+                    width="32"
+                    height="56"
+                    rx="8"
+                    fill="#202124"
+                  ></rect>
+                  <rect
+                    x="330"
+                    y="154"
+                    width="24"
+                    height="44"
+                    rx="5"
+                    fill="#34a853"
+                  ></rect>
+                  <rect
+                    x="378"
+                    y="148"
+                    width="32"
+                    height="56"
+                    rx="8"
+                    fill="none"
+                    stroke="#ea4335"
+                    stroke-width="2.5"
+                    stroke-dasharray="6 5"
+                  ></rect>
+                  <rect
+                    x="430"
+                    y="148"
+                    width="32"
+                    height="56"
+                    rx="8"
+                    fill="#202124"
+                  ></rect>
+                  <rect
+                    x="434"
+                    y="154"
+                    width="24"
+                    height="44"
+                    rx="5"
+                    fill="#9aa0a6"
+                  ></rect>
+                  <path
+                    d="M252 136v-14h14M474 122h14v14M488 200v14h-14M266 214h-14v-14"
+                    fill="none"
+                    stroke="#1a73e8"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M212 158 252 128v80z"
+                    fill="#d2e3fc"
+                    opacity=".55"
+                  ></path>
+                  <g>
+                    <rect
+                      x="62"
+                      y="172"
+                      width="82"
+                      height="128"
+                      rx="38"
+                      fill="#1a73e8"
+                    ></rect>
+                    <rect
+                      x="84"
+                      y="200"
+                      width="18"
+                      height="12"
+                      rx="3"
+                      fill="#fff"
+                    ></rect>
+                    <rect
+                      x="118"
+                      y="186"
+                      width="84"
+                      height="18"
+                      rx="9"
+                      fill="#1a73e8"
+                      transform="rotate(-18 118 195)"
+                    ></rect>
+                    <rect
+                      x="190"
+                      y="138"
+                      width="24"
+                      height="40"
+                      rx="6"
+                      fill="#202124"
+                    ></rect>
+                    <rect
+                      x="193"
+                      y="142"
+                      width="18"
+                      height="30"
+                      rx="3"
+                      fill="#4285f4"
+                    ></rect>
+                    <circle cx="198" cy="170" r="9" fill="#c68863"></circle>
+                    <rect
+                      x="94"
+                      y="154"
+                      width="18"
+                      height="22"
+                      rx="6"
+                      fill="#c68863"
+                    ></rect>
+                    <circle cx="103" cy="138" r="25" fill="#c68863"></circle>
+                    <path
+                      d="M77 136c0-18 12-28 27-28s27 9 26 26c-8-8-20-12-33-10-8 1-14 5-20 12z"
+                      fill="#3c2a21"
+                    ></path>
+                  </g>
+                  <g class="pop" style="--pd: 200ms">
+                    <rect
+                      x="262"
+                      y="22"
+                      width="88"
+                      height="46"
+                      rx="18"
+                      fill="#e6f4ea"
+                    ></rect>
+                    <path d="M296 66l-6 16 18-16z" fill="#e6f4ea"></path>
+                    <path
+                      d="M290 45l8 8 15-16"
+                      fill="none"
+                      stroke="#34a853"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                    <circle cx="330" cy="45" r="5" fill="#34a853"></circle>
+                  </g>
+                  <g class="pop" style="--pd: 450ms">
+                    <rect
+                      x="362"
+                      y="14"
+                      width="64"
+                      height="46"
+                      rx="18"
+                      fill="#fce8e6"
+                    ></rect>
+                    <path d="M392 58l2 16 12-16z" fill="#fce8e6"></path>
+                    <rect
+                      x="391"
+                      y="24"
+                      width="6"
+                      height="18"
+                      rx="3"
+                      fill="#ea4335"
+                    ></rect>
+                    <circle cx="394" cy="50" r="3.5" fill="#ea4335"></circle>
+                  </g>
+                  <g class="pop" style="--pd: 700ms">
+                    <rect
+                      x="438"
+                      y="38"
+                      width="64"
+                      height="46"
+                      rx="18"
+                      fill="#fef7e0"
+                    ></rect>
+                    <path d="M448 82l-2 16 14-16z" fill="#fef7e0"></path>
+                    <path
+                      d="M476 52v9M465 57a10 10 0 1 0 22 0"
+                      fill="none"
+                      stroke="#f9ab00"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    ></path>
+                  </g>
+                  <g class="pop" style="--pd: 850ms">
+                    <path
+                      d="M226 102C227.8 110.2 227.8 110.2 236 112C227.8 113.8 227.8 113.8 226 122C224.2 113.8 224.2 113.8 216 112C224.2 110.2 224.2 110.2 226 102z"
+                      fill="#fbbc04"
+                    ></path>
+                  </g>
+                  <circle cx="530" cy="232" r="6" fill="#34a853"></circle>
+                  <circle cx="30" cy="232" r="5" fill="#fbbc04"></circle>
+                </svg>
+              </figure>
+            </div>
+            <div class="fs-wrap ab-appear" style="--d: 150ms">
+              <p class="lbl">When does a fixture pass?</p>
+              <div class="fs ui" id="passList">
+                <div class="abar">
+                  <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                    <path
+                      d="M14.5 6 8.5 12l6 6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <div class="abt">
+                    <p class="abt-t">Endcap · Bay A</p>
+                    <p class="abt-s">FI-•••• · Front window</p>
+                  </div>
+                  <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                    <circle cx="12" cy="5.5" r="1.7" fill="currentColor" />
+                    <circle cx="12" cy="12" r="1.7" fill="currentColor" />
+                    <circle cx="12" cy="18.5" r="1.7" fill="currentColor" />
+                  </svg>
+                </div>
+                <div class="fs-in">
+                  <div class="fs-h">
+                    <div>
+                      <p class="fs-t">Fixture status</p>
+                      <p class="fs-n">
+                        <span class="fs-c">4 of 4</span> checked
+                      </p>
+                    </div>
+                    <span class="stp is-ok">Compliant</span>
+                  </div>
+                  <ol class="fs-l">
+                    <li>
+                      <span class="pi"
+                        ><svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <rect
+                            x="7"
+                            y="2.5"
+                            width="10"
+                            height="19"
+                            rx="2.3"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="M10.6 18.4h2.8"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          /></svg></span
+                      ><span class="px"
+                        ><b>Devices</b><span>Every device is there</span></span
+                      ><svg
+                        viewBox="0 0 24 24"
+                        class="mi pk"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="8.5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="m8.4 12.2 2.5 2.5 4.8-5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </li>
+                    <li>
+                      <span class="pi"
+                        ><svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <rect
+                            x="3"
+                            y="5"
+                            width="18"
+                            height="14"
+                            rx="2.2"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="m10 9.2 4.8 2.8-4.8 2.8z"
+                            fill="currentColor"
+                          /></svg></span
+                      ><span class="px"
+                        ><b>Demo functionality</b
+                        ><span
+                          >Each one is powered on and running its demo</span
+                        ></span
+                      ><svg
+                        viewBox="0 0 24 24"
+                        class="mi pk"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="8.5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="m8.4 12.2 2.5 2.5 4.8-5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </li>
+                    <li>
+                      <span class="pi"
+                        ><svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="M3.6 12.2V4.6a1 1 0 0 1 1-1h7.6l8.1 8.1a1.1 1.1 0 0 1 0 1.5l-6.2 6.2a1.1 1.1 0 0 1-1.5 0z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <circle
+                            cx="8"
+                            cy="8"
+                            r="1.4"
+                            fill="currentColor"
+                          /></svg></span
+                      ><span class="px"
+                        ><b>Pricing card</b
+                        ><span>The price cards are right</span></span
+                      ><svg
+                        viewBox="0 0 24 24"
+                        class="mi pk"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="8.5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="m8.4 12.2 2.5 2.5 4.8-5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </li>
+                    <li>
+                      <span class="pi"
+                        ><svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <rect
+                            x="3.5"
+                            y="4.5"
+                            width="17"
+                            height="15"
+                            rx="2.2"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="m6.5 16 4-4.4 3 3 2-2 2.4 3.4"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <circle
+                            cx="15.6"
+                            cy="8.6"
+                            r="1.3"
+                            fill="currentColor"
+                          /></svg></span
+                      ><span class="px"
+                        ><b>Marketing assets</b
+                        ><span>The campaign material is in place</span></span
+                      ><svg
+                        viewBox="0 0 24 24"
+                        class="mi pk"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="8.5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="m8.4 12.2 2.5 2.5 4.8-5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </li>
+                  </ol>
+                  <div class="aisum fs-ai">
+                    <p class="ai-h">
+                      <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                        <path
+                          d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z"
+                          fill="currentColor"
+                        />
+                        <path
+                          d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z"
+                          fill="currentColor"
+                        /></svg
+                      >AI Summary
+                    </p>
+                    <p class="ai-b">
+                      <svg viewBox="0 0 24 24" class="mi g" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" fill="currentColor" />
+                        <path
+                          d="m8.2 12.3 2.6 2.6 5-5.2"
+                          fill="none"
+                          stroke="#fff"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        /></svg
+                      >No issues found on devices, assets or fixture
+                    </p>
+                  </div>
                 </div>
               </div>
+<p class="cap">A fixture passes only when all four are right.</p>
             </div>
-            <p class="cap">Step through the visits. A simplified fixture, redrawn for this page</p></div>
-          </article></div>
-      </section>
-      <section class="sec" aria-labelledby="t-floor">
-        <div class="head"><p class="kick c-blue">Real stores</p><h2 class="h2" id="t-floor" data-reveal="80">Built for a real shop floor</h2></div>
-        <ul class="floor"><li class="s-blue ab-appear" style="--d:0ms"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.7-3.2 7.8-7.5 9-4.3-1.2-7.5-4.3-7.5-9V6z"/><path d="M9 12.2l2.1 2.1 4-4.1"/></svg></span><div><h3>Privacy before the camera</h3><p>The first time, representatives agree to photo rules: no faces, ID badges, customer screens or payment terminals, and frame only the fixture. Regular users skip it.</p></div></li><li class="s-red ab-appear" style="--d:120ms"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><div><h3>No waiting on a spinner</h3><p>Checking takes about a minute. The representative can go back home while the photos are analysed, and the store view shows the progress.</p></div></li><li class="s-yel ab-appear" style="--d:0ms"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M5 5l14 14"/></svg></span><div><h3>When the fixture isn't there</h3><p>A "not present" path with reasons: store refit, closing or moving, or damaged. Real visits don't always find what the plan expects.</p></div></li><li class="s-grn ab-appear" style="--d:120ms"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 0 1 13.4-4.4L20 9M20 4v5h-5M19.5 13a7.5 7.5 0 0 1-13.4 4.4L4 15M4 20v-5h5"/></svg></span><div><h3>First visit and repeat visit</h3><p>Each fixture card shows Current visit and Last visit, and its status: not started, in progress or completed.</p></div></li></ul>
-      </section>
-      <section class="sec" aria-labelledby="t-scope">
-        <div class="head"><p class="kick c-yel">What shipped</p><h2 class="h2" id="t-scope" data-reveal="80">The scope, counted</h2></div>
-        <ol class="stats"><li class="ab-appear" style="--d:0ms"><span class="v" data-to="5">5</span><span class="d">phases, all designed by me</span></li><li class="ab-appear" style="--d:110ms"><span class="v" data-to="2">2</span><span class="d">platforms: field app and web console</span></li><li class="ab-appear" style="--d:220ms"><span class="v" data-to="9">9</span><span class="d">steps to build a fixture's digital twin</span></li><li class="ab-appear" style="--d:330ms"><span class="v" data-to="4">4</span><span class="d">steps in the photo capture guide</span></li></ol>
-      </section>
-      <section class="sec" aria-labelledby="t-back">
-        <div class="head"><p class="kick c-grn">Learnings</p><h2 class="h2" id="t-back" data-reveal="80">What this project taught me</h2></div>
-        <ol class="short"><li class="s-blue ab-appear" style="--d:0ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg></span><h3>Design for the AI being wrong</h3></div><p>The screens that mattered most were the ones where the representative corrects or overrules the AI. Planning for wrong answers is what made the right ones trusted.</p></li><li class="s-grn ab-appear" style="--d:120ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.6 4.4 3.4 7.4 8.5 8.5-5.1 1.1-7.9 4.1-8.5 8.5-.6-4.4-3.4-7.4-8.5-8.5 5.1-1.1 7.9-4.1 8.5-8.5z"/></svg></span><h3>Show how sure the AI is</h3></div><p>Putting confidence on screen told representatives where to look first, so checking a fixture became quicker than filling in a form.</p></li><li class="s-yel ab-appear" style="--d:240ms"><div class="ih"><span class="iw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 0 1 13.4-4.4L20 9M20 4v5h-5M19.5 13a7.5 7.5 0 0 1-13.4 4.4L4 15M4 20v-5h5"/></svg></span><h3>Think in systems, not screens</h3></div><p>A photo taken in a store ends up as a ticket at head office and comes back on the next visit. Every screen had to hand its data on cleanly to the next part.</p></li></ol>
-      </section>
-      <div class="ab-appear"><aside class="nda-end" aria-labelledby="t-more">
-  <figure class="ill ill-call ab-appear" style="--d:150ms"><svg viewBox="0 0 230 170" role="img" aria-label="A video call, with a speech bubble" focusable="false">
-<ellipse cx="115" cy="160" rx="100" ry="7" fill="#d2e3fc"></ellipse>
-<rect x="32" y="26" width="166" height="108" rx="12" fill="#202124"></rect>
-<rect x="40" y="34" width="150" height="92" rx="6" fill="#fff"></rect>
-<path d="M78 126c2-22 18-34 37-34s35 12 37 34z" fill="#1a73e8"></path>
-<rect x="108" y="78" width="14" height="16" rx="5" fill="#c68863"></rect>
-<circle cx="115" cy="68" r="17" fill="#c68863"></circle>
-<path d="M97 66c0-12 8-19 18-19s19 7 18 18c-6-5-14-7-22-6-6 1-10 3-14 7z" fill="#3c2a21"></path>
-<rect x="48" y="42" width="34" height="10" rx="5" fill="#e6f4ea"></rect><circle cx="55" cy="47" r="3" fill="#34a853"></circle>
-<rect x="14" y="134" width="202" height="12" rx="6" fill="#bdc1c6"></rect>
-<g class="pop" style="--pd:300ms"><rect x="150" y="2" width="72" height="40" rx="15" fill="#fbbc04"></rect><path d="M168 40l-4 12 14-12z" fill="#fbbc04"></path><circle cx="171" cy="22" r="5" fill="#fff"></circle><circle cx="186" cy="22" r="5" fill="#fff"></circle><circle cx="201" cy="22" r="5" fill="#fff"></circle></g>
-<g class="pop" style="--pd:550ms"><path d="M16 31C17.62 38.38 17.62 38.38 25 40C17.62 41.62 17.62 41.62 16 49C14.38 41.62 14.38 41.62 7 40C14.38 38.38 14.38 38.38 16 31z" fill="#ea4335"></path></g>
-</svg></figure>
-  <div><h2 class="h3" id="t-more">There's more to this project than I can show here</h2>
-  <p class="p">Because of the NDA, this page only shows what's safe to share in public. On a call or in person, I can walk you through the complete flows, the screens I had to leave out, and the thinking behind each decision.</p></div>
-</aside></div>
+          </div>
+          <p class="lbl ab-appear" style="margin-top: 64px">
+            Three groups use the system
+          </p>
+          <ul class="groups">
+            <li class="s-blue ab-appear" style="--d: 0ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6.5" y="2.5" width="11" height="19" rx="2.6" />
+                    <path d="M11 18.3h2" /></svg
+                ></span>
+                <div>
+                  <span class="lbl">In the store</span>
+                  <h3>Field representatives</h3>
+                </div>
+              </div>
+              <p>Visit the store with a phone and check each fixture.</p>
+            </li>
+            <li class="s-grn ab-appear" style="--d: 120ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="8" r="3.5" />
+                    <path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5" />
+                    <circle cx="17.2" cy="9" r="2.7" />
+                    <path d="M17.5 14.6c2.3.1 3.7 1.5 4.2 4" /></svg
+                ></span>
+                <div>
+                  <span class="lbl">Across stores</span>
+                  <h3>Ops managers</h3>
+                </div>
+              </div>
+              <p>See compliance across stores and assign the fixes.</p>
+            </li>
+            <li class="s-yel ab-appear" style="--d: 240ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3.2" />
+                    <path
+                      d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"
+                    /></svg
+                ></span>
+                <div>
+                  <span class="lbl">Behind the scenes</span>
+                  <h3>Admins</h3>
+                </div>
+              </div>
+              <p>Set up the fixtures, forms and workflows.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sec" aria-labelledby="t-eco">
+          <div class="head">
+            <p class="kick c-blue">The ecosystem</p>
+            <h2 class="h2" id="t-eco" data-reveal="80">
+              One connected system, from the shop floor to head office
+            </h2>
+            <p class="p ab-appear" style="--d: 200ms">
+              This was never just one app. The field app, the AI, the internal
+              system and the OpsCenter console all pass the same data along. A
+              photo taken in a store becomes a fix someone can track, and that
+              fix comes back to the store on the next visit.
+            </p>
+          </div>
+          <div
+            class="eco ab-appear"
+            id="eco"
+            data-carry='["4 photos", "AI report \u00b7 3 issues", "Audit + 3 tickets", "Fixes with owners", "Brief \u00b7 1 open issue"]'
+          >
+            <div class="eco-top">
+              <p class="lbl">How the data moves</p>
+              <p class="hint">Click a step to see what happens there</p>
+            </div>
+            <div class="eco-stage">
+              <span class="eco-rail" aria-hidden="true"
+                ><span class="eco-fill"></span
+              ></span>
+              <span class="eco-pk" aria-hidden="true"
+                ><i></i><b>4 photos</b></span
+              >
+              <ol class="eco-track" aria-label="How the data moves">
+                <li class="s-blue">
+                  <button
+                    type="button"
+                    class="eco-node"
+                    aria-pressed="true"
+                    aria-controls="ecoP0"
+                  >
+                    <svg viewBox="0 0 56 56" class="ev" aria-hidden="true">
+                      <rect
+                        x="16"
+                        y="5"
+                        width="24"
+                        height="46"
+                        rx="5.5"
+                        fill="#202124"
+                      />
+                      <rect
+                        x="18.5"
+                        y="9"
+                        width="19"
+                        height="38"
+                        rx="3"
+                        fill="#e8f0fe"
+                      />
+                      <rect
+                        x="21.5"
+                        y="22"
+                        width="13"
+                        height="10"
+                        rx="1.6"
+                        fill="#4285f4"
+                      />
+                      <rect
+                        x="21.5"
+                        y="33.5"
+                        width="13"
+                        height="3.2"
+                        rx="1.6"
+                        fill="#aecbfa"
+                      />
+                      <path
+                        d="M21 16.5v-3h3M35 16.5v-3h-3M21 38.5v3h3M35 38.5v3h-3"
+                        fill="none"
+                        stroke="#1a73e8"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      /></svg
+                    ><span class="lbl">In the store</span
+                    ><b>The field team scans</b>
+                  </button>
+                </li>
+                <li class="s-blue">
+                  <button
+                    type="button"
+                    class="eco-node"
+                    aria-pressed="false"
+                    aria-controls="ecoP1"
+                  >
+                    <svg viewBox="0 0 56 56" class="ev" aria-hidden="true">
+                      <rect
+                        x="6"
+                        y="12"
+                        width="36"
+                        height="32"
+                        rx="5"
+                        fill="#fff"
+                        stroke="#dadce0"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="10.5"
+                        y="23"
+                        width="8"
+                        height="15"
+                        rx="2"
+                        fill="#34a853"
+                      />
+                      <rect
+                        x="20.5"
+                        y="23"
+                        width="8"
+                        height="15"
+                        rx="2"
+                        fill="none"
+                        stroke="#ea4335"
+                        stroke-width="1.5"
+                        stroke-dasharray="3 2"
+                      />
+                      <rect
+                        x="30.5"
+                        y="23"
+                        width="7"
+                        height="15"
+                        rx="2"
+                        fill="#fbbc04"
+                      />
+                      <rect
+                        class="scanl"
+                        x="8.5"
+                        y="17"
+                        width="31"
+                        height="2.2"
+                        rx="1.1"
+                        fill="#4285f4"
+                      />
+                      <path
+                        d="M46 5c.6 3.5 2.2 5.1 5.7 5.7-3.5.6-5.1 2.2-5.7 5.7-.6-3.5-2.2-5.1-5.7-5.7C43.8 10.1 45.4 8.5 46 5z"
+                        fill="#4285f4"
+                      /></svg
+                    ><span class="lbl">On the phone</span
+                    ><b>AI checks the fixture</b>
+                  </button>
+                </li>
+                <li class="s-yel">
+                  <button
+                    type="button"
+                    class="eco-node"
+                    aria-pressed="false"
+                    aria-controls="ecoP2"
+                  >
+                    <svg viewBox="0 0 56 56" class="ev" aria-hidden="true">
+                      <rect
+                        x="9"
+                        y="9"
+                        width="38"
+                        height="10.5"
+                        rx="3"
+                        fill="#fef7e0"
+                        stroke="#f9ab00"
+                        stroke-width="1.4"
+                      />
+                      <circle cx="15" cy="14.25" r="1.9" fill="#34a853" />
+                      <rect
+                        x="21"
+                        y="13"
+                        width="20"
+                        height="2.5"
+                        rx="1.25"
+                        fill="#fbd27a"
+                      />
+                      <rect
+                        x="9"
+                        y="22.5"
+                        width="38"
+                        height="10.5"
+                        rx="3"
+                        fill="#fef7e0"
+                        stroke="#f9ab00"
+                        stroke-width="1.4"
+                      />
+                      <circle cx="15" cy="27.75" r="1.9" fill="#34a853" />
+                      <rect
+                        x="21"
+                        y="26.5"
+                        width="20"
+                        height="2.5"
+                        rx="1.25"
+                        fill="#fbd27a"
+                      />
+                      <rect
+                        x="9"
+                        y="36"
+                        width="38"
+                        height="10.5"
+                        rx="3"
+                        fill="#fef7e0"
+                        stroke="#f9ab00"
+                        stroke-width="1.4"
+                      />
+                      <circle cx="15" cy="41.25" r="1.9" fill="#34a853" />
+                      <rect
+                        x="21"
+                        y="40"
+                        width="20"
+                        height="2.5"
+                        rx="1.25"
+                        fill="#fbd27a"
+                      /></svg
+                    ><span class="lbl">Behind the scenes</span
+                    ><b>Into the internal system</b>
+                  </button>
+                </li>
+                <li class="s-grn">
+                  <button
+                    type="button"
+                    class="eco-node"
+                    aria-pressed="false"
+                    aria-controls="ecoP3"
+                  >
+                    <svg viewBox="0 0 56 56" class="ev" aria-hidden="true">
+                      <rect
+                        x="5"
+                        y="9"
+                        width="46"
+                        height="36"
+                        rx="4.5"
+                        fill="#fff"
+                        stroke="#dadce0"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M5 16.5h46"
+                        stroke="#dadce0"
+                        stroke-width="1.5"
+                      />
+                      <circle cx="10" cy="12.8" r="1.4" fill="#ea4335" />
+                      <circle cx="14.5" cy="12.8" r="1.4" fill="#fbbc04" />
+                      <circle cx="19" cy="12.8" r="1.4" fill="#34a853" />
+                      <rect
+                        x="10"
+                        y="30"
+                        width="5"
+                        height="10"
+                        rx="1"
+                        fill="#81c995"
+                      />
+                      <rect
+                        x="17"
+                        y="24"
+                        width="5"
+                        height="16"
+                        rx="1"
+                        fill="#34a853"
+                      />
+                      <rect
+                        x="24"
+                        y="27"
+                        width="5"
+                        height="13"
+                        rx="1"
+                        fill="#81c995"
+                      />
+                      <rect
+                        x="33"
+                        y="22"
+                        width="13"
+                        height="3.4"
+                        rx="1.7"
+                        fill="#ceead6"
+                      />
+                      <rect
+                        x="33"
+                        y="28.5"
+                        width="13"
+                        height="3.4"
+                        rx="1.7"
+                        fill="#fad2cf"
+                      />
+                      <rect
+                        x="33"
+                        y="35"
+                        width="10"
+                        height="3.4"
+                        rx="1.7"
+                        fill="#ceead6"
+                      /></svg
+                    ><span class="lbl">At head office</span
+                    ><b>Teams act on it</b>
+                  </button>
+                </li>
+                <li class="s-red">
+                  <button
+                    type="button"
+                    class="eco-node"
+                    aria-pressed="false"
+                    aria-controls="ecoP4"
+                  >
+                    <svg viewBox="0 0 56 56" class="ev" aria-hidden="true">
+                      <path
+                        d="M10 22h36v25H10z"
+                        fill="#fff"
+                        stroke="#dadce0"
+                        stroke-width="1.5"
+                      />
+                      <path d="M7.5 13h41l-2.4 9H9.9z" fill="#ea4335" />
+                      <path
+                        d="M16.5 13l-1 9M24.5 13v9M32 13v9M39.5 13l1 9"
+                        stroke="#fff"
+                        stroke-width="2.2"
+                      />
+                      <rect
+                        x="15"
+                        y="28"
+                        width="12"
+                        height="19"
+                        rx="1.5"
+                        fill="#fce8e6"
+                      />
+                      <rect
+                        x="31"
+                        y="28"
+                        width="10.5"
+                        height="9"
+                        rx="1.5"
+                        fill="#d2e3fc"
+                      />
+                      <circle
+                        cx="46"
+                        cy="10"
+                        r="5.5"
+                        fill="#d93025"
+                        stroke="#fff"
+                        stroke-width="2"
+                      />
+                      <rect
+                        x="45.1"
+                        y="7"
+                        width="1.8"
+                        height="3.8"
+                        rx=".9"
+                        fill="#fff"
+                      />
+                      <circle cx="46" cy="12.6" r="1" fill="#fff" /></svg
+                    ><span class="lbl">Next visit</span><b>Back to the store</b>
+                  </button>
+                </li>
+              </ol>
+              <div class="eco-ret" aria-hidden="true">
+                <svg viewBox="0 0 1000 56" preserveAspectRatio="none">
+                  <path
+                    d="M1000 0V26Q1000 50 976 50H24Q0 50 0 26V0"
+                  ></path></svg
+                ><span class="rl"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4.5 11a7.5 7.5 0 0 1 13.4-4.4L20 9M20 4v5h-5M19.5 13a7.5 7.5 0 0 1-13.4 4.4L4 15M4 20v-5h5"
+                    /></svg
+                  >Open issues go back with the next visit</span
+                >
+              </div>
+            </div>
+            <div class="eco-detail" aria-live="polite">
+              <div class="eco-p s-blue" id="ecoP0">
+                <span class="n">01</span>
+                <div>
+                  <h3>The field team scans</h3>
+                  <p>
+                    A field representative (a TSM) stands at a fixture, opens
+                    the field app and takes the photos the four-step capture
+                    guide asks for.
+                  </p>
+                </div>
+                <p class="carry">
+                  <span class="lbl">Passes on</span><b>4 photos</b>
+                </p>
+              </div>
+              <div class="eco-p s-blue" id="ecoP1" hidden>
+                <span class="n">02</span>
+                <div>
+                  <h3>AI checks the fixture</h3>
+                  <p>
+                    The photos are compared with the fixture's digital twin. The
+                    AI notes what's missing, switched off or wrong, and the
+                    representative confirms or corrects it.
+                  </p>
+                </div>
+                <p class="carry">
+                  <span class="lbl">Passes on</span><b>AI report · 3 issues</b>
+                </p>
+              </div>
+              <div class="eco-p s-yel" id="ecoP2" hidden>
+                <span class="n">03</span>
+                <div>
+                  <h3>Into the internal system</h3>
+                  <p>
+                    On submit, the check goes into the internal system, together
+                    with a ticket for every issue, whether the representative or
+                    the AI found it. Every store's data ends up in one place.
+                  </p>
+                </div>
+                <p class="carry">
+                  <span class="lbl">Passes on</span><b>Audit + 3 tickets</b>
+                </p>
+              </div>
+              <div class="eco-p s-grn" id="ecoP3" hidden>
+                <span class="n">04</span>
+                <div>
+                  <h3>Teams act on it</h3>
+                  <p>
+                    In the OpsCenter console, ops managers see compliance across
+                    stores. Each ticket gets an owner, an SLA timer and an audit
+                    log.
+                  </p>
+                </div>
+                <p class="carry">
+                  <span class="lbl">Passes on</span><b>Fixes with owners</b>
+                </p>
+              </div>
+              <div class="eco-p s-red" id="ecoP4" hidden>
+                <span class="n">05</span>
+                <div>
+                  <h3>Back to the store</h3>
+                  <p>
+                    Open issues come back in the fixture brief, so the next
+                    visit checks them first. Then the loop starts again.
+                  </p>
+                </div>
+                <p class="carry">
+                  <span class="lbl">Brings back</span
+                  ><b>Brief · 1 open issue</b>
+                </p>
+              </div>
+            </div>
+            <p class="eco-foot">
+              Nothing is typed twice. Each part picks up the data where the last
+              one left off, from the shop floor to head office and back.
+            </p>
+          </div>
+        </section>
+        <section class="sec" aria-labelledby="t-grew">
+          <div class="head">
+            <p class="kick c-yel">How it grew</p>
+            <h2 class="h2" id="t-grew" data-reveal="80">
+              Five phases and one change of brief
+            </h2>
+          </div>
+          <ol class="steps five">
+            <li class="step ab-appear" style="--d: 0ms">
+              <p class="n"><span>01</span></p>
+              <span
+                class="pill"
+                style="display: inline-block; margin: -6px 0 14px"
+                >First brief</span
+              >
+              <h3>Share of Voice</h3>
+              <p>
+                The first brief measured Google's presence in a store against
+                competitors. Representatives drew the floor, then logged every
+                fixture on a map by hand: brand, type, size, branding intensity,
+                condition, a photo.
+              </p>
+            </li>
+            <li class="step ab-appear on" style="--d: 100ms">
+              <p class="n"><span>02</span></p>
+              <span
+                class="pill"
+                style="display: inline-block; margin: -6px 0 14px"
+                >The brief changed</span
+              >
+              <h3>Fixture Twin</h3>
+              <p>
+                The question moved from "how visible is Google" to "is this
+                fixture right". Representatives now take one wide photo and
+                close-ups where asked. The AI reads them and gives a health
+                score, with issues marked severe or minor.
+              </p>
+            </li>
+            <li class="step ab-appear" style="--d: 200ms">
+              <p class="n"><span>03</span></p>
+              <span
+                class="pill"
+                style="display: inline-block; margin: -6px 0 14px"
+                >Set-up and console</span
+              >
+              <h3>Digital twin and OpsCenter</h3>
+              <p>
+                A nine-step set-up that builds each fixture's planogram: AI
+                detection, zones, tagging, AR measurement, publish. Plus the web
+                console: dashboard, ticketing, a survey builder with logic
+                rules, and a workflow builder.
+              </p>
+            </li>
+            <li class="step ab-appear" style="--d: 300ms">
+              <p class="n"><span>04</span></p>
+              <span
+                class="pill"
+                style="display: inline-block; margin: -6px 0 14px"
+                >Review flows</span
+              >
+              <h3>Trust in the AI</h3>
+              <p>
+                A planogram editor and asset library, a "fixture not present"
+                path, conflict review between the representative and the AI, and
+                a structured audit form that raises tickets.
+              </p>
+            </li>
+            <li class="step ab-appear" style="--d: 400ms">
+              <p class="n"><span>05</span></p>
+              <span
+                class="pill"
+                style="display: inline-block; margin: -6px 0 14px"
+                >Shipped</span
+              >
+              <h3>Final flow</h3>
+              <p>
+                Start a check, read the fixture brief, follow a four-step
+                capture guide, take the photos, and let the analysis run while
+                you do something else. Then review the AI's notes and submit.
+              </p>
+            </li>
+          </ol>
+        </section>
+        <section class="sec" aria-labelledby="t-dec">
+          <div class="head">
+            <p class="kick c-grn">Decisions</p>
+            <h2 class="h2" id="t-dec" data-reveal="80">
+              Three calls that shaped it
+            </h2>
+          </div>
+          <div class="stack" id="decStack">
+            <article class="dec s-blue" style="--i: 0">
+              <div class="dt">
+                <span class="num">Decision 01</span>
+                <h3 class="h3">Confirm instead of type</h3>
+                <p class="p">
+                  In Share of Voice, representatives filled in a two-step sheet
+                  for every fixture. From Fixture Twin on, the AI reads the
+                  photos and fills in the audit, and the representative's job is
+                  to <b>tap what it got wrong</b>. They go from entering data to
+                  checking it.
+                </p>
+                <p class="p">
+                  Each item shows what the AI read and how sure it is, so the
+                  representative knows where to look first.
+                </p>
+                <p class="cost">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"
+                    /></svg
+                  ><span
+                    ><span class="lbl">What it cost</span>The representative now
+                    starts from the AI's answer. That only works if the AI is
+                    honest about its confidence, so confidence had to be on
+                    screen everywhere.</span
+                  >
+                </p>
+              </div>
+              <div class="dv ui">
+                <div
+                  class="modes"
+                  id="baSwitch"
+                  role="group"
+                  aria-label="Before or after"
+                >
+                  <button type="button" aria-pressed="false" data-ba="b">
+                    <p class="t" style="font-size: 14px">Before</p>
+                    <p class="s">Type every field</p></button
+                  ><button type="button" aria-pressed="true" data-ba="a">
+                    <p class="t" style="font-size: 14px">After</p>
+                    <p class="s">Check what the AI read</p>
+                  </button>
+                </div>
+                <div class="ba-b" hidden>
+                  <div class="scr ba-scr">
+                    <div class="abar">
+                      <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                        <path
+                          d="M14.5 6 8.5 12l6 6"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <div class="abt">
+                        <p class="abt-t">Log a fixture</p>
+                        <p class="abt-s">Step 1 of 2 · Share of Voice</p>
+                      </div>
+                      <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                        <circle cx="12" cy="5.5" r="1.7" fill="currentColor" />
+                        <circle cx="12" cy="12" r="1.7" fill="currentColor" />
+                        <circle cx="12" cy="18.5" r="1.7" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <div class="scr-b">
+                      <div class="of">
+                        <span class="ol">Brand</span
+                        ><span class="ov">Google</span
+                        ><svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="m7 10 5 5 5-5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      <div class="of">
+                        <span class="ol">Fixture type</span
+                        ><span class="ov ph">Select</span
+                        ><svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="m7 10 5 5 5-5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      <div class="of">
+                        <span class="ol">Size</span
+                        ><span class="ov ph">Select</span
+                        ><svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="m7 10 5 5 5-5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      <div class="of">
+                        <span class="ol">Branding intensity</span
+                        ><span class="dots"
+                          ><i class="on"></i><i class="on"></i><i class="on"></i
+                          ><i></i><i></i
+                        ></span>
+                      </div>
+                      <div class="of">
+                        <span class="ol">Condition</span
+                        ><span class="ov ph">Select</span
+                        ><svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="m7 10 5 5 5-5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      <div class="of tall">
+                        <span class="ol">Notes</span
+                        ><span class="ov ph">Add note</span>
+                      </div>
+                      <div class="cam">
+                        <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="M4 8.5a1.5 1.5 0 0 1 1.5-1.5h2.2L9 5h6l1.3 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <circle
+                            cx="12"
+                            cy="13"
+                            r="3.3"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          /></svg
+                        >Add photo
+                      </div>
+                      <span class="btn-f wide">Next</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ba-a">
+                  <div class="scr ba-scr">
+                    <div class="abar">
+                      <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                        <path
+                          d="M14.5 6 8.5 12l6 6"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <div class="abt">
+                        <p class="abt-t">Endcap · Bay A</p>
+                        <p class="abt-s">FI-•••• · Front window</p>
+                      </div>
+                      <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                        <circle cx="12" cy="5.5" r="1.7" fill="currentColor" />
+                        <circle cx="12" cy="12" r="1.7" fill="currentColor" />
+                        <circle cx="12" cy="18.5" r="1.7" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <div class="scr-b">
+                      <div class="aisum">
+                        <p class="ai-h">
+                          <svg
+                            viewBox="0 0 24 24"
+                            class="mi"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z"
+                              fill="currentColor"
+                            />
+                            <path
+                              d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z"
+                              fill="currentColor"
+                            /></svg
+                          >AI read 4 photos
+                        </p>
+                        <p class="ai-s">Tap Fix on anything it got wrong</p>
+                      </div>
+                      <div class="sech">
+                        <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <rect
+                            x="7"
+                            y="2.5"
+                            width="10"
+                            height="19"
+                            rx="2.3"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="M10.6 18.4h2.8"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          /></svg
+                        ><b>Devices</b><span class="cnt">4 found</span
+                        ><svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="m7 10 5 5 5-5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      <div class="found">
+                        <div class="it k-ok">
+                          <span class="th" aria-hidden="true"><i></i></span
+                          ><span class="itx"
+                            ><b>Phone</b
+                            ><span class="st"
+                              ><svg
+                                viewBox="0 0 24 24"
+                                class="mi"
+                                aria-hidden="true"
+                              >
+                                <circle
+                                  cx="12"
+                                  cy="12"
+                                  r="9"
+                                  fill="currentColor"
+                                />
+                                <path
+                                  d="m8.2 12.3 2.6 2.6 5-5.2"
+                                  fill="none"
+                                  stroke="#fff"
+                                  stroke-width="2.2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                /></svg
+                              >On display</span
+                            ></span
+                          ><span class="pc">96%</span
+                          ><button
+                            type="button"
+                            class="fix"
+                            aria-pressed="false"
+                            aria-label="Fix Phone"
+                          >
+                            Fix
+                          </button>
+                        </div>
+                        <div class="it k-bad">
+                          <span class="th" aria-hidden="true"><i></i></span
+                          ><span class="itx"
+                            ><b>Phone Pro</b
+                            ><span class="st"
+                              ><svg
+                                viewBox="0 0 24 24"
+                                class="mi"
+                                aria-hidden="true"
+                              >
+                                <circle
+                                  cx="12"
+                                  cy="12"
+                                  r="9"
+                                  fill="currentColor"
+                                />
+                                <path
+                                  d="M12 7.4v5.6"
+                                  stroke="#fff"
+                                  stroke-width="2.2"
+                                  stroke-linecap="round"
+                                />
+                                <circle
+                                  cx="12"
+                                  cy="16.4"
+                                  r="1.3"
+                                  fill="#fff"
+                                /></svg
+                              >Missing</span
+                            ></span
+                          ><span class="pc">92%</span
+                          ><button
+                            type="button"
+                            class="fix"
+                            aria-pressed="false"
+                            aria-label="Fix Phone Pro"
+                          >
+                            Fix
+                          </button>
+                        </div>
+                        <div class="it k-warn">
+                          <span class="th watch" aria-hidden="true"
+                            ><i></i></span
+                          ><span class="itx"
+                            ><b>Watch</b
+                            ><span class="st"
+                              ><svg
+                                viewBox="0 0 24 24"
+                                class="mi"
+                                aria-hidden="true"
+                              >
+                                <circle
+                                  cx="12"
+                                  cy="12"
+                                  r="9"
+                                  fill="currentColor"
+                                />
+                                <path
+                                  d="M12 7.4v5.6"
+                                  stroke="#fff"
+                                  stroke-width="2.2"
+                                  stroke-linecap="round"
+                                />
+                                <circle
+                                  cx="12"
+                                  cy="16.4"
+                                  r="1.3"
+                                  fill="#fff"
+                                /></svg
+                              >Demo off</span
+                            ></span
+                          ><span class="pc">74%</span
+                          ><button
+                            type="button"
+                            class="fix"
+                            aria-pressed="false"
+                            aria-label="Fix Watch"
+                          >
+                            Fix
+                          </button>
+                        </div>
+                        <div class="it k-ok">
+                          <span class="th buds" aria-hidden="true"><i></i></span
+                          ><span class="itx"
+                            ><b>Earbuds</b
+                            ><span class="st"
+                              ><svg
+                                viewBox="0 0 24 24"
+                                class="mi"
+                                aria-hidden="true"
+                              >
+                                <circle
+                                  cx="12"
+                                  cy="12"
+                                  r="9"
+                                  fill="currentColor"
+                                />
+                                <path
+                                  d="m8.2 12.3 2.6 2.6 5-5.2"
+                                  fill="none"
+                                  stroke="#fff"
+                                  stroke-width="2.2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                /></svg
+                              >On display</span
+                            ></span
+                          ><span class="pc">95%</span
+                          ><button
+                            type="button"
+                            class="fix"
+                            aria-pressed="false"
+                            aria-label="Fix Earbuds"
+                          >
+                            Fix
+                          </button>
+                        </div>
+                      </div>
+                      <span class="btn-f wide"
+                        >Submit audit
+                        <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="m9.5 6 6 6-6 6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          /></svg
+                      ></span>
+                    </div>
+                  </div>
+                </div>
+<p class="cap">Switch between them, and tap Fix where the AI got it wrong.</p>
+              </div>
+            </article>
+            <article class="dec s-red flip" style="--i: 1">
+              <div class="dt">
+                <span class="num">Decision 02</span>
+                <h3 class="h3">The representative gets the last word</h3>
+                <p class="p">
+                  The AI will sometimes be wrong, and a tool that overrules
+                  people on their own shop floor stops being trusted. So when
+                  the representative's entry and the AI's finding disagree,
+                  <b>Review conflicts</b> shows both with the AI's confidence
+                  and asks: Keep mine or Accept AI.
+                </p>
+                <p class="p">
+                  If they try to submit with a suggestion still unanswered, the
+                  app says so before anything is lost.
+                </p>
+                <p class="cost">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"
+                    /></svg
+                  ><span
+                    ><span class="lbl">What it cost</span>An extra review step
+                    before submitting. I kept it to disagreements only, so a
+                    clean fixture goes straight through.</span
+                  >
+                </p>
+              </div>
+              <div class="dv ui">
+                <div class="sheet conf" id="conf">
+                  <span class="grab" aria-hidden="true"></span>
+                  <div class="sh-top">
+                    <p class="sh-t">Review conflicts</p>
+                    <span class="cntc"><span class="cn">1</span> of 2</span>
+                  </div>
+                  <div class="cf">
+                    <div class="dev">
+                      <span class="th watch" aria-hidden="true"><i></i></span>
+                      <div>
+                        <p class="dev-t">Watch</p>
+                        <p class="dev-c">WATCH</p>
+                      </div>
+                    </div>
+                    <div class="aisum">
+                      <p class="ai-h">
+                        <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z"
+                            fill="currentColor"
+                          />
+                          <path
+                            d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z"
+                            fill="currentColor"
+                          /></svg
+                        >AI summary<span class="pcb">91%</span>
+                      </p>
+                      <p class="ai-s">
+                        The watch is on display, but its demo isn't running.
+                      </p>
+                    </div>
+                    <div class="rws">
+                      <div class="cfr">
+                        <span>You marked</span
+                        ><span class="tg k-ok"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            class="mi"
+                            aria-hidden="true"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="8.5"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="m8.4 12.2 2.5 2.5 4.8-5"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            /></svg
+                          >Watch compliant</span
+                        >
+                      </div>
+                      <div class="cfr">
+                        <span>AI found</span
+                        ><span class="tg k-warn"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            class="mi"
+                            aria-hidden="true"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="8.5"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M12 7.8v5"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <circle
+                              cx="12"
+                              cy="16.1"
+                              r="1.1"
+                              fill="currentColor"
+                            /></svg
+                          >Demo not playing</span
+                        >
+                      </div>
+                    </div>
+                    <div class="kb">
+                      <button type="button" class="mine" data-pick="mine">
+                        Keep mine</button
+                      ><button type="button" class="ai" data-pick="ai">
+                        Accept AI
+                      </button>
+                    </div>
+                  </div>
+                  <div class="cf" hidden>
+                    <div class="dev">
+                      <span class="th tagc" aria-hidden="true"><i></i></span>
+                      <div>
+                        <p class="dev-t">Price card</p>
+                        <p class="dev-c">PRICING CARD</p>
+                      </div>
+                    </div>
+                    <div class="aisum">
+                      <p class="ai-h">
+                        <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                          <path
+                            d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z"
+                            fill="currentColor"
+                          />
+                          <path
+                            d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z"
+                            fill="currentColor"
+                          /></svg
+                        >AI summary<span class="pcb">84%</span>
+                      </p>
+                      <p class="ai-s">
+                        The price card shows an older price than the current
+                        one.
+                      </p>
+                    </div>
+                    <div class="rws">
+                      <div class="cfr">
+                        <span>You marked</span
+                        ><span class="tg k-ok"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            class="mi"
+                            aria-hidden="true"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="8.5"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="m8.4 12.2 2.5 2.5 4.8-5"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            /></svg
+                          >Price correct</span
+                        >
+                      </div>
+                      <div class="cfr">
+                        <span>AI found</span
+                        ><span class="tg k-warn"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            class="mi"
+                            aria-hidden="true"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="8.5"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M12 7.8v5"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <circle
+                              cx="12"
+                              cy="16.1"
+                              r="1.1"
+                              fill="currentColor"
+                            /></svg
+                          >Outdated price</span
+                        >
+                      </div>
+                    </div>
+                    <div class="kb">
+                      <button type="button" class="mine" data-pick="mine">
+                        Keep mine</button
+                      ><button type="button" class="ai" data-pick="ai">
+                        Accept AI
+                      </button>
+                    </div>
+                  </div>
+                  <div class="cf-done" hidden>
+                    <p class="ok2">
+                      <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" fill="currentColor" />
+                        <path
+                          d="m8.2 12.3 2.6 2.6 5-5.2"
+                          fill="none"
+                          stroke="#fff"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        /></svg
+                      ><span class="cf-sum">All answered.</span>
+                    </p>
+                    <button type="button" class="again">Start again</button>
+                  </div>
+                </div>
+                <div class="subbar">
+                  <p class="warnb" id="confWarn" hidden>
+                    <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                      <path
+                        d="M10 3c.6 3.7 2.4 5.5 6.1 6.1-3.7.6-5.5 2.4-6.1 6.1-.6-3.7-2.4-5.5-6.1-6.1C7.6 8.5 9.4 6.7 10 3z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M17.6 13.4c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z"
+                        fill="currentColor"
+                      /></svg
+                    ><span
+                      >One AI suggestion is unanswered. Submitting drops it
+                      without raising a ticket.</span
+                    >
+                  </p>
+                  <span class="btn-f wide" aria-hidden="true"
+                    >Submit audit
+                    <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                      <path
+                        d="m9.5 6 6 6-6 6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </div>
+<p class="cap">Try it: keep your answer or accept the AI's.</p>
+              </div>
+            </article>
+            <article class="dec s-grn" style="--i: 2">
+              <div class="dt">
+                <span class="num">Decision 03</span>
+                <h3 class="h3">The first visit sets what right looks like</h3>
+                <p class="p">
+                  The AI can only call a fixture wrong if it knows what right
+                  looks like. So the first visit builds the fixture's planogram,
+                  a <b>digital twin</b>. Every later visit is compared against
+                  it.
+                </p>
+                <p class="p">
+                  Issues carry forward too. Before taking photos, the
+                  representative sees a brief with last visit's problems, the
+                  devices this fixture should have, and the last photo of it.
+                </p>
+                <p class="cost">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 4v16M7 20h10M5 7.5h14M8 7.5l-3 6.2a3 3 0 0 0 6 0zM16 7.5l-3 6.2a3 3 0 0 0 6 0z"
+                    /></svg
+                  ><span
+                    ><span class="lbl">What it cost</span>The first visit to any
+                    store takes longer, because it does the set-up. Every visit
+                    after it is faster for that.</span
+                  >
+                </p>
+              </div>
+              <div class="dv ui">
+                <div
+                  class="twin2"
+                  id="twin"
+                  data-states='[["tagd", "tagd", "tagd", "tagd", "tagd", "tagd"], ["", "miss", "", "", "off", ""], ["", "miss brief", "", "", "", ""]]'
+                >
+                  <div class="visits" role="group" aria-label="Pick a visit">
+                    <button type="button" aria-pressed="true">
+                      First visit</button
+                    ><button type="button" aria-pressed="false">
+                      Next visit</button
+                    ><button type="button" aria-pressed="false">
+                      The visit after
+                    </button>
+                  </div>
+                  <div class="scr tw-card">
+                    <div class="abar">
+                      <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                        <path
+                          d="M14.5 6 8.5 12l6 6"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <div class="abt">
+                        <p class="abt-t">Endcap · Bay A</p>
+                        <p class="abt-s">FI-•••• · Front window</p>
+                      </div>
+                      <svg viewBox="0 0 24 24" class="mi" aria-hidden="true">
+                        <circle cx="12" cy="5.5" r="1.7" fill="currentColor" />
+                        <circle cx="12" cy="12" r="1.7" fill="currentColor" />
+                        <circle cx="12" cy="18.5" r="1.7" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <div class="scr-b">
+                      <div class="tw-h">
+                        <p class="tw-t">Fixture twin</p>
+                        <span class="stp is-set tw-st">Setting up</span
+                        ><span class="stp is-bad tw-st" hidden>2 issues</span
+                        ><span class="stp is-warn tw-st" hidden
+                          >1 to check</span
+                        >
+                      </div>
+                      <div class="fxd" aria-hidden="true">
+                        <span class="sign"></span>
+                        <div class="shelf">
+                          <span class="slot tagd"><i></i></span
+                          ><span class="slot tagd"><i></i></span
+                          ><span class="slot tagd"><i></i></span
+                          ><span class="slot tagd"><i></i></span
+                          ><span class="slot tagd"><i></i></span
+                          ><span class="slot tagd"><i></i></span>
+                        </div>
+                        <span class="base"></span>
+                      </div>
+                      <p class="tw-p">
+                        Builds the planogram: the AI finds each device and the
+                        representative tags what goes where.
+                      </p>
+                      <p class="tw-p" hidden>
+                        Photos are compared with the twin. One device is missing
+                        and one demo is off.
+                      </p>
+                      <p class="tw-p" hidden>
+                        The brief opens with last time's open issue, so it gets
+                        checked first.
+                      </p>
+                      <div class="legend" aria-hidden="true">
+                        <span><i></i>On display</span
+                        ><span><i class="miss"></i>Missing</span
+                        ><span><i class="off"></i>Demo off</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+<p class="cap">Step through the visits.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="sec" aria-labelledby="t-floor">
+          <div class="head">
+            <p class="kick c-blue">Real stores</p>
+            <h2 class="h2" id="t-floor" data-reveal="80">
+              Built for a real shop floor
+            </h2>
+          </div>
+          <ul class="floor">
+            <li class="s-blue ab-appear" style="--d: 0ms">
+              <span class="iw"
+                ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 3l7.5 3v6c0 4.7-3.2 7.8-7.5 9-4.3-1.2-7.5-4.3-7.5-9V6z"
+                  />
+                  <path d="M9 12.2l2.1 2.1 4-4.1" /></svg
+              ></span>
+              <div>
+                <h3>Privacy before the camera</h3>
+                <p>
+                  The first time, representatives agree to photo rules: no
+                  faces, ID badges, customer screens or payment terminals, and
+                  frame only the fixture. Regular users skip it.
+                </p>
+              </div>
+            </li>
+            <li class="s-red ab-appear" style="--d: 120ms">
+              <span class="iw"
+                ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3.2 2" /></svg
+              ></span>
+              <div>
+                <h3>No waiting on a spinner</h3>
+                <p>
+                  Checking takes about a minute. The representative can go back
+                  home while the photos are analysed, and the store view shows
+                  the progress.
+                </p>
+              </div>
+            </li>
+            <li class="s-yel ab-appear" style="--d: 0ms">
+              <span class="iw"
+                ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="3" />
+                  <path d="M5 5l14 14" /></svg
+              ></span>
+              <div>
+                <h3>When the fixture isn't there</h3>
+                <p>
+                  A "not present" path with reasons: store refit, closing or
+                  moving, or damaged. Real visits don't always find what the
+                  plan expects.
+                </p>
+              </div>
+            </li>
+            <li class="s-grn ab-appear" style="--d: 120ms">
+              <span class="iw"
+                ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M4.5 11a7.5 7.5 0 0 1 13.4-4.4L20 9M20 4v5h-5M19.5 13a7.5 7.5 0 0 1-13.4 4.4L4 15M4 20v-5h5"
+                  /></svg
+              ></span>
+              <div>
+                <h3>First visit and repeat visit</h3>
+                <p>
+                  Each fixture card shows Current visit and Last visit, and its
+                  status: not started, in progress or completed.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="sec" aria-labelledby="t-scope">
+          <div class="head">
+            <p class="kick c-yel">What shipped</p>
+            <h2 class="h2" id="t-scope" data-reveal="80">The scope, counted</h2>
+          </div>
+          <ol class="stats">
+            <li class="ab-appear" style="--d: 0ms">
+              <span class="v" data-to="5">5</span
+              ><span class="d">phases, all designed by me</span>
+            </li>
+            <li class="ab-appear" style="--d: 110ms">
+              <span class="v" data-to="2">2</span
+              ><span class="d">platforms: field app and web console</span>
+            </li>
+            <li class="ab-appear" style="--d: 220ms">
+              <span class="v" data-to="9">9</span
+              ><span class="d">steps to build a fixture's digital twin</span>
+            </li>
+            <li class="ab-appear" style="--d: 330ms">
+              <span class="v" data-to="4">4</span
+              ><span class="d">steps in the photo capture guide</span>
+            </li>
+          </ol>
+        </section>
+        <section class="sec" aria-labelledby="t-back">
+          <div class="head">
+            <p class="kick c-grn">Learnings</p>
+            <h2 class="h2" id="t-back" data-reveal="80">
+              What this project taught me
+            </h2>
+          </div>
+          <ol class="short">
+            <li class="s-blue ab-appear" style="--d: 0ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7.5v5.5M12 16.4v.1" /></svg
+                ></span>
+                <h3>Design for the AI being wrong</h3>
+              </div>
+              <p>
+                The screens that mattered most were the ones where the
+                representative corrects or overrules the AI. Planning for wrong
+                answers is what made the right ones trusted.
+              </p>
+            </li>
+            <li class="s-grn ab-appear" style="--d: 120ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 3.5c.6 4.4 3.4 7.4 8.5 8.5-5.1 1.1-7.9 4.1-8.5 8.5-.6-4.4-3.4-7.4-8.5-8.5 5.1-1.1 7.9-4.1 8.5-8.5z"
+                    /></svg
+                ></span>
+                <h3>Show how sure the AI is</h3>
+              </div>
+              <p>
+                Putting confidence on screen told representatives where to look
+                first, so checking a fixture became quicker than filling in a
+                form.
+              </p>
+            </li>
+            <li class="s-yel ab-appear" style="--d: 240ms">
+              <div class="ih">
+                <span class="iw"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4.5 11a7.5 7.5 0 0 1 13.4-4.4L20 9M20 4v5h-5M19.5 13a7.5 7.5 0 0 1-13.4 4.4L4 15M4 20v-5h5"
+                    /></svg
+                ></span>
+                <h3>Think in systems, not screens</h3>
+              </div>
+              <p>
+                A photo taken in a store ends up as a ticket at head office and
+                comes back on the next visit. Every screen had to hand its data
+                on cleanly to the next part.
+              </p>
+            </li>
+          </ol>
+        </section>
+        <div class="ab-appear">
+          <aside class="nda-end" aria-labelledby="t-more">
+            <figure class="ill ill-call ab-appear" style="--d: 150ms">
+              <svg
+                viewBox="0 0 230 170"
+                role="img"
+                aria-label="A video call, with a speech bubble"
+                focusable="false"
+              >
+                <ellipse
+                  cx="115"
+                  cy="160"
+                  rx="100"
+                  ry="7"
+                  fill="#d2e3fc"
+                ></ellipse>
+                <rect
+                  x="32"
+                  y="26"
+                  width="166"
+                  height="108"
+                  rx="12"
+                  fill="#202124"
+                ></rect>
+                <rect
+                  x="40"
+                  y="34"
+                  width="150"
+                  height="92"
+                  rx="6"
+                  fill="#fff"
+                ></rect>
+                <path
+                  d="M78 126c2-22 18-34 37-34s35 12 37 34z"
+                  fill="#1a73e8"
+                ></path>
+                <rect
+                  x="108"
+                  y="78"
+                  width="14"
+                  height="16"
+                  rx="5"
+                  fill="#c68863"
+                ></rect>
+                <circle cx="115" cy="68" r="17" fill="#c68863"></circle>
+                <path
+                  d="M97 66c0-12 8-19 18-19s19 7 18 18c-6-5-14-7-22-6-6 1-10 3-14 7z"
+                  fill="#3c2a21"
+                ></path>
+                <rect
+                  x="48"
+                  y="42"
+                  width="34"
+                  height="10"
+                  rx="5"
+                  fill="#e6f4ea"
+                ></rect>
+                <circle cx="55" cy="47" r="3" fill="#34a853"></circle>
+                <rect
+                  x="14"
+                  y="134"
+                  width="202"
+                  height="12"
+                  rx="6"
+                  fill="#bdc1c6"
+                ></rect>
+                <g class="pop" style="--pd: 300ms">
+                  <rect
+                    x="150"
+                    y="2"
+                    width="72"
+                    height="40"
+                    rx="15"
+                    fill="#fbbc04"
+                  ></rect>
+                  <path d="M168 40l-4 12 14-12z" fill="#fbbc04"></path>
+                  <circle cx="171" cy="22" r="5" fill="#fff"></circle>
+                  <circle cx="186" cy="22" r="5" fill="#fff"></circle>
+                  <circle cx="201" cy="22" r="5" fill="#fff"></circle>
+                </g>
+                <g class="pop" style="--pd: 550ms">
+                  <path
+                    d="M16 31C17.62 38.38 17.62 38.38 25 40C17.62 41.62 17.62 41.62 16 49C14.38 41.62 14.38 41.62 7 40C14.38 38.38 14.38 38.38 16 31z"
+                    fill="#ea4335"
+                  ></path>
+                </g>
+              </svg>
+            </figure>
+            <div>
+              <h2 class="h3" id="t-more">
+                There's more to this project than I can't show here
+              </h2>
+              <p class="p">
+                Because of the NDA, this page only shows what's safe to share in
+                public. On a call or in person, I can walk you through the
+                complete flows, the screens I had to leave out, and the thinking
+                behind each decision.
+              </p>
+            </div>
+          </aside>
+        </div>
       </article>
 
       <!-- ========== Next ========== -->
       <section class="cs-section cs-next" aria-labelledby="nextTitle">
         <div class="ab-wrap ab-head cs-center">
           <p class="ab-kicker k-orange" data-reveal>thanks for reading</p>
-          <h2 class="ab-title" id="nextTitle" data-reveal="150">see what else I've worked on</h2>
+          <h2 class="ab-title" id="nextTitle" data-reveal="150">
+            see what else I've worked on
+          </h2>
         </div>
         <!-- Filled from case-studies/*.yml by case-study.js: every card except this page's own -->
         <ul class="ab-wrap cs-more" id="moreWork"></ul>
