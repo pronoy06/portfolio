@@ -16,4 +16,4 @@ media:
 media_alt:
 link:
 order: 1
-draft: false
+draft: true
