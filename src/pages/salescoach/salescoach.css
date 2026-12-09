@@ -342,3 +342,19 @@
 
 /* Hero heading: two lines on desktop, sized to its column */
 @media (min-width:761px){.gx :has(> .h1){container-type:inline-size}.gx .h1{max-width:none;font-size:min(64px,5.2cqi)}}
+
+/* Countries stat: where the rollout stands, in a small pop-up (hover, tap or keyboard focus) */
+.gx .stats li{position:relative}
+/* each card is its own layer (fade-in, hover lift): keep this one above its neighbours so the pop-up isn't covered */
+.gx .stats li:has(.stage){z-index:2}
+.gx .stage{position:relative;display:inline-block;margin-top:16px}
+.gx .stage-btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:8px 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font:600 14px/1 Grift,sans-serif;color:var(--ink2);cursor:help;transition:box-shadow .2s var(--ease-out)}
+.gx .stage-btn i{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 3px var(--grnC)}
+.gx .stage-btn:focus-visible{outline:2px solid var(--blueD);outline-offset:3px}
+.gx .stage-tip{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:max-content;max-width:min(300px,78vw);padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 36px -18px rgba(60,64,67,.45);font:500 15px/1.5 var(--font-copy);color:var(--ink2);text-wrap:pretty;opacity:0;visibility:hidden;translate:0 -6px;transition:opacity .2s var(--ease-out),translate .25s var(--ease-out),visibility 0s .25s;pointer-events:none}
+.gx .stage:hover .stage-tip,.gx .stage:focus-within .stage-tip{opacity:1;visibility:visible;translate:0 0;transition:opacity .2s var(--ease-out),translate .25s var(--ease-out),visibility 0s}
+@media (hover:hover){.gx .stage-btn:hover{box-shadow:0 0 0 1px #c4c7c5}}
+.gx .stage-btn{white-space:nowrap}
+/* the phone's stat cards are narrow: the pill says just "Live now", the pop-up says the rest */
+@media (max-width:760px){.gx .stage-btn .more{display:none}.gx .stage-btn{padding:8px 12px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.gx .stage-tip{transition:none;translate:none}}
