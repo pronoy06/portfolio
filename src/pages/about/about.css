@@ -83,7 +83,8 @@ h1.ab-title { font-size: calc(var(--fs-title) * 1.28); }
 
 /* Things that rise in once they scroll into view (buttons, cards). */
 .ab-appear {
-  transition: opacity 700ms var(--ease-out) var(--d, 0ms), translate 900ms var(--ease-out) var(--d, 0ms);
+  /* Delays are halved so a staggered row lands quickly. */
+  transition: opacity 450ms var(--ease-out) calc(var(--d, 0ms) * 0.5), translate 550ms var(--ease-out) calc(var(--d, 0ms) * 0.5);
 }
 .js .ab-appear:not(.is-in) {
   opacity: 0;

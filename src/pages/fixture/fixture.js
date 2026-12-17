@@ -3,7 +3,7 @@
 // footer, back button, word reveals, rise-ins and the "more work" cards; this file adds the page's
 // own motion and the parts you can use. Reduced motion skips straight to the end state.
 import '../case-study/case-study.js';
-import { onSmoothScroll } from '../../core/smooth.js';
+import '../../core/smooth.js';
 import { play } from '../../core/sound.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -13,7 +13,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 
 /* Run fn once, the first time el is well inside the screen. */
-function once(el, fn, margin = '0px 0px -20% 0px') {
+function once(el, fn, margin = '0px 0px -5% 0px') {
   if (!el) return;
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.isIntersecting && (io.disconnect(), fn())),
@@ -46,27 +46,33 @@ function fitStack() {
   });
   depth();
 }
+/* Measure every card first, then write, once per frame: reading a size between two style
+   writes makes the browser redo layout for each card, which is what made scrolling stutter. */
+let depthFrame = 0;
 function depth() {
-  if (!stack || reduce) return;
-  const sticky = stack.classList.contains('on') && getComputedStyle(cards[0]).position === 'sticky';
-  cards.forEach((c, i) => {
-    const next = cards[i + 1];
-    let p = 0;
-    if (sticky && next) {
+  if (!stack || reduce || depthFrame) return;
+  depthFrame = requestAnimationFrame(() => {
+    depthFrame = 0;
+    const sticky = stack.classList.contains('on') && getComputedStyle(cards[0]).position === 'sticky';
+    const ps = cards.map((c, i) => {
+      const next = cards[i + 1];
+      if (!sticky || !next) return 0;
       const stick = Math.max(0, parseFloat(getComputedStyle(next).top) || 0); // a tall card sticks above the screen top
       const y = next.getBoundingClientRect().top;
-      p = Math.min(1, Math.max(0, (innerHeight - y) / (innerHeight - stick)));
-    }
-    c.style.setProperty('--p', p.toFixed(3));
-    c.style.transform = p ? `scale(${(1 - 0.045 * p).toFixed(4)})` : '';
+      return Math.min(1, Math.max(0, (innerHeight - y) / (innerHeight - stick)));
+    });
+    cards.forEach((c, i) => {
+      const p = ps[i];
+      c.style.setProperty('--p', p.toFixed(3));
+      c.style.transform = p ? `scale(${(1 - 0.045 * p).toFixed(4)})` : '';
+    });
   });
 }
 if (stack) {
   fitStack();
   addEventListener('resize', fitStack);
   addEventListener('load', fitStack); // heights settle once fonts and images are in
-  addEventListener('scroll', depth, { passive: true });
-  onSmoothScroll(depth);
+  addEventListener('scroll', depth, { passive: true }); // smooth scrolling fires this too
 }
 
 

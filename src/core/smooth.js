@@ -23,7 +23,7 @@ export function onSmoothScroll(fn) {
 function start() {
   if (lenis || reduce.matches) return;
   lenis = new Lenis({
-    duration: 1.15, // seconds a wheel flick takes to settle
+    duration: 0.8, // seconds a wheel flick takes to settle (longer feels laggy)
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // fast start, long soft stop
     wheelMultiplier: 1,
     anchors: true, // #work, #kind-words… links glide there

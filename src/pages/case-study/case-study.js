@@ -30,7 +30,7 @@ watchReveals(Promise.resolve());
 
 const appear = new IntersectionObserver(
   (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), appear.unobserve(e.target))),
-  { rootMargin: '0px 0px -8% 0px' }
+  { rootMargin: '0px' }
 );
 $$('.ab-appear').forEach((el) => appear.observe(el));
 

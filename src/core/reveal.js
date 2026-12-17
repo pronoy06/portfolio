@@ -8,11 +8,10 @@
  */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-// Touch screens skip the blur: dozens of words blurring at once while the page scrolls is heavy
-// for a phone, and the rise and fade still read the same.
-const soft = !matchMedia('(hover: none)').matches;
-const FROM = soft ? { opacity: 0, filter: 'blur(4px)', transform: 'translateY(16px)' } : { opacity: 0, transform: 'translateY(16px)' };
-const TO = soft ? { opacity: 1, filter: 'blur(0px)', transform: 'none' } : { opacity: 1, transform: 'none' };
+// No blur: blurring dozens of words at once while the page scrolls drops frames on every device.
+// Opacity and transform stay on the compositor, so the rise and fade keep up with the scroll.
+const FROM = { opacity: 0, transform: 'translateY(12px)' };
+const TO = { opacity: 1, transform: 'none' };
 const EASE = 'cubic-bezier(0.12, 0.23, 0.5, 1)';
 const SKIP = new Set(['IMG', 'BR', 'SVG', 'PICTURE', 'VIDEO', 'CANVAS']);
 
@@ -48,15 +47,15 @@ export function splitWords(el) {
 const words = (el) => [...el.querySelectorAll('.rw')];
 
 /* Play the reveal now. Long paragraphs squeeze their stagger so the last word lands within `spread` ms. */
-export function revealWords(el, { delay = 0, stagger = 40, spread = 1100 } = {}) {
+export function revealWords(el, { delay = 0, stagger = 22, spread = 450 } = {}) {
   const list = splitWords(el);
   if (reduce.matches || !list.length) return 0;
   const step = Math.min(stagger, spread / Math.max(1, list.length - 1));
   list.forEach((w, i) => {
     w.getAnimations().forEach((a) => a.cancel());
-    w.animate([FROM, TO], { duration: 800, delay: delay + i * step, easing: EASE, fill: 'backwards' });
+    w.animate([FROM, TO], { duration: 500, delay: delay + i * step, easing: EASE, fill: 'backwards' });
   });
-  return delay + (list.length - 1) * step + 800;
+  return delay + (list.length - 1) * step + 500;
 }
 
 /* ---------- Line by line, for longer text on the cards ----------
@@ -77,7 +76,7 @@ const clamped = (el) => {
   return !!v && v !== 'none';
 };
 
-export function revealLines(els, { delay = 0, step = 90, whole = [] } = {}) {
+export function revealLines(els, { delay = 0, step = 55, whole = [] } = {}) {
   els = els.filter(Boolean);
   whole = whole.filter(Boolean);
   const blocks = els.filter(clamped);
@@ -95,7 +94,7 @@ export function revealLines(els, { delay = 0, step = 90, whole = [] } = {}) {
   if (reduce.matches) return show();
   let line = 0;
   const go = (target, n) =>
-    target.animate([FROM, TO], { duration: 700, delay: delay + n * step, easing: EASE, fill: 'backwards' });
+    target.animate([FROM, TO], { duration: 500, delay: delay + n * step, easing: EASE, fill: 'backwards' });
   for (const el of els) {
     let lastTop = null;
     for (const w of splitWords(el)) {
@@ -123,7 +122,7 @@ export function onFirstView(el, fn, ready = Promise.resolve()) {
         io.disconnect();
         fn();
       },
-      { rootMargin: '0px 0px -20% 0px' }
+      { rootMargin: '0px 0px -5% 0px' }
     );
     io.observe(el);
   });
@@ -143,11 +142,12 @@ export function watchReveals(ready = Promise.resolve()) {
         for (const en of entries) {
           if (!en.isIntersecting) continue;
           io.unobserve(en.target);
-          revealWords(en.target, { delay: Number(en.target.dataset.reveal) || 0 });
+          // Authored delays are halved: paragraphs still follow each other, without a long wait.
+          revealWords(en.target, { delay: (Number(en.target.dataset.reveal) || 0) * 0.5 });
           en.target.classList.remove('reveal-wait');
         }
       },
-      { rootMargin: '0px 0px -12% 0px' }
+      { rootMargin: '0px' }
     );
     els.forEach((el) => io.observe(el));
   });
